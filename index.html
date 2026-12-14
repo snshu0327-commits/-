@@ -3237,6 +3237,90 @@ function setupMapDrag() {
     pinchStartDist = 0;
   });
 }
+/* === リアル地図パッチ（Natural Earth図法 ＆ 50m高精細海岸線） === */
+
+// 1. 投影法を「ナチュラルアース図法」に上書き（高緯度の横伸びを解消し、地球儀に近い美しいバランスにする）
+lonLatToSvg = function(lon, lat) {
+  const rad = Math.PI / 180;
+  const lambda = lon * rad;
+  const phi = Math.max(-85, Math.min(85, lat)) * rad;
+  const phi2 = phi * phi;
+  const phi4 = phi2 * phi2;
+
+  // Natural Earth Projection 近似式
+  const l = lambda * (0.8707 - 0.131979 * phi2 - 0.013791 * phi4 + phi4 * phi2 * (0.003971 * phi2 - 0.001529 * phi4));
+  const d = phi * (1.007226 + phi2 * (0.015085 + phi4 * (-0.044475 + 0.028874 * phi2 - 0.005916 * phi4)));
+
+  // viewBox (0 0 1000 470) にフィットするようスケーリング
+  const x = 500 + l * 182;
+  const y = 242 - d * 182;
+  return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+};
+
+// 2. 四角形ポリゴンも新しい投影法に合わせて滑らかな曲線（多角形分割）で再生成
+rectFromLonLat = function(west, east, north, south) {
+  const pts = [];
+  const steps = 6; // 緯線・経線のカーブに沿わせる分割数
+  for (let i = 0; i <= steps; i++) pts.push(lonLatToSvg(west + (east - west) * (i / steps), north));
+  for (let i = 1; i <= steps; i++) pts.push(lonLatToSvg(east, north + (south - north) * (i / steps)));
+  for (let i = 1; i <= steps; i++) pts.push(lonLatToSvg(east - (east - west) * (i / steps), south));
+  for (let i = 1; i < steps; i++) pts.push(lonLatToSvg(west, south + (north - south) * (i / steps)));
+  return pts.map(p => p[0] + "," + p[1]).join(" ");
+};
+
+// 3. 既存の全プロヴィンス座標を新しい投影法で再計算
+(function rebuildProvincesWithNewProjection() {
+  if (typeof REAL_SCALE_PROVINCES === "undefined") return;
+  const st = getWarState();
+  REAL_SCALE_PROVINCES.forEach(item => {
+    const [id, , , coords, , , , , isIsland] = item;
+    const p = st.provinces[id];
+    if (!p) return;
+    if (isIsland) {
+      const pt = pointFromLonLat(coords[0], coords[1]);
+      p.cx = pt.cx;
+      p.cy = pt.cy;
+      p.pts = pt.pts;
+    } else {
+      p.pts = rectFromLonLat(coords[0], coords[1], coords[2], coords[3]);
+    }
+  });
+})();
+
+// 4. 海岸線データを 110m（粗い）から 50m（高精細）に切り替え、新しい投影法で再描画
+worldLandPathD = null;
+worldCountryShapes = null;
+worldCoastPromise = null;
+
+ensureWorldCoastline = function() {
+  if (worldCountryShapes || worldCoastPromise || typeof topojson === "undefined") return worldCoastPromise;
+  worldCoastPromise = fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+    .then(r => r.json())
+    .then(topo => {
+      const land = topojson.feature(topo, topo.objects.land);
+      const geoms = land.type === "FeatureCollection" ? land.features.map(f => f.geometry) : [land.geometry];
+      worldLandPathD = geoms.flatMap(g =>
+        g.type === "Polygon" ? g.coordinates.map(ringToPath) :
+        g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p.map(ringToPath)) : []
+      ).join(" ");
+
+      const fc = topojson.feature(topo, topo.objects.countries);
+      worldCountryShapes = fc.features.map(f => {
+        const g = f.geometry;
+        const rings = g.type === "Polygon" ? g.coordinates :
+          g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p) : [];
+        return { iso: String(f.id || "").padStart(3, "0"), d: rings.map(ringToPath).join(" ") };
+      });
+      if (gameState.selectedPage === "map") renderWorld1936Map();
+    })
+    .catch(() => {});
+  return worldCoastPromise;
+};
+
+// マップが開かれていれば即座に反映
+if (gameState.selectedPage === "map") {
+  renderWorld1936Map();
+}
 
 </script>
 </body>
