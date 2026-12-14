@@ -3785,6 +3785,249 @@ getProvCenter = function(p) {
     renderWorld1936Map();
   }
 })();
+/* === 1936年 植民地・領土正確化 ＆ 地域細分化パッチ（1/4） === */
+(function applyHistorical1936Patch() {
+  Object.assign(ISO_1936_MAP, {
+    "392": "JAP", "410": "JAP", "408": "JAP", "158": "JAP",
+    "156": "CHI",
+    "496": "SOV",
+    "764": "SIA",
+    "608": "USA",
+    "360": "HOL",
+    "096": "ENG",
+    "626": "POR",
+    "036": "AST", "598": "AST",
+    "554": "NZL",
+    "090": "ENG", "242": "ENG", "548": "ENG",
+    "540": "FRA", "258": "FRA",
+    "356": "ENG", "586": "ENG", "050": "ENG", "144": "ENG", "104": "ENG",
+    "524": "ENG", "064": "ENG", "004": "ENG",
+    "368": "IRQ", "400": "ENG", "376": "ENG", "275": "ENG",
+    "760": "FRA", "422": "FRA",
+    "682": "SAU", "887": "ENG", "512": "ENG", "784": "ENG", "414": "ENG", "634": "ENG", "048": "ENG",
+    "818": "EGY", "729": "ENG",
+    "434": "ITA", "232": "ITA", "706": "ITA",
+    "231": "ETH",
+    "012": "FRA", "504": "FRA", "788": "FRA",
+    "686": "FRA", "466": "FRA", "562": "FRA", "148": "FRA", "384": "FRA", "324": "FRA",
+    "854": "FRA", "478": "FRA", "204": "FRA", "768": "FRA",
+    "120": "FRA", "178": "FRA", "266": "FRA", "140": "FRA", "450": "FRA", "262": "FRA",
+    "180": "BEL", "646": "BEL", "108": "BEL",
+    "566": "ENG", "288": "ENG", "694": "ENG", "270": "ENG",
+    "404": "ENG", "834": "ENG", "800": "ENG",
+    "716": "ENG", "894": "ENG", "072": "ENG", "454": "ENG",
+    "710": "SAF", "516": "SAF", "426": "ENG", "748": "ENG",
+    "024": "POR", "508": "POR", "624": "POR",
+    "226": "SPR", "732": "SPR",
+    "430": "LIB",
+    "233": "EST", "428": "LAT", "440": "LIT",
+    "442": "LUX",
+    "304": "DEN", "352": "DEN",
+    "300": "GRE", "008": "ALB",
+    "328": "ENG", "084": "ENG", "388": "ENG", "044": "ENG", "780": "ENG",
+    "740": "HOL",
+    "254": "FRA",
+    "320": "MEX", "340": "MEX", "558": "MEX", "188": "MEX", "591": "MEX", "222": "MEX",
+    "332": "CUB", "214": "CUB",
+    "218": "PRU", "600": "ARG", "858": "ARG"
+  });
+  /* === 1936年 植民地・領土正確化 ＆ 地域細分化パッチ（2/4） === */
+  const EXTRA_PROVINCES = [
+    ["eu_est", "エストニア・タリン", "EST", [21.5, 28.2, 59.7, 57.5], 8, 1, 0, { oil: 2, steel: 2 }, []],
+    ["eu_lat", "ラトビア・リガ", "LAT", [21.0, 28.2, 57.5, 55.7], 9, 1, 0, { steel: 2 }, []],
+    ["eu_lit", "リトアニア・カウナス", "LIT", [21.0, 26.8, 56.4, 53.9], 9, 1, 0, { steel: 2 }, []],
+    ["eu_alb", "アルバニア", "ALB", [19.3, 21.1, 42.6, 39.6], 6, 0, 0, { oil: 4 }, []],
+    ["eu_gre", "ギリシャ・アテネ", "GRE", [19.4, 26.6, 41.7, 35.0], 12, 1, 1, { steel: 4, aluminum: 6 }, []],
+    ["eu_ice", "アイスランド・グリーンランド", "DEN", [-55.0, -13.0, 82.0, 60.0], 2, 0, 0, { aluminum: 4 }, ["eu_nor", "eu_uk_n", "ca_east"]],
+
+    ["me_syr", "仏領シリア・レバノン", "FRA", [35.1, 42.4, 37.3, 32.3], 4, 0, 0, { oil: 2 }, ["me_tur", "me_iraq", "me_pal"]],
+    ["me_pal", "英委任統治パレスチナ・ヨルダン", "ENG", [34.2, 39.3, 33.3, 29.2], 4, 0, 1, { oil: 2 }, ["me_syr", "me_iraq", "me_saudi", "af_egypt"]],
+    ["me_iraq", "イラク王国・バグダッド", "IRQ", [38.8, 48.6, 37.4, 29.1], 10, 1, 0, { oil: 16 }, ["me_tur", "me_syr", "me_pal", "me_iran", "me_saudi"]],
+
+    ["af_mor", "仏領モロッコ・チュニジア", "FRA", [-13.2, 11.6, 37.3, 27.5], 6, 0, 1, { steel: 4, aluminum: 2 }, ["eu_spr_s", "af_alg"]],
+    ["af_alg", "仏領アルジェリア", "FRA", [-8.7, 12.0, 37.1, 19.0], 6, 0, 1, { oil: 2, steel: 4 }, ["eu_fra_s", "af_mor", "af_libya", "af_fwa"]],
+    ["af_fwa", "仏領西アフリカ（ダカール・ニジェール）", "FRA", [-17.5, 16.0, 25.0, 4.3], 4, 0, 0, { aluminum: 2, rubber: 2 }, ["af_alg", "af_liberia", "af_nga", "af_congo"]],
+    ["af_nga", "英領西アフリカ（ナイジェリア・黄金海岸）", "ENG", [-13.5, 14.5, 14.0, 4.2], 6, 0, 0, { oil: 4, rubber: 6 }, ["af_fwa", "af_congo"]],
+    ["af_sud", "英埃領スーダン", "ENG", [21.8, 38.6, 22.0, 3.5], 4, 0, 0, { steel: 2 }, ["af_egypt", "af_libya", "af_congo", "af_eth", "af_bea"]],
+    ["af_ita_ea", "イタリア領東アフリカ（エリトリア・ソマリア）", "ITA", [36.5, 51.4, 18.0, -1.6], 3, 0, 0, {}, ["af_sud", "af_eth", "af_bea"]],
+    ["af_eth", "エチオピア帝国", "ETH", [33.0, 48.0, 14.9, 3.4], 6, 0, 0, { steel: 2, rubber: 2 }, ["af_sud", "af_ita_ea", "af_bea"]],
+    ["af_bea", "英領東アフリカ（ケニア・タンガニーカ）", "ENG", [29.0, 41.9, 5.0, -11.7], 6, 0, 1, { steel: 2, rubber: 2 }, ["af_sud", "af_ita_ea", "af_eth", "af_congo", "af_rho", "af_moz"]],
+    ["af_ang", "ポルトガル領アンゴラ", "POR", [11.7, 24.1, -4.4, -18.0], 4, 0, 0, { oil: 2, steel: 2 }, ["af_congo", "af_rho", "af_saf"]],
+    ["af_rho", "英領ローデシア・ニアサランド", "ENG", [22.0, 35.9, -8.2, -22.4], 8, 1, 0, { steel: 8, aluminum: 4 }, ["af_congo", "af_ang", "af_bea", "af_moz", "af_saf"]],
+    ["af_moz", "ポルトガル領モザンビーク", "POR", [30.2, 40.8, -10.5, -26.9], 4, 0, 1, { steel: 2 }, ["af_bea", "af_rho", "af_saf", "af_mad"]],
+    ["af_mad", "仏領マダガスカル", "FRA", [43.2, 50.5, -12.0, -25.6], 3, 0, 0, { steel: 2 }, ["af_moz"]],
+
+    ["jp_sakhalin_s", "南樺太・千島", "JAP", [141.8, 156.0, 50.0, 45.5], 2, 0, 0, { oil: 1, steel: 1 }, ["jp_hokkaido", "sov_fe"]],
+    ["sea_png", "豪委任統治領パプア・ニューギニア", "AST", [141.0, 151.0, -2.5, -10.7], 1, 0, 0, { rubber: 2 }, ["sea_wng", "pac_rabaul", "pac_moresby", "au_east"]],
+    ["ca_mideast", "中米諸国（グアテマラ〜パナマ）", "MEX", [-92.2, -77.2, 17.8, 7.2], 6, 0, 1, { rubber: 2 }, ["mx_main", "sa_col"]],
+    ["sa_guy", "英・蘭・仏領ギアナ", "ENG", [-61.4, -51.6, 8.6, 1.2], 3, 0, 0, { aluminum: 12 }, ["sa_col", "sa_bra_n"]]
+  ];
+
+  const st = getWarState();
+  delete st.provinces.eu_bal;
+  delete st.provinces.af_frw;
+
+  EXTRA_PROVINCES.forEach(([id, name, owner, coords, ind, mil, dock, res, adjList]) => {
+    st.provinces[id] = {
+      name, owner, core: owner,
+      pts: rectFromLonLat(coords[0], coords[1], coords[2], coords[3]),
+      ind, mil, dock,
+      res: Object.assign({ oil: 0, steel: 0, aluminum: 0, rubber: 0 }, res),
+      adj: [...adjList]
+    };
+    adjList.forEach(targetId => {
+      if (st.provinces[targetId] && !st.provinces[targetId].adj.includes(id)) {
+        st.provinces[targetId].adj.push(id);
+      }
+    });
+  });
+
+  /* === 1936年 植民地・領土正確化 ＆ 地域細分化パッチ（3/4） === */
+  mapFeatureToProvinceId = function(iso, lon, lat) {
+    if (iso === "392") {
+      if (lat >= 41.3) return "jp_hokkaido";
+      if (lat >= 37.0) return "jp_tohoku";
+      if (lon >= 138.3 && lat >= 34.8) return "jp_kanto";
+      if (lon >= 134.2) return "jp_chukan";
+      return "jp_kyushu";
+    }
+    if (iso === "408") return "jp_korea_n";
+    if (iso === "410") return "jp_korea_s";
+    if (iso === "158") return "jp_taiwan";
+    if (iso === "156") {
+      if (lon >= 125.0 && lat >= 40.0) return "jp_manchuria_e";
+      if (lon >= 116.0 && lat >= 40.2) return "jp_manchuria_w";
+      if (lat >= 39.5 && lon >= 104.0 && lon < 116.0) return "cn_chahar";
+      if (lon >= 113.5 && lat >= 36.2) return "cn_hebei";
+      if (lon >= 116.0 && lat >= 34.4 && lat < 37.8) return "cn_shandong";
+      if (lon >= 106.0 && lon < 114.2 && lat >= 33.5) return "cn_shanxi";
+      if (lon >= 116.2 && lat >= 30.6 && lat < 34.8) return "cn_jiangsu";
+      if (lon >= 116.5 && lat < 30.8) return "cn_zhemin";
+      if (lat < 25.4 && lon >= 106.5) return "cn_guangdong";
+      if (lon >= 108.5 && lat >= 29.2 && lat < 36.2) return "cn_hubei";
+      if (lon >= 108.8 && lat >= 24.8 && lat < 29.8) return "cn_hunan";
+      if (lon >= 97.5 && lat < 34.2) return "cn_sichuan";
+      return "cn_west";
+    }
+
+    if (iso === "764") return "sea_siam";
+    if (iso === "418" || (iso === "704" && lat >= 16.0)) return "sea_tonkin";
+    if (iso === "116" || iso === "704") return "sea_cochin";
+    if (iso === "104") return "sea_burma";
+    if (iso === "458" || iso === "096") return lon < 106 ? "sea_malaya" : "sea_borneo_n";
+    if (iso === "360" || iso === "626") {
+      if (lon < 106.2 && lat > -6.0) return "sea_sumatra";
+      if (lat <= -5.8 && lon < 116.0) return "sea_java";
+      if (lon < 119.0 && lat > -4.2) return "sea_borneo_s";
+      if (lon < 131.0) return "sea_celebes";
+      return "sea_wng";
+    }
+    if (iso === "608") return lat >= 11.0 ? "ph_luzon" : "ph_mindanao";
+    if (["356", "586", "050", "144", "524", "064"].includes(iso)) return lon < 78.0 ? "in_west" : "in_east";
+    if (iso === "036") return lon < 138.0 ? "au_west" : "au_east";
+    if (iso === "554") return "nz_main";
+    if (iso === "598") return "sea_png";
+    if (iso === "090" || iso === "242" || iso === "548") return "pac_guadal";
+
+    if (iso === "496") return "sov_sib_e";
+    if (["643", "804", "112", "398", "860", "795", "417", "762", "268", "051", "031", "498"].includes(iso)) {
+      if (iso === "804" || iso === "498") return "sov_ukr";
+      if (["268", "051", "031"].includes(iso) || (lon >= 38 && lon <= 52 && lat <= 46)) return "sov_cau";
+      if (["398", "860", "795", "417", "762"].includes(iso)) return "sov_cas";
+      if (lon < 44 && lat >= 57.5) return "sov_nw";
+      if (lon < 46 && lat >= 50.5) return "sov_msk";
+      if (lon < 68) return "sov_ura";
+      if (lon < 105) return "sov_sib_w";
+      if (lon < 134) return "sov_sib_e";
+      return "sov_fe";
+    }
+
+    if (iso === "372") return "eu_ire";
+    if (iso === "826") return lat >= 53.5 ? "eu_uk_n" : "eu_uk_s";
+    if (iso === "250") return lat >= 46.8 ? "eu_fra_n" : "eu_fra_s";
+    if (iso === "724") return lat >= 39.8 ? "eu_spr_n" : "eu_spr_s";
+    if (iso === "620") return "eu_por";
+    if (iso === "528") return "eu_hol";
+    if (iso === "056" || iso === "442") return "eu_bel";
+    if (iso === "756") return "eu_swi";
+    if (iso === "208") return "eu_den";
+    if (iso === "304" || iso === "352") return "eu_ice";
+    if (iso === "276") return lon < 10.5 ? "eu_ger_w" : "eu_ger_e";
+    if (iso === "040") return "eu_aus";
+    if (iso === "380") return lat >= 43.2 ? "eu_ita_n" : "eu_ita_s";
+    if (iso === "578") return "eu_nor";
+    if (iso === "752") return "eu_swe";
+    if (iso === "246") return "eu_fin";
+    if (iso === "233") return "eu_est";
+    if (iso === "428") return "eu_lat";
+    if (iso === "440") return "eu_lit";
+    if (iso === "616") return lon < 22.0 ? "eu_pol_w" : "eu_pol_e";
+    if (iso === "203" || iso === "703") return "eu_cze";
+    if (iso === "348") return "eu_hun";
+    if (iso === "642") return "eu_rom";
+    if (["688", "191", "705", "070", "499", "807"].includes(iso)) return "eu_yug";
+    if (iso === "100") return "eu_bul";
+    if (iso === "008") return "eu_alb";
+    if (iso === "300") return "eu_gre";
+
+    /* === 1936年 植民地・領土正確化 ＆ 地域細分化パッチ（4/4） === */
+    if (iso === "792") return "me_tur";
+    if (iso === "760" || iso === "422") return "me_syr";
+    if (iso === "400" || iso === "376" || iso === "275") return "me_pal";
+    if (iso === "368") return "me_iraq";
+    if (iso === "364" || iso === "004") return "me_iran";
+    if (["682", "887", "512", "784", "414", "634", "048"].includes(iso)) return "me_saudi";
+
+    if (iso === "818") return "af_egypt";
+    if (iso === "729") return "af_sud";
+    if (iso === "434") return "af_libya";
+    if (iso === "504" || iso === "788" || iso === "732") return "af_mor";
+    if (iso === "012") return "af_alg";
+    if (["686", "466", "562", "148", "384", "324", "854", "478", "204", "768", "270", "624"].includes(iso)) return "af_fwa";
+    if (["566", "288", "694"].includes(iso)) return "af_nga";
+    if (iso === "430") return "af_liberia";
+    if (["180", "120", "178", "266", "140", "226", "646", "108"].includes(iso)) return "af_congo";
+    if (iso === "232" || iso === "706" || iso === "262") return "af_ita_ea";
+    if (iso === "231") return "af_eth";
+    if (["404", "834", "800"].includes(iso)) return "af_bea";
+    if (iso === "024") return "af_ang";
+    if (["716", "894", "454"].includes(iso)) return "af_rho";
+    if (iso === "508") return "af_moz";
+    if (iso === "450") return "af_mad";
+    if (["710", "516", "072", "426", "748"].includes(iso)) return "af_saf";
+
+    if (iso === "840") {
+      if (lat >= 52.0) return "us_alaska";
+      if (lon < -140.0) return "pac_hawaii";
+      if (lon < -112.0) return "us_west";
+      if (lat >= 37.0 && lon < -82.0) return "us_mid";
+      if (lat < 37.0 && lon < -86.0) return "us_texas";
+      return "us_east";
+    }
+    if (iso === "124") return lon < -95.0 ? "ca_west" : "ca_east";
+    if (iso === "484") return "mx_main";
+    if (["320", "340", "558", "188", "591", "222", "084"].includes(iso)) return "ca_mideast";
+    if (["192", "332", "214", "388", "044", "780"].includes(iso)) return "sa_cub";
+    if (["328", "740", "254"].includes(iso)) return "sa_guy";
+    if (["862", "170", "218"].includes(iso)) return "sa_col";
+    if (iso === "604" || iso === "068") return "sa_pru";
+    if (iso === "152") return "sa_chl";
+    if (iso === "076") return lat >= -14.0 ? "sa_bra_n" : "sa_bra_s";
+    if (["032", "858", "600"].includes(iso)) return "sa_arg";
+
+    return null;
+  };
+
+  worldLandPathD = null;
+  worldCountryShapes = null;
+  worldCoastPromise = null;
+  recalculateTerritoryBonuses();
+  ensureWorldCoastline();
+  if (gameState.selectedPage === "map") {
+    renderWorld1936Map();
+  }
+  updateUI();
+})();
 
 </script>
 </body>
