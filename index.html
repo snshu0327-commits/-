@@ -3,7 +3,7 @@
 <head>
 <script>
 window.addEventListener("DOMContentLoaded", function() {
-   const code = Array.from(document.querySelectorAll("script")).map(s => s.textContent).sort((a, b) => b.length - a.length)[0]; 
+  const code = Array.from(document.querySelectorAll("script")).map(s => s.textContent).sort((a, b) => b.length - a.length)[0]; 
   const lines = code.split("\n");
   let depth = 0, lastTopLine = 1, lastTopText = "";
   for (let i = 0; i < lines.length; i++) {
@@ -22,12 +22,9 @@ window.addEventListener("DOMContentLoaded", function() {
   }
 });
 </script>
-
-  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>World Strategy 1936</title>
-
 <style>
 :root {
   --bg: #101820;
@@ -113,125 +110,46 @@ nav button:hover, nav button.active {
 }
 main { min-width: 0; }
 .panel { padding: 15px; margin-bottom: 12px; }
-h2 {
-  font-size: 18px;
-  color: var(--gold);
-  margin: 0 0 13px;
-}
+h2 { font-size: 18px; color: var(--gold); margin: 0 0 13px; }
 h3 { font-size: 15px; margin: 0 0 10px; }
 .muted { color: var(--muted); }
-.country-heading {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-.flag {
-  font-size: 40px;
-  background: #fff;
-  border-radius: 5px;
-  padding: 5px 10px;
-}
+.country-heading { display: flex; align-items: center; gap: 13px; }
+.flag { font-size: 40px; background: #fff; border-radius: 5px; padding: 5px 10px; }
 .country-heading h2 { margin: 0 0 5px; font-size: 23px; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-}
-.stat {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 12px;
-}
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.stat { background: var(--panel2); border: 1px solid var(--border); border-radius: 5px; padding: 12px; }
 .stat small { color: var(--muted); display: block; }
 .stat strong { display: block; font-size: 21px; margin-top: 5px; }
-button, select, input {
-  font: inherit;
-}
-.action {
-  background: var(--blue);
-  border: 1px solid #6296bd;
-  color: white;
-  border-radius: 4px;
-  padding: 9px 12px;
-  cursor: pointer;
-}
+button, select, input { font: inherit; }
+.action { background: var(--blue); border: 1px solid #6296bd; color: white; border-radius: 4px; padding: 9px 12px; cursor: pointer; }
 .action:hover { filter: brightness(1.15); }
-.action.secondary {
-  background: #354756;
-  border-color: var(--border);
-}
-.action.gold {
-  background: #725a2d;
-  border-color: var(--gold);
-}
-.time-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  align-items: center;
-}
-.time-display {
-  font-size: 20px;
-  font-weight: bold;
-  color: var(--gold);
-  margin-bottom: 10px;
-}
-.content-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.info-box {
-  background: #192632;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 12px;
-}
-.progress {
-  height: 9px;
-  background: #101820;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-top: 8px;
-}
-.progress span {
-  display: block;
-  height: 100%;
-  background: #b18b48;
-}
+.action.secondary { background: #354756; border-color: var(--border); }
+.action.gold { background: #725a2d; border-color: var(--gold); }
+.time-controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.time-display { font-size: 20px; font-weight: bold; color: var(--gold); margin-bottom: 10px; }
+.content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.info-box { background: #192632; border: 1px solid var(--border); border-radius: 5px; padding: 12px; }
+.progress { height: 9px; background: #101820; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+.progress span { display: block; height: 100%; background: #b18b48; }
 table { width: 100%; border-collapse: collapse; }
-td, th {
-  padding: 10px 7px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
+td, th { padding: 10px 7px; border-bottom: 1px solid var(--border); text-align: left; }
 th { color: var(--gold); }
-.log {
-  max-height: 190px;
-  overflow-y: auto;
-  font-size: 12px;
-}
-.log-item {
-  padding: 8px 4px;
-  border-bottom: 1px solid var(--border);
-}
-input, select {
-  background: #15222d;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 9px;
-  max-width: 100%;
-}
-footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 18px;
-  font-size: 11px;
-}
+.log { max-height: 190px; overflow-y: auto; font-size: 12px; }
+.log-item { padding: 8px 4px; border-bottom: 1px solid var(--border); }
+input, select { background: #15222d; color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 9px; max-width: 100%; }
+footer { text-align: center; color: var(--muted); padding: 18px; font-size: 11px; }
 .hidden { display: none; }
-
+#world-map { width: 100%; background: #0d2133; border-radius: 7px; overflow: hidden; border: 1px solid var(--border); }
+.map-viewport { position: relative; width: 100%; overflow: hidden; cursor: grab; background: #10283d; touch-action: none; }
+.map-viewport:active { cursor: grabbing; }
+.map-canvas { position: relative; width: 100%; transform-origin: 0 0; }
+.world-svg { width: 100%; height: auto; display: block; user-select: none; }
+.prov-poly { stroke: rgba(15, 25, 35, 0.65); stroke-width: 0.7; cursor: pointer; transition: fill-opacity 0.15s; }
+.prov-poly:hover { fill-opacity: 0.65 !important; stroke: #ffffff; stroke-width: 1.4; }
+.prov-poly.selected { stroke: #ffd166; stroke-width: 2.2; fill-opacity: 0.55 !important; }
+.prov-poly.battle { stroke: #ff4d6d; stroke-width: 2.6; fill-opacity: 0.6 !important; }
+.map-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: #182632; border-bottom: 1px solid var(--border); }
+#world1936-info { background: #192632; color: #e5edf4; padding: 14px; border-top: 1px solid var(--border); }
 @media(max-width:700px) {
   .layout { grid-template-columns: 1fr; }
   nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
@@ -240,58 +158,26 @@ footer {
   .content-grid { grid-template-columns: 1fr; }
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="https://jsdelivr.net"></script>
 </head>
-
-  <body>
-
+<body>
 <header>
   <div class="brand">WORLD STRATEGY 1936</div>
   <div class="subtitle">GLOBAL GRAND STRATEGY SIMULATION</div>
-
-    <div class="topbar">
-    <div class="resource">
-      <small>工業力</small>
-      <strong id="industryTop">50</strong>
-    </div>
-    <div class="resource">
-      <small>国民安定度</small>
-      <strong id="stabilityTop">70%</strong>
-    </div>
-    <div class="resource">
-      <small>政治力</small>
-      <strong id="politicalTop">100</strong>
-    </div>
-    <div class="resource">
-      <small>資金</small>
-      <strong id="moneyTop">500</strong>
-    </div>
-    <div class="resource">
-      <small>🛢️ 石油</small>
-      <strong id="oilTop">0</strong>
-    </div>
-    <div class="resource">
-      <small>🔩 鉄鋼</small>
-      <strong id="steelTop">0</strong>
-    </div>
-    <div class="resource">
-      <small>✈️ アルミ</small>
-      <strong id="aluminumTop">0</strong>
-    </div>
-    <div class="resource">
-      <small>🛞 ゴム</small>
-      <strong id="rubberTop">0</strong>
-    </div>
-    <div class="resource">
-      <small>🚢 輸送船</small>
-      <strong id="convoyTop">20</strong>
-    </div>
+  <div class="topbar">
+    <div class="resource"><small>工業力</small><strong id="industryTop">50</strong></div>
+    <div class="resource"><small>国民安定度</small><strong id="stabilityTop">70%</strong></div>
+    <div class="resource"><small>政治力</small><strong id="politicalTop">100</strong></div>
+    <div class="resource"><small>資金</small><strong id="moneyTop">500</strong></div>
+    <div class="resource"><small>🛢️ 石油</small><strong id="oilTop">0</strong></div>
+    <div class="resource"><small>🔩 鉄鋼</small><strong id="steelTop">0</strong></div>
+    <div class="resource"><small>✈️ アルミ</small><strong id="aluminumTop">0</strong></div>
+    <div class="resource"><small>🛞 ゴム</small><strong id="rubberTop">0</strong></div>
+    <div class="resource"><small>🚢 輸送船</small><strong id="convoyTop">20</strong></div>
   </div>
-
 </header>
 
 <div class="layout">
-
 <aside class="sidebar">
   <div class="section-label">国家管理</div>
   <nav id="navigation">
@@ -299,21 +185,19 @@ footer {
     <button data-page="map">🗺️ 世界情勢</button>
     <button data-page="politics">🏛️ 国内政治</button>
     <button data-page="economy">🏭 経済・建設</button>
-   <button data-page="trade">🚢 資源・貿易</button>
+    <button data-page="trade">🚢 資源・貿易</button>
     <button data-page="research">🔬 研究開発</button>
     <button data-page="diplomacy">🤝 外交</button>
     <button data-page="military">🎖️ 軍事概要</button>
     <button data-page="production">⚙️ 生産管理</button>
     <button data-page="log">📜 国家記録</button>
   </nav>
-
   <div class="section-label">ゲーム設定</div>
   <button class="action secondary" style="width:100%" onclick="saveGame()">💾 セーブ</button>
   <button class="action secondary" style="width:100%;margin-top:7px" onclick="loadGame()">📂 ロード</button>
 </aside>
 
 <main>
-
 <section class="panel">
   <div class="time-display" id="dateDisplay">1936年1月1日</div>
   <div class="time-controls">
@@ -372,8 +256,7 @@ footer {
     <div id="recentLog" class="log"></div>
   </section>
 </div>
-
- <div id="page-map" class="page hidden">
+<div id="page-map" class="page hidden">
   <section class="panel">
     <h2>🗺️ 世界情勢（1936年・直接タップ式）</h2>
     <div id="world-map">
@@ -394,7 +277,6 @@ footer {
   </section>
 </div>
 
-
 <div id="page-politics" class="page hidden">
   <section class="panel">
     <h2>🏛️ 国内政治</h2>
@@ -412,116 +294,73 @@ footer {
     <div id="slotUpgradeList"></div>
   </section>
 </div>
-
 <div id="page-economy" class="page hidden">
   <section class="panel">
     <h2>🏭 経済・建設</h2>
     <div class="cards">
-      <div class="stat"><small>有効工業力（貸与差引）</small><strong id="economyIndustry">50</strong></div>
+      <div class="stat"><small>有効工業力</small><strong id="economyIndustry">50</strong></div>
       <div class="stat"><small>有効軍需工場</small><strong id="economyMilFactory">5</strong></div>
       <div class="stat"><small>有効造船所</small><strong id="economyDockyard">4</strong></div>
       <div class="stat"><small>資金</small><strong id="economyMoney">500</strong></div>
     </div>
     <div class="content-grid" style="margin-top:12px">
-      <div class="info-box">
-        <h3>🏢 工業開発計画</h3>
-        <p class="muted">基礎工業力を高め、毎月の資金収入と貿易枠を増やす。</p>
-        <button class="action" onclick="buildIndustry()">工業開発（資金100）</button>
-      </div>
-      <div class="info-box">
-        <h3>🏭 軍需工場の建設</h3>
-        <p class="muted">軍需工場を1つ増設し、航空機・陸軍の生産速度を高める。</p>
-        <button class="action" onclick="buildMilFactory()">軍需工場建設（資金120）</button>
-      </div>
-      <div class="info-box">
-        <h3>⚓ 造船所の建設</h3>
-        <p class="muted">造船所を1つ増設し、艦艇・輸送船の建造速度を高める。</p>
-        <button class="action" onclick="buildDockyard()">造船所建設（資金120）</button>
-      </div>
-      <div class="info-box">
-        <h3>⛏️ 国内資源採掘・精製</h3>
-        <p class="muted">国内の鉄鋼産出+2、アルミニウム産出+1を増強する。</p>
-        <button class="action" onclick="buildResourceMine()">採掘・精製所開発（資金140）</button>
-      </div>
-      <div class="info-box">
-        <h3>🧪 人造石油・合成ゴム工場</h3>
-        <p class="muted">石炭液化と合成ゴム技術により石油+2、ゴム+2を国内産出する。</p>
-        <button class="action" onclick="buildSyntheticRefinery()">合成工場建設（資金160）</button>
-      </div>
+      <div class="info-box"><h3>🏢 工業開発計画</h3><p class="muted">基礎工業力と月収を増やす。</p><button class="action" onclick="buildIndustry()">工業開発（100）</button></div>
+      <div class="info-box"><h3>🏭 軍需工場の建設</h3><p class="muted">陸・空の生産速度を上げる。</p><button class="action" onclick="buildMilFactory()">軍需建設（120）</button></div>
+      <div class="info-box"><h3>⚓ 造船所の建設</h3><p class="muted">艦艇の建造速度を上げる。</p><button class="action" onclick="buildDockyard()">造船建設（120）</button></div>
+      <div class="info-box"><h3>⛏️ 国内資源採掘</h3><p class="muted">鉄鋼+2、アルミ+1を増産。</p><button class="action" onclick="buildResourceMine()">採掘開発（140）</button></div>
+      <div class="info-box"><h3>🧪 合成燃料・ゴム工場</h3><p class="muted">石油+2、ゴム+2を国内産出。</p><button class="action" onclick="buildSyntheticRefinery()">合成建設（160）</button></div>
     </div>
   </section>
 </div>
 
 <div id="page-trade" class="page hidden">
-  <section class="panel">
-    <h2>🚢 資源バランス・貿易管理</h2>
-    <p class="muted">資源8単位につき「工業力1」「軍需工場1」「造船所1」の貸与、または「余剰兵器1つ（180日契約）」で輸入できる。</p>
-    <div id="resourceSummaryPanel"></div>
-  </section>
-
-  <section class="panel">
-    <h2>📜 貿易法の制定（輸出比率と内政ボーナス）</h2>
-    <div id="tradeLawPanel"></div>
-  </section>
-
-  <section class="panel">
-    <h2>🤝 貿易交渉・契約一覧</h2>
-    <div id="tradeContractsPanel" style="margin-bottom:16px;"></div>
-    <div id="tradeMarketPanel"></div>
-  </section>
+  <section class="panel"><h2>🚢 資源・貿易管理</h2><div id="resourceSummaryPanel"></div></section>
+  <section class="panel"><h2>📜 貿易法の制定</h2><div id="tradeLawPanel"></div></section>
+  <section class="panel"><h2>🤝 貿易交渉・契約</h2><div id="tradeContractsPanel" style="margin-bottom:16px;"></div><div id="tradeMarketPanel"></div></section>
 </div>
-
 <div id="page-research" class="page hidden">
   <section class="panel">
-    <h2>🔬 研究開発（大日本帝国）</h2>
-    <p class="muted">史実年より前に開発を開始すると先行研究デバフが発生する。研究枠は全分野共通。</p>
+    <h2>🔬 研究開発</h2>
     <div style="display:flex; gap:8px; margin-bottom:14px;">
-      <button id="tabBtnAir" class="action gold" onclick="switchResearchTab('air')">✈️ 空軍ツリー</button>
-      <button id="tabBtnNavy" class="action secondary" onclick="switchResearchTab('navy')">⚓ 海軍ツリー</button>
-      <button id="tabBtnArmy" class="action secondary" onclick="switchResearchTab('army')">🪖 陸軍ツリー</button>
+      <button id="tabBtnAir" class="action gold" onclick="switchResearchTab('air')">✈️ 空軍</button>
+      <button id="tabBtnNavy" class="action secondary" onclick="switchResearchTab('navy')">⚓ 海軍</button>
+      <button id="tabBtnArmy" class="action secondary" onclick="switchResearchTab('army')">🪖 陸軍</button>
     </div>
     <div id="researchList"></div>
   </section>
 </div>
 
 <div id="page-diplomacy" class="page hidden">
-  <section class="panel">
-    <h2>🤝 外交・国際関係</h2>
-    <p class="muted">関係値が -20 以下になると新規貿易が不可になり、-50 以下で強制禁輸（契約破棄）となる。</p>
-    <div id="diplomacyTableContainer"></div>
-  </section>
+  <section class="panel"><h2>🤝 外交</h2><div id="diplomacyTableContainer"></div></section>
 </div>
-
 
 <div id="page-military" class="page hidden">
   <section class="panel">
-    <h2>🪖 帝国陸軍・陸軍編成</h2>
+    <h2>🪖 陸軍編成</h2>
     <div class="cards">
-      <div class="stat"><small>保有師団数</small><strong id="milArmyCount">0 師団</strong></div>
-      <div class="stat"><small>陸軍 総火力（バフ込）</small><strong id="milArmyAttack">0</strong></div>
-      <div class="stat"><small>陸軍 平均速度</small><strong id="milArmySpeed">0</strong></div>
+      <div class="stat"><small>師団数</small><strong id="milArmyCount">0 師団</strong></div>
+      <div class="stat"><small>総火力</small><strong id="milArmyAttack">0</strong></div>
+      <div class="stat"><small>平均速度</small><strong id="milArmySpeed">0</strong></div>
     </div>
     <div id="armyBuffPanel" style="margin-top:14px"></div>
     <div id="armyRoster" style="margin-top:14px"></div>
   </section>
-
   <section class="panel">
-    <h2>🎖️ 軍事概要・空軍編成</h2>
+    <h2>🎖️ 空軍編成</h2>
     <div class="cards">
-      <div class="stat"><small>配備航空隊数</small><strong id="milAirCount">0 隊</strong></div>
-      <div class="stat"><small>空軍 総攻撃力（バフ込）</small><strong id="milTotalAttack">0</strong></div>
-      <div class="stat"><small>航空隊 平均速度</small><strong id="milAvgSpeed">0</strong></div>
+      <div class="stat"><small>航空隊数</small><strong id="milAirCount">0 隊</strong></div>
+      <div class="stat"><small>総攻撃力</small><strong id="milTotalAttack">0</strong></div>
+      <div class="stat"><small>平均速度</small><strong id="milAvgSpeed">0</strong></div>
     </div>
     <div id="reconBuffPanel" style="margin-top:14px"></div>
     <div id="militaryRoster" style="margin-top:14px"></div>
   </section>
-
   <section class="panel">
-    <h2>⚓ 連合艦隊・海軍編成</h2>
+    <h2>⚓ 海軍編成</h2>
     <div class="cards">
-      <div class="stat"><small>保有艦艇数</small><strong id="milNavyCount">0 隻</strong></div>
-      <div class="stat"><small>艦隊 総火力（バフ込）</small><strong id="milNavyAttack">0</strong></div>
-      <div class="stat"><small>艦隊 平均速力</small><strong id="milNavySpeed">0 ノット</strong></div>
+      <div class="stat"><small>艦艇数</small><strong id="milNavyCount">0 隻</strong></div>
+      <div class="stat"><small>総火力</small><strong id="milNavyAttack">0</strong></div>
+      <div class="stat"><small>平均速力</small><strong id="milNavySpeed">0 ノット</strong></div>
     </div>
     <div id="navyBuffPanel" style="margin-top:14px"></div>
     <div id="navyRoster" style="margin-top:14px"></div>
@@ -529,52 +368,25 @@ footer {
 </div>
 
 <div id="page-production" class="page hidden">
-    <section class="panel">
-    <h2>🏭 軍需工場ライン（航空機・陸軍兵器生産）</h2>
-    <p class="muted">軍需工場の数が多いほど航空機および陸軍部隊の生産速度が上昇する（空軍・陸軍で共有）。</p>
-    <div id="productionStatus"></div>
-    <h3 style="margin-top:16px">生産可能な航空機・陸軍部隊一覧</h3>
-    <div id="productionCatalog"></div>
-  </section>
-
-  <section class="panel">
-    <h2>⚓ 造船所ライン（艦艇建造）</h2>
-    <p class="muted">造船所の数が多いほど艦艇の建造速度が上昇する。軍需工場と並行して稼働可能。</p>
-    <div id="navalProductionStatus"></div>
-    <h3 style="margin-top:16px">建造可能な艦艇一覧</h3>
-    <div id="navalProductionCatalog"></div>
-  </section>
+  <section class="panel"><h2>🏭 軍需工場ライン</h2><div id="productionStatus"></div><div id="productionCatalog"></div></section>
+  <section class="panel"><h2>⚓ 造船所ライン</h2><div id="navalProductionStatus"></div><div id="navalProductionCatalog"></div></section>
 </div>
 
 <div id="page-log" class="page hidden">
-  <section class="panel">
-    <h2>📜 国家記録</h2>
-    <div id="fullLog" class="log"></div>
-  </section>
+  <section class="panel"><h2>📜 国家記録</h2><div id="fullLog" class="log"></div></section>
 </div>
-
 </main>
 </div>
 
-
-<footer>
-WORLD STRATEGY 1936 · Historical Grand Strategy Project
-</footer>
+<footer>WORLD STRATEGY 1936 · Historical Grand Strategy Project</footer>
 
 <script>
-// ===================================
-// 1. 国家データ・初期資源・外交関係値（日本専用プレイ）
-// ===================================
-
 const countries = {
-  // アジア・太平洋
   JAP: { name: "大日本帝国", region: "asia", capital: "東京", industry: 50, milFactory: 5, dockyard: 4, stability: 70, politicalPower: 100, money: 500, player: true, relation: 100, color: "#e63946", resources: { oil: 2, steel: 8, aluminum: 2, rubber: 0 } },
   CHI: { name: "中華民国", region: "asia", capital: "南京", industry: 25, milFactory: 2, dockyard: 1, stability: 45, politicalPower: 50, money: 250, player: false, relation: -10, color: "#f4a261", resources: { oil: 2, steel: 10, aluminum: 2, rubber: 2 } },
   SIA: { name: "シャム（タイ）", region: "asia", capital: "バンコク", industry: 10, milFactory: 1, dockyard: 0, stability: 65, politicalPower: 40, money: 150, player: false, relation: 15, color: "#2a9d8f", resources: { oil: 0, steel: 2, aluminum: 0, rubber: 8 } },
   AST: { name: "オーストラリア", region: "asia", capital: "キャンベラ", industry: 22, milFactory: 2, dockyard: 2, stability: 80, politicalPower: 60, money: 350, player: false, relation: 0, color: "#48cae4", resources: { oil: 0, steel: 12, aluminum: 6, rubber: 0 } },
   NZL: { name: "ニュージーランド", region: "asia", capital: "ウェリントン", industry: 10, milFactory: 1, dockyard: 1, stability: 85, politicalPower: 50, money: 200, player: false, relation: 0, color: "#90e0ef", resources: { oil: 0, steel: 4, aluminum: 2, rubber: 0 } },
-
-  // ヨーロッパ（主要国＋独立国）
   GER: { name: "ドイツ国", region: "europe", capital: "ベルリン", industry: 65, milFactory: 8, dockyard: 4, stability: 65, politicalPower: 80, money: 600, player: false, relation: 25, color: "#6c757d", resources: { oil: 4, steel: 28, aluminum: 16, rubber: 0 } },
   ENG: { name: "イギリス（英領インド含む）", region: "europe", capital: "ロンドン", industry: 85, milFactory: 7, dockyard: 10, stability: 80, politicalPower: 90, money: 900, player: false, relation: 0, color: "#c1121f", resources: { oil: 16, steel: 24, aluminum: 16, rubber: 32 } },
   FRA: { name: "フランス（インドシナ含む）", region: "europe", capital: "パリ", industry: 65, milFactory: 6, dockyard: 5, stability: 70, politicalPower: 75, money: 700, player: false, relation: 0, color: "#3a86ff", resources: { oil: 4, steel: 20, aluminum: 18, rubber: 16 } },
@@ -594,8 +406,6 @@ const countries = {
   ROM: { name: "ルーマニア", region: "europe", capital: "ブカレスト", industry: 18, milFactory: 2, dockyard: 1, stability: 60, politicalPower: 50, money: 240, player: false, relation: 5, color: "#f9c74f", resources: { oil: 20, steel: 6, aluminum: 2, rubber: 0 } },
   YUG: { name: "ユーゴスラビア", region: "europe", capital: "ベオグラード", industry: 16, milFactory: 1, dockyard: 1, stability: 55, politicalPower: 45, money: 200, player: false, relation: 0, color: "#7209b7", resources: { oil: 0, steel: 8, aluminum: 8, rubber: 0 } },
   GRE: { name: "ギリシャ", region: "europe", capital: "アテネ", industry: 12, milFactory: 1, dockyard: 1, stability: 60, politicalPower: 45, money: 180, player: false, relation: 0, color: "#4ea8de", resources: { oil: 0, steel: 4, aluminum: 6, rubber: 0 } },
-
-  // 米州・中東・アフリカ（独立国）
   USA: { name: "アメリカ合衆国（比含む）", region: "americas_me", capital: "ワシントン", industry: 100, milFactory: 10, dockyard: 10, stability: 85, politicalPower: 100, money: 1200, player: false, relation: 10, color: "#277da1", resources: { oil: 48, steel: 40, aluminum: 28, rubber: 8 } },
   CAN: { name: "カナダ", region: "americas_me", capital: "オタワ", industry: 28, milFactory: 3, dockyard: 2, stability: 85, politicalPower: 70, money: 450, player: false, relation: 0, color: "#f94144", resources: { oil: 4, steel: 16, aluminum: 18, rubber: 0 } },
   MEX: { name: "メキシコ", region: "americas_me", capital: "メキシコシティ", industry: 16, milFactory: 1, dockyard: 1, stability: 60, politicalPower: 50, money: 250, player: false, relation: 5, color: "#43aa8b", resources: { oil: 16, steel: 6, aluminum: 2, rubber: 2 } },
@@ -607,8 +417,7 @@ const countries = {
   SAU: { name: "サウジアラビア", region: "americas_me", capital: "リヤド", industry: 8, milFactory: 0, dockyard: 0, stability: 70, politicalPower: 50, money: 160, player: false, relation: 5, color: "#2d6a4f", resources: { oil: 16, steel: 0, aluminum: 0, rubber: 0 } },
   EGY: { name: "エジプト王国", region: "americas_me", capital: "カイロ", industry: 12, milFactory: 1, dockyard: 1, stability: 60, politicalPower: 45, money: 200, player: false, relation: 0, color: "#e9c46a", resources: { oil: 4, steel: 2, aluminum: 0, rubber: 0 } },
   SAF: { name: "南アフリカ連邦", region: "americas_me", capital: "プレトリア", industry: 18, milFactory: 2, dockyard: 1, stability: 75, politicalPower: 60, money: 320, player: false, relation: 0, color: "#f8961e", resources: { oil: 0, steel: 14, aluminum: 4, rubber: 0 } },
-  ETH: { name: "エチオピア帝国", region: "americas_me", capital: "アディスアベバ", industry: 6, milFactory: 0, dockyard: 0, stability: 50, politicalPower: 40, money: 100, player: false, relation: 10, color: "#6a994e", resources: { oil: 0, steel: 2, aluminum: 0, rubber: 2 } } ,
-  
+  ETH: { name: "エチオピア帝国", region: "americas_me", capital: "アディスアベバ", industry: 6, milFactory: 0, dockyard: 0, stability: 50, politicalPower: 40, money: 100, player: false, relation: 10, color: "#6a994e", resources: { oil: 0, steel: 2, aluminum: 0, rubber: 2 } },
   IRE: { name: "アイルランド", region: "europe", capital: "ダブリン", industry: 12, milFactory: 1, dockyard: 1, stability: 75, politicalPower: 55, money: 200, player: false, relation: 0, color: "#52b788", resources: { oil: 0, steel: 2, aluminum: 0, rubber: 0 } },
   DEN: { name: "デンマーク", region: "europe", capital: "コペンハーゲン", industry: 16, milFactory: 1, dockyard: 2, stability: 85, politicalPower: 60, money: 280, player: false, relation: 5, color: "#e63946", resources: { oil: 0, steel: 4, aluminum: 2, rubber: 0 } },
   AUS: { name: "オーストリア", region: "europe", capital: "ウィーン", industry: 18, milFactory: 2, dockyard: 0, stability: 55, politicalPower: 45, money: 220, player: false, relation: 5, color: "#d62828", resources: { oil: 2, steel: 8, aluminum: 4, rubber: 0 } },
@@ -626,8 +435,6 @@ const countries = {
   CUB: { name: "キューバ", region: "americas_me", capital: "ハバナ", industry: 11, milFactory: 1, dockyard: 0, stability: 60, politicalPower: 45, money: 190, player: false, relation: 0, color: "#219ebc", resources: { oil: 0, steel: 6, aluminum: 2, rubber: 0 } },
   LIB: { name: "リベリア", region: "americas_me", capital: "モンロビア", industry: 5, milFactory: 0, dockyard: 0, stability: 65, politicalPower: 40, money: 110, player: false, relation: 0, color: "#606c38", resources: { oil: 0, steel: 2, aluminum: 0, rubber: 8 } }
 };
-
-
 const TRADE_LAWS = {
   free: { id: "free", name: "自由貿易", exportRatio: 0.80, prodBonus: 0.15, researchBonus: 0.10, desc: "資源の80%が市場に出るが、生産速度+15%・研究速度+10%の強力なボーナス。" },
   export: { id: "export", name: "輸出重視", exportRatio: 0.50, prodBonus: 0.10, researchBonus: 0.05, desc: "資源の50%が市場に出る。生産速度+10%・研究速度+5%。" },
@@ -660,11 +467,89 @@ function getPlayer() {
 function getTradeLaw() {
   return TRADE_LAWS[gameState.tradeLaw || "export"] || TRADE_LAWS.export;
 }
+const japaneseAirTree = [
+  { id: "af_1", branch: "air", cat: "艦上戦闘機系統", year: 1936, name: "九六式艦上戦闘機", days: 25, req: null, desc: "日本海軍初の全金属製単葉戦闘機。", weapon: { type: "combat", name: "九六式艦戦隊", attack: 25, speed: 45, cost: 25 } },
+  { id: "af_2", branch: "air", cat: "艦上戦闘機系統", year: 1940, name: "零式艦上戦闘機二一型", days: 45, req: "af_1", desc: "圧倒的な航続距離と格闘性能を誇る主力艦戦。", weapon: { type: "combat", name: "零戦二一型隊", attack: 48, speed: 56, cost: 35 } },
+  { id: "af_3", branch: "air", cat: "艦上戦闘機系統", year: 1942, name: "零式艦上戦闘機五二型", days: 55, req: "af_2", desc: "推力式単排気管により速度と武装を強化した改良型。", weapon: { type: "combat", name: "零戦五二型隊", attack: 60, speed: 60, cost: 40 } },
+  { id: "af_4", branch: "air", cat: "艦上戦闘機系統", year: 1945, name: "艦上戦闘機 烈風", days: 90, req: "af_3", desc: "大馬力エンジンを搭載した次世代艦上戦闘機の決定版。", weapon: { type: "combat", name: "烈風艦戦隊", attack: 88, speed: 72, cost: 55 } },
+  { id: "ai_1", branch: "air", cat: "局地迎撃機系統", year: 1942, name: "局地戦闘機 雷電", days: 55, req: "af_2", desc: "太い胴体に大出力エンジンを積んだ重武装迎撃機。", weapon: { type: "combat", name: "雷電迎撃隊", attack: 65, speed: 62, cost: 45 } },
+  { id: "ai_2", branch: "air", cat: "局地迎撃機系統", year: 1944, name: "局地戦闘機 紫電改", days: 75, req: "ai_1", desc: "自動空戦フラップと20mm機銃4門を備えた精鋭迎撃機。", weapon: { type: "combat", name: "紫電改飛行隊", attack: 82, speed: 68, cost: 50 } },
+  { id: "ai_3", branch: "air", cat: "局地迎撃機系統", year: 1945, name: "試製 震電", days: 105, req: "ai_2", desc: "エンテ型（前翼式）を採用した超高速・重火力迎撃機。", weapon: { type: "combat", name: "震電特別隊", attack: 115, speed: 80, cost: 70 } },
+  { id: "al_1", branch: "air", cat: "陸軍戦闘機系統", year: 1937, name: "九七式戦闘機", days: 30, req: null, desc: "軽快な運動性を誇る陸軍初の低翼単葉戦闘機。", weapon: { type: "combat", name: "九七戦飛行隊", attack: 28, speed: 48, cost: 25 } },
+  { id: "al_2", branch: "air", cat: "陸軍戦闘機系統", year: 1941, name: "一式戦闘機「隼」", days: 45, req: "al_1", desc: "蝶型空戦フラップを備えた陸軍の主力軽戦闘機。", weapon: { type: "combat", name: "隼飛行戦隊", attack: 50, speed: 58, cost: 35 } },
+  { id: "al_3", branch: "air", cat: "陸軍戦闘機系統", year: 1944, name: "四式戦闘機「疾風」", days: 80, req: "al_2", desc: "大東亜決戦機と呼ばれた高速・重武装の万能戦闘機。", weapon: { type: "combat", name: "疾風飛行戦隊", attack: 85, speed: 74, cost: 50 } },
 
-// ===================================
-// 1.5 HoI4式 資源バランス＆工場貸与計算
-// ===================================
+  { id: "ac_1", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1936, name: "九六式艦上爆撃機", days: 25, req: null, desc: "空母機動部隊の初期急降下爆撃機。", weapon: { type: "combat", name: "九六式艦爆隊", attack: 30, speed: 36, cost: 25 } },
+  { id: "ac_2", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1937, name: "九七式艦上攻撃機", days: 30, req: "ac_1", desc: "雷撃と水平爆撃をこなす高性能艦上攻撃機。", weapon: { type: "combat", name: "九七式艦攻隊", attack: 44, speed: 38, cost: 30 } },
+  { id: "ac_3", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1940, name: "九九式艦上爆撃機", days: 40, req: "ac_2", desc: "高い急降下精度を誇る主力艦上爆撃機。", weapon: { type: "combat", name: "九九式艦爆隊", attack: 58, speed: 43, cost: 35 } },
+  { id: "ac_4", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1943, name: "艦上攻撃機「天山」・艦上爆撃機「彗星」", days: 65, req: "ac_3", desc: "高速化を実現した次世代の艦載攻撃・急降下爆撃機群。", weapon: { type: "combat", name: "天山・彗星攻撃隊", attack: 80, speed: 54, cost: 48 } },
+  { id: "ac_5", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1945, name: "艦上攻撃機「流星」", days: 90, req: "ac_4", desc: "艦爆と艦攻の任務を1機でこなす逆ガル翼の万能攻撃機。", weapon: { type: "combat", name: "流星攻撃隊", attack: 105, speed: 60, cost: 60 } },
+  { id: "ab_1", branch: "air", cat: "陸上攻撃・重爆撃機系統", year: 1936, name: "九六式陸上攻撃機", days: 35, req: null, desc: "長大な航続力で渡洋爆撃を可能にした双発陸上攻撃機。", weapon: { type: "combat", name: "九六式陸攻隊", attack: 45, speed: 35, cost: 40 } },
+  { id: "ab_2", branch: "air", cat: "陸上攻撃・重爆撃機系統", year: 1941, name: "一式陸上攻撃機", days: 55, req: "ab_1", desc: "葉巻型の胴体に長距離雷撃・爆撃能力を備えた主力陸攻。", weapon: { type: "combat", name: "一式陸攻隊", attack: 72, speed: 44, cost: 50 } },
+  { id: "ab_3", branch: "air", cat: "陸上攻撃・重爆撃機系統", year: 1944, name: "四式重爆撃機「飛龍」", days: 80, req: "ab_2", desc: "戦闘機並みの運動性と雷撃能力を併せ持つ陸軍の傑作重爆。", weapon: { type: "combat", name: "飛龍重爆隊", attack: 98, speed: 55, cost: 65 } },
+  { id: "ab_4", branch: "air", cat: "陸上攻撃・重爆撃機系統", year: 1945, name: "試製 連山", days: 110, req: "ab_3", desc: "排気タービン過給器を備えた4発大型戦略爆撃機。", weapon: { type: "combat", name: "連山重爆撃隊", attack: 135, speed: 62, cost: 85 } },
+  { id: "aj_1", branch: "air", cat: "次世代エンジン・ジェット系統", year: 1943, name: "大馬力発動機・排気タービン研究", days: 60, req: null, desc: "2,000馬力級エンジンと高高度過給技術の確立。工業力も向上する。", bonusIndustry: 3, weapon: null },
+  { id: "aj_2", branch: "air", cat: "次世代エンジン・ジェット系統", year: 1945, name: "特殊攻撃機「橘花」", days: 95, req: "aj_1", desc: "国産ターボジェットエンジン「ネ20」を搭載した日本初のジェット機。", weapon: { type: "combat", name: "橘花ジェット隊", attack: 120, speed: 88, cost: 75 } },
+  { id: "aj_3", branch: "air", cat: "次世代エンジン・ジェット系統", year: 1946, name: "局地戦闘機「秋水」", days: 120, req: "aj_2", desc: "ロケット推進により成層圏の敵爆撃機を瞬時に迎撃する防空の切り札。", weapon: { type: "combat", name: "秋水ロケット隊", attack: 150, speed: 105, cost: 90 } },
+  { id: "ar_1", branch: "air", cat: "偵察・哨戒機系統", year: 1937, name: "九七式司令部偵察機", days: 30, req: null, desc: "高速力で敵防空網を突破する陸軍の戦略偵察機。", weapon: { type: "recon", name: "九七式司偵隊", speed: 52, cost: 25, buffAtkPct: 8, buffSpeed: 2, buffDesc: "全空軍 攻撃力+8% / 速度+2" } },
+  { id: "ar_2", branch: "air", cat: "偵察・哨戒機系統", year: 1941, name: "一〇〇式司令部偵察機「新司偵」", days: 50, req: "ar_1", desc: "世界最高水準の高速性能を誇る戦略偵察機。作戦精度が飛躍的に向上。", weapon: { type: "recon", name: "新司偵部隊", speed: 66, cost: 35, buffAtkPct: 15, buffSpeed: 4, buffDesc: "全空軍 攻撃力+15% / 速度+4" } },
+  { id: "ar_3", branch: "air", cat: "偵察・哨戒機系統", year: 1943, name: "艦上偵察機「彩雲」", days: 70, req: "ar_2", desc: "「我に追いつくグラマンなし」と謳われた超高速艦上偵察機。", weapon: { type: "recon", name: "彩雲偵察隊", speed: 75, cost: 45, buffAtkPct: 25, buffSpeed: 6, buffDesc: "全空軍 攻撃力+25% / 速度+6" } }
+];
+const japaneseNavyTree = [
+  { id: "nb_1", branch: "navy", cat: "戦艦系統", year: 1936, name: "金剛型・扶桑型 近代化改装", days: 35, req: null, desc: "機関換装と防御強化により高速戦艦へと生まれ変わった主力戦艦。", ship: { type: "warship", name: "金剛型高速戦艦", attack: 85, speed: 30, cost: 55 } },
+  { id: "nb_2", branch: "navy", cat: "戦艦系統", year: 1938, name: "長門型戦艦 改装型", days: 50, req: "nb_1", desc: "41cm連装砲を搭載し「ビッグセブン」と恐れられた連合艦隊の象徴。", ship: { type: "warship", name: "長門型戦艦", attack: 110, speed: 25, cost: 70 } },
+  { id: "nb_3", branch: "navy", cat: "戦艦系統", year: 1941, name: "大和型超弩級戦艦", days: 95, req: "nb_2", desc: "46cm三連装砲9門と圧倒的装甲を備えた史上最大の戦艦。", ship: { type: "warship", name: "大和型戦艦", attack: 185, speed: 27, cost: 120 } },
+  { id: "nb_4", branch: "navy", cat: "戦艦系統", year: 1945, name: "超大和型戦艦（改大和型）", days: 130, req: "nb_3", desc: "51cm連装砲を搭載した究極の決戦用超巨砲戦艦計画。", ship: { type: "warship", name: "超大和型戦艦", attack: 240, speed: 28, cost: 160 } },
+  { id: "nc_1", branch: "navy", cat: "正規空母系統", year: 1937, name: "蒼龍型・飛龍型航空母艦", days: 45, req: null, desc: "日本海軍が本格的に設計した高速・中型正規空母。", ship: { type: "warship", name: "飛龍型正規空母", attack: 95, speed: 34, cost: 65 } },
+  { id: "nc_2", branch: "navy", cat: "正規空母系統", year: 1941, name: "翔鶴型航空母艦", days: 70, req: "nc_1", desc: "高い搭載能力と34ノットの高速力を兼ね備えた最優秀正規空母。", ship: { type: "warship", name: "翔鶴型正規空母", attack: 135, speed: 34, cost: 85 } },
+  { id: "nc_3", branch: "navy", cat: "正規空母系統", year: 1944, name: "装甲空母「大鳳」", days: 95, req: "nc_2", desc: "飛行甲板に重装甲を施し、被弾時の生残性を高めた次世代正規空母。", ship: { type: "warship", name: "大鳳型装甲空母", attack: 165, speed: 33, cost: 105 } },
+  { id: "nc_4", branch: "navy", cat: "正規空母系統", year: 1945, name: "超大型空母「信濃」", days: 120, req: "nc_3", desc: "大和型船体を流用した世界最大の重装甲航空母艦。", ship: { type: "warship", name: "信濃型超大型空母", attack: 200, speed: 27, cost: 130 } },
+  { id: "nl_1", branch: "navy", cat: "軽空母系統", year: 1936, name: "龍驤型・祥鳳型軽空母", days: 30, req: null, desc: "機動部隊の補助や船団護衛を担う量産型軽空母。", ship: { type: "warship", name: "祥鳳型軽空母", attack: 55, speed: 28, cost: 40 } },
+  { id: "nl_2", branch: "navy", cat: "軽空母系統", year: 1942, name: "飛鷹型・千歳型軽空母", days: 50, req: "nl_1", desc: "優秀貨客船や水上機母艦を改装し、戦力を迅速に補う中型空母。", ship: { type: "warship", name: "飛鷹型軽空母", attack: 80, speed: 29, cost: 52 } },
+  { id: "nca_1", branch: "navy", cat: "巡洋艦系統", year: 1936, name: "高雄型・最上型重巡洋艦", days: 30, req: null, desc: "20cm砲10門と酸素魚雷を備えた世界屈指の重武装巡洋艦。", ship: { type: "warship", name: "最上型重巡洋艦", attack: 52, speed: 35, cost: 35 } },
+  { id: "nca_2", branch: "navy", cat: "巡洋艦系統", year: 1939, name: "利根型重巡洋艦", days: 45, req: "nca_1", desc: "主砲を前部に集中し、後部に強力な水上偵察機運用能力を備えた艦隊の眼。", ship: { type: "warship", name: "利根型重巡洋艦", attack: 68, speed: 35, cost: 42 } },
+  { id: "nca_3", branch: "navy", cat: "巡洋艦系統", year: 1943, name: "阿賀野型軽巡洋艦", days: 60, req: "nca_2", desc: "水雷戦隊の旗艦として設計された近代的軽巡洋艦。", ship: { type: "warship", name: "阿賀野型軽巡洋艦", attack: 75, speed: 35, cost: 45 } },
+  { id: "nd_1", branch: "navy", cat: "駆逐艦系統", year: 1937, name: "朝潮型・陽炎型駆逐艦", days: 25, req: null, desc: "艦隊決戦の主力となる完成された大型艦隊駆逐艦。", ship: { type: "warship", name: "陽炎型駆逐艦", attack: 32, speed: 35, cost: 22 } },
+  { id: "nd_2", branch: "navy", cat: "駆逐艦系統", year: 1942, name: "防空駆逐艦「秋月型」", days: 45, req: "nd_1", desc: "長10cm高角砲8門を備え、空母機動部隊を敵機から守る防空の要。", ship: { type: "warship", name: "秋月型防空駆逐艦", attack: 48, speed: 33, cost: 30 } },
+  { id: "nd_3", branch: "navy", cat: "駆逐艦系統", year: 1943, name: "高速駆逐艦「島風」", days: 60, req: "nd_2", desc: "40ノット超の驚異的速力と五連装魚雷発射管3基を備えた重雷装駆逐艦。", ship: { type: "warship", name: "島風型駆逐艦", attack: 65, speed: 40, cost: 38 } },
+  { id: "ns_1", branch: "navy", cat: "潜水艦系統", year: 1938, name: "巡潜乙型潜水艦", days: 35, req: null, desc: "水上偵察機を搭載し、太平洋全域で通商破壊や偵察を行う大型潜水艦。", ship: { type: "warship", name: "伊号巡潜乙型", attack: 42, speed: 23, cost: 28 } },
+  { id: "ns_2", branch: "navy", cat: "潜水艦系統", year: 1944, name: "潜特型潜水艦（伊四〇〇型）", days: 85, req: "ns_1", desc: "特殊攻撃機「晴嵐」3機を搭載し地球一周の航続力を誇る潜水空母。", ship: { type: "warship", name: "伊四〇〇型潜水空母", attack: 90, speed: 19, cost: 65 } },
+  { id: "nt_1", branch: "navy", cat: "海軍技術・支援枠", year: 1936, name: "九三式酸素魚雷・夜戦戦術", days: 30, req: null, desc: "無航跡・長射程の酸素魚雷と精強な夜戦訓練により水雷戦力が劇的に向上。", ship: { type: "doctrine", name: "酸素魚雷・夜戦戦術", cost: 30, buffAtkPct: 10, buffSpeed: 1, buffDesc: "全艦隊 火力+10% / 速力+1ノット" } },
+  { id: "nt_2", branch: "navy", cat: "海軍技術・支援枠", year: 1941, name: "第一航空艦隊・集中運用ドクトリン", days: 55, req: "nt_1", desc: "複数の空母を集中運用し、圧倒的な航空打撃力を発揮する機動部隊戦術。", ship: { type: "doctrine", name: "空母機動部隊戦術", cost: 45, buffAtkPct: 20, buffSpeed: 2, buffDesc: "全艦隊 火力+20% / 速力+2ノット" } },
+  { id: "nt_3", branch: "navy", cat: "海軍技術・支援枠", year: 1943, name: "艦載電探・統合防空指揮システム", days: 75, req: "nt_2", desc: "対空・対水上レーダーと直衛戦闘機の管制により艦隊の攻防力が飛躍的に向上。", ship: { type: "doctrine", name: "艦載電探・防空管制", cost: 60, buffAtkPct: 30, buffSpeed: 3, buffDesc: "全艦隊 火力+30% / 速力+3ノット" } }
+];
+const japaneseArmyTree = [
+  { id: "gi_1", branch: "army", cat: "歩兵装備・師団編成系統", year: 1936, name: "三八式歩兵銃・常設師団編成", days: 25, req: null, desc: "日本陸軍の基幹となる精強な常設歩兵師団。", unit: { type: "division", name: "常設歩兵師団", attack: 22, speed: 12, cost: 20 } },
+  { id: "gi_2", branch: "army", cat: "歩兵装備・師団編成系統", year: 1939, name: "九九式小銃・軽機関銃分隊強化", days: 40, req: "gi_1", desc: "7.7mm弾採用の九九式小銃と軽機関銃で分隊火力を向上。", unit: { type: "division", name: "九九式装備歩兵師団", attack: 36, speed: 13, cost: 26 } },
+  { id: "gi_3", branch: "army", cat: "歩兵装備・師団編成系統", year: 1942, name: "精鋭歩兵師団（重機関銃・擲弾筒集中）", days: 60, req: "gi_2", desc: "九二式重機関銃と八九式重擲弾筒を集中配備した実戦師団。", unit: { type: "division", name: "精鋭歩兵師団", attack: 55, speed: 14, cost: 34 } },
+  { id: "gi_4", branch: "army", cat: "歩兵装備・師団編成系統", year: 1945, name: "四式自動小銃・本土決戦師団編成", days: 85, req: "gi_3", desc: "半自動小銃と対戦車火器を大量配備した決戦歩兵師団。", unit: { type: "division", name: "決戦装備歩兵師団", attack: 78, speed: 15, cost: 42 } },
+  { id: "gt_1", branch: "army", cat: "戦車・機甲系統", year: 1936, name: "八九式中戦車・九五式軽戦車", days: 30, req: null, desc: "歩兵支援と機動偵察を担う初期戦車連隊。", unit: { type: "division", name: "九五式・八九式戦車連隊", attack: 35, speed: 24, cost: 32 } },
+  { id: "gt_2", branch: "army", cat: "戦車・機甲系統", year: 1938, name: "九七式中戦車「チハ」", days: 45, req: "gt_1", desc: "日本陸軍を代表する主力中戦車。新砲塔で対戦車能力も強化。", unit: { type: "division", name: "九七式中戦車連隊", attack: 56, speed: 26, cost: 42 } },
+  { id: "gt_3", branch: "army", cat: "戦車・機甲系統", year: 1942, name: "一式中戦車「チヘ」・三式中戦車「チヌ」", days: 70, req: "gt_2", desc: "75mm戦車砲と強化装甲を備えた本土決戦用中戦車部隊。", unit: { type: "division", name: "三式中戦車師団", attack: 88, speed: 28, cost: 58 } },
+  { id: "gt_4", branch: "army", cat: "戦車・機甲系統", year: 1945, name: "四式中戦車「チト」・五式中戦車「チリ」", days: 105, req: "gt_3", desc: "長砲身75mm砲と重装甲を誇る日本機甲部隊の集大成。", unit: { type: "division", name: "四式・五式重中戦車師団", attack: 130, speed: 30, cost: 80 } },
+  { id: "ga_1", branch: "army", cat: "火砲・野戦砲兵系統", year: 1936, name: "九〇式野砲・九一式十糎榴弾砲", days: 25, req: null, desc: "長射程と機動力を兼ね備えた野戦砲兵連隊。", unit: { type: "division", name: "野戦砲兵連隊", attack: 40, speed: 10, cost: 28 } },
+  { id: "ga_2", branch: "army", cat: "火砲・野戦砲兵系統", year: 1939, name: "九六式十五糎榴弾砲", days: 45, req: "ga_1", desc: "高い威力と信頼性で重砲兵の主力となった15cm榴弾砲。", unit: { type: "division", name: "重榴弾砲兵連隊", attack: 64, speed: 9, cost: 38 } },
+  { id: "ga_3", branch: "army", cat: "火砲・野戦砲兵系統", year: 1943, name: "一式機動四十七粍速射砲・自走砲「ホニ」", days: 65, req: "ga_2", desc: "対戦車速射砲と75mm自走砲を組み合わせた機動砲兵部隊。", unit: { type: "division", name: "機動砲兵・ホニ自走砲隊", attack: 92, speed: 18, cost: 50 } },
+  { id: "ga_4", branch: "army", cat: "火砲・野戦砲兵系統", year: 1945, name: "試製四式十五糎自走砲「ホロ」・ロケット砲兵", days: 95, req: "ga_3", desc: "大口径自走榴弾砲と噴進砲による圧倒的制圧火力。", unit: { type: "division", name: "ホロ重自走砲・噴進砲隊", attack: 125, speed: 16, cost: 68 } },
+  { id: "gaa_1", branch: "army", cat: "高射砲・野戦防空系統", year: 1936, name: "八八式七糎野戦高射砲", days: 25, req: null, desc: "対空・対地の両用が可能な日本陸軍の主力野戦高射砲。", unit: { type: "division", name: "野戦高射砲大隊", attack: 32, speed: 11, cost: 24 } },
+  { id: "gaa_2", branch: "army", cat: "高射砲・野戦防空系統", year: 1940, name: "九九式八糎高射砲・対空機関砲分隊", days: 45, req: "gaa_1", desc: "射高と初速を高めた88mm高射砲と20mm機関砲による防空網。", unit: { type: "division", name: "八糎高射砲連隊", attack: 52, speed: 12, cost: 34 } },
+  { id: "gaa_3", branch: "army", cat: "高射砲・野戦防空系統", year: 1943, name: "三式十二糎高射砲", days: 70, req: "gaa_2", desc: "成層圏を飛ぶ大型爆撃機をも撃墜可能な超重高射砲。", unit: { type: "division", name: "三式十二糎高射砲連隊", attack: 80, speed: 10, cost: 48 } },
+  { id: "gaa_4", branch: "army", cat: "高射砲・野戦防空系統", year: 1945, name: "五式十五糎高射砲・高射レーダー連動管制", days: 100, req: "gaa_3", desc: "電探連動の射撃管制と15cm巨砲による究極の本土防空陣地。", unit: { type: "division", name: "五式十五糎高射砲隊", attack: 115, speed: 10, cost: 65 } },
 
+  { id: "gm_1", branch: "army", cat: "機械化・自動車化歩兵系統", year: 1937, name: "自動車化歩兵連隊（九四式六輪自動貨車）", days: 30, req: null, desc: "軍用トラックによる高い戦略機動力を備えた自動車化歩兵。", unit: { type: "division", name: "自動車化歩兵連隊", attack: 32, speed: 34, cost: 28 } },
+  { id: "gm_2", branch: "army", cat: "機械化・自動車化歩兵系統", year: 1941, name: "一式半装軌装甲兵車「ホハ」", days: 55, req: "gm_1", desc: "不整地走破性と装甲防御を兼ね備えたハーフトラック機械化歩兵。", unit: { type: "division", name: "機械化歩兵連隊（ホハ装備）", attack: 58, speed: 38, cost: 40 } },
+  { id: "gm_3", branch: "army", cat: "機械化・自動車化歩兵系統", year: 1944, name: "一式装甲兵車「ホキ」・独立混成機甲旅団", days: 85, req: "gm_2", desc: "全装軌装甲兵車と戦車を統合した高速機甲歩兵旅団。", unit: { type: "division", name: "独立機甲歩兵旅団", attack: 90, speed: 42, cost: 55 } },
+  { id: "gs_1", branch: "army", cat: "特殊作戦・空挺・陸戦隊系統", year: 1938, name: "特別陸戦隊・上陸用舟艇「大発動艇」", days: 35, req: null, desc: "敵前上陸作戦や島嶼防衛を担う精鋭水陸両用部隊。", unit: { type: "division", name: "海軍特別陸戦隊", attack: 45, speed: 18, cost: 30 } },
+  { id: "gs_2", branch: "army", cat: "特殊作戦・空挺・陸戦隊系統", year: 1941, name: "挺進連隊（空挺部隊・一〇〇式機関短銃）", days: 55, req: "gs_1", desc: "落下傘降下により敵後方要衝を奇襲占領する精鋭空挺連隊。", unit: { type: "division", name: "第一挺進団（空挺部隊）", attack: 68, speed: 32, cost: 42 } },
+  { id: "gs_3", branch: "army", cat: "特殊作戦・空挺・陸戦隊系統", year: 1944, name: "義烈空挺隊・夜間挺進奇襲部隊", days: 80, req: "gs_2", desc: "強行着陸と夜間斬り込み戦術を極めた特殊奇襲コマンド部隊。", unit: { type: "division", name: "義烈空挺特別隊", attack: 98, speed: 36, cost: 56 } },
+  { id: "gd_1", branch: "army", cat: "陸軍戦術・国家総動員", year: 1936, name: "夜襲・白兵突撃ドクトリン", days: 30, req: null, desc: "夜間機動と白兵戦術により全陸軍部隊の戦闘効率を引き上げる。", unit: { type: "doctrine", name: "夜襲・白兵戦術教範", cost: 25, buffAtkPct: 8, buffSpeed: 1, buffDesc: "全陸軍 火力+8% / 速度+1" } },
+  { id: "gd_2", branch: "army", cat: "陸軍戦術・国家総動員", year: 1938, name: "軍需兵器規格化・陸軍造兵廠の拡充", days: 50, req: "gd_1", desc: "兵器の規格統一と造兵廠の拡張により工業力と軍需生産能力を強化する。", bonusIndustry: 2, bonusMilFactory: 1, unit: null },
+  { id: "gd_3", branch: "army", cat: "陸軍戦術・国家総動員", year: 1941, name: "工兵・野戦兵站輸送網の整備", days: 55, req: "gd_2", desc: "架橋・築城能力と前線補給網を強化し全陸軍の継戦・機動力を高める。", unit: { type: "doctrine", name: "野戦工兵・兵站支援網", cost: 40, buffAtkPct: 15, buffSpeed: 2, buffDesc: "全陸軍 火力+15% / 速度+2" } },
+  { id: "gd_4", branch: "army", cat: "陸軍戦術・国家総動員", year: 1943, name: "国家総動員・本土決戦生産体制", days: 75, req: "gd_3", desc: "国家の総力を挙げた軍需増産体制を確立し、工業力と軍需工場を大幅増設する。", bonusIndustry: 3, bonusMilFactory: 2, unit: null },
+  { id: "gd_5", branch: "army", cat: "陸軍戦術・国家総動員", year: 1944, name: "縦深複郭陣地・対戦車肉薄戦術", days: 80, req: "gd_4", desc: "地下陣地網と対戦車肉薄攻撃を統合した粘り強い防衛・反撃ドクトリン。", unit: { type: "doctrine", name: "縦深陣地・対戦車戦術", cost: 55, buffAtkPct: 25, buffSpeed: 3, buffDesc: "全陸軍 火力+25% / 速度+3" } }
+];
+
+const allTechTree = [...japaneseAirTree, ...japaneseNavyTree, ...japaneseArmyTree];
 function getLockedCapacities() {
   let lockedInd = 0, lockedMil = 0, lockedDock = 0, usedConvoys = 0;
   (gameState.tradeContracts || []).forEach(ct => {
@@ -707,8 +592,8 @@ function getResourceBalance() {
   });
 
   let oilUse = 0, steelUse = 0, aluminumUse = 0, rubberUse = 0;
-  const prod = typeof getProductionState === "function" ? getProductionState() : { lines: [], stockpile: {} };
-  const nprod = typeof getNavalProductionState === "function" ? getNavalProductionState() : { lines: [], stockpile: {} };
+  const prod = getProductionState();
+  const nprod = getNavalProductionState();
 
   Object.entries(prod.stockpile || {}).forEach(([id, cnt]) => {
     if (cnt > 0 && !id.includes("gd_")) oilUse += cnt * 0.5;
@@ -751,11 +636,6 @@ function getResourceBalance() {
 
   return { base, domestic, exported, imported, supply, used, net, oilPenalty, prodResourcePenalty, convoyEff };
 }
-
-// ===================================
-// 2. 国家データの表示・UI連動
-// ===================================
-
 function updateUI() {
   const c = getPlayer();
   const cap = getEffectiveCapacities();
@@ -817,11 +697,6 @@ function updateUI() {
   if (typeof renderMilitary === "function") renderMilitary();
   if (typeof renderNavy === "function") renderNavy();
 }
-
-// ===================================
-// 3. 時間経過（貿易期限・月次収入）
-// ===================================
-
 function advanceDay() {
   if (!gameState.paused) return;
   nextDay();
@@ -866,6 +741,7 @@ function nextDay() {
   if (typeof updateResearchProgress === "function") updateResearchProgress();
   if (typeof updateProductionProgress === "function") updateProductionProgress();
   if (typeof updateNavalProductionProgress === "function") updateNavalProductionProgress();
+  if (typeof updateWarProgress === "function") updateWarProgress();
   updateUI();
 }
 
@@ -898,10 +774,6 @@ function runTimer() {
   }, 1000);
 }
 
-// ===================================
-// 4. 政策・経済・資源開発・外交・貿易アクション
-// ===================================
-
 function policyAction() {
   const c = getPlayer();
   if (c.politicalPower < 20) {
@@ -932,7 +804,8 @@ function buildIndustry() {
   const c = getPlayer();
   if (c.money < 100) { addLog("資金が不足しています（必要：100）。"); return; }
   c.money -= 100;
-  c.industry += 1;
+  getWarState().builtBonus.ind += 1;
+  recalculateTerritoryBonuses();
   addLog(`工業開発計画を実施！基礎工業力が ${c.industry} に上昇した。`);
   updateUI();
 }
@@ -941,7 +814,8 @@ function buildMilFactory() {
   const c = getPlayer();
   if (c.money < 120) { addLog("資金が不足しています（必要：120）。"); return; }
   c.money -= 120;
-  c.milFactory = (c.milFactory || 5) + 1;
+  getWarState().builtBonus.mil += 1;
+  recalculateTerritoryBonuses();
   addLog(`🏭 軍需工場を新設！（計 ${c.milFactory} 工場）`);
   updateUI();
 }
@@ -950,7 +824,8 @@ function buildDockyard() {
   const c = getPlayer();
   if (c.money < 120) { addLog("資金が不足しています（必要：120）。"); return; }
   c.money -= 120;
-  c.dockyard = (c.dockyard || 4) + 1;
+  getWarState().builtBonus.dock += 1;
+  recalculateTerritoryBonuses();
   addLog(`⚓ 造船所を新設！（計 ${c.dockyard} 造船所）`);
   updateUI();
 }
@@ -959,8 +834,9 @@ function buildResourceMine() {
   const c = getPlayer();
   if (c.money < 140) { addLog("資金が不足しています（必要：140）。"); return; }
   c.money -= 140;
-  c.resources.steel += 2;
-  c.resources.aluminum += 1;
+  getWarState().builtBonus.steel += 2;
+  getWarState().builtBonus.aluminum += 1;
+  recalculateTerritoryBonuses();
   addLog("⛏️ 国内鉱山・精製所を開発！鉄鋼産出 +2 / アルミ産出 +1。");
   updateUI();
 }
@@ -969,8 +845,9 @@ function buildSyntheticRefinery() {
   const c = getPlayer();
   if (c.money < 160) { addLog("資金が不足しています（必要：160）。"); return; }
   c.money -= 160;
-  c.resources.oil += 2;
-  c.resources.rubber += 2;
+  getWarState().builtBonus.oil += 2;
+  getWarState().builtBonus.rubber += 2;
+  recalculateTerritoryBonuses();
   addLog("🧪 人造石油・合成ゴム工場を建設！石油産出 +2 / ゴム産出 +2。");
   updateUI();
 }
@@ -983,7 +860,6 @@ function buildConvoys() {
   addLog(`🚢 輸送船団を6隻建造した（保有輸送船：${gameState.convoys}隻）。`);
   updateUI();
 }
-
 function improveRelation(code) {
   const c = getPlayer();
   const target = countries[code];
@@ -1043,31 +919,23 @@ function createFactoryTrade(partnerCode, resourceKey, payType) {
     daysLeft: null
   });
 
-  // ★追加：貸し出し後に生産ラインの割り当てが有効数を超えていたら1つ減らす
   const newCap = getEffectiveCapacities();
   if (payType === "milFactory" && getUsedMilFactories() > newCap.milFactory) {
     const lines = getProductionState().lines;
     for (let i = lines.length - 1; i >= 0; i--) {
-      if (lines[i].factories > 0) {
-        lines[i].factories -= 1;
-        break;
-      }
+      if (lines[i].factories > 0) { lines[i].factories -= 1; break; }
     }
   }
   if (payType === "dockyard" && getUsedDockyards() > newCap.dockyard) {
     const lines = getNavalProductionState().lines;
     for (let i = lines.length - 1; i >= 0; i--) {
-      if (lines[i].dockyards > 0) {
-        lines[i].dockyards -= 1;
-        break;
-      }
+      if (lines[i].dockyards > 0) { lines[i].dockyards -= 1; break; }
     }
   }
 
   addLog(`🚢 ${partner.name}と貿易契約を締結！対価「${payNames[payType]}」で「${resNames[resourceKey]} +8」を輸入開始。`);
   updateUI();
 }
-
 
 function createWeaponBarterTrade(partnerCode, resourceKey) {
   const partner = countries[partnerCode];
@@ -1142,6 +1010,7 @@ document.querySelectorAll("[data-page]").forEach(button => {
 
     button.classList.add("active");
     if (page === "research") renderResearch();
+    if (page === "map") renderWorld1936Map();
     updateUI();
   });
 });
@@ -1161,139 +1030,6 @@ function renderLogs() {
   document.getElementById("recentLog").innerHTML = html || "国家記録はまだありません。";
   document.getElementById("fullLog").innerHTML = html || "国家記録はまだありません。";
 }
-
-
-// ===================================
-// 5. 大日本帝国・空軍＆海軍研究ツリーデータ
-// ===================================
-
-const japaneseAirTree = [
-  // 艦上戦闘機系統
-  { id: "af_1", branch: "air", cat: "艦上戦闘機系統", year: 1936, name: "九六式艦上戦闘機", days: 25, req: null, desc: "日本海軍初の全金属製単葉戦闘機。", weapon: { type: "combat", name: "九六式艦戦隊", attack: 25, speed: 45, cost: 25 } },
-  { id: "af_2", branch: "air", cat: "艦上戦闘機系統", year: 1940, name: "零式艦上戦闘機二一型", days: 45, req: "af_1", desc: "圧倒的な航続距離と格闘性能を誇る主力艦戦。", weapon: { type: "combat", name: "零戦二一型隊", attack: 48, speed: 56, cost: 35 } },
-  { id: "af_3", branch: "air", cat: "艦上戦闘機系統", year: 1942, name: "零式艦上戦闘機五二型", days: 55, req: "af_2", desc: "推力式単排気管により速度と武装を強化した改良型。", weapon: { type: "combat", name: "零戦五二型隊", attack: 60, speed: 60, cost: 40 } },
-  { id: "af_4", branch: "air", cat: "艦上戦闘機系統", year: 1945, name: "艦上戦闘機 烈風", days: 90, req: "af_3", desc: "大馬力エンジンを搭載した次世代艦上戦闘機の決定版。", weapon: { type: "combat", name: "烈風艦戦隊", attack: 88, speed: 72, cost: 55 } },
-
-  // 局地迎撃機系統
-  { id: "ai_1", branch: "air", cat: "局地迎撃機系統", year: 1942, name: "局地戦闘機 雷電", days: 55, req: "af_2", desc: "太い胴体に大出力エンジンを積んだ重武装迎撃機。", weapon: { type: "combat", name: "雷電迎撃隊", attack: 65, speed: 62, cost: 45 } },
-  { id: "ai_2", branch: "air", cat: "局地迎撃機系統", year: 1944, name: "局地戦闘機 紫電改", days: 75, req: "ai_1", desc: "自動空戦フラップと20mm機銃4門を備えた精鋭迎撃機。", weapon: { type: "combat", name: "紫電改飛行隊", attack: 82, speed: 68, cost: 50 } },
-  { id: "ai_3", branch: "air", cat: "局地迎撃機系統", year: 1945, name: "試製 震電", days: 105, req: "ai_2", desc: "エンテ型（前翼式）を採用した超高速・重火力迎撃機。", weapon: { type: "combat", name: "震電特別隊", attack: 115, speed: 80, cost: 70 } },
-
-  // 陸軍戦闘機系統
-  { id: "al_1", branch: "air", cat: "陸軍戦闘機系統", year: 1937, name: "九七式戦闘機", days: 30, req: null, desc: "軽快な運動性を誇る陸軍初の低翼単葉戦闘機。", weapon: { type: "combat", name: "九七戦飛行隊", attack: 28, speed: 48, cost: 25 } },
-  { id: "al_2", branch: "air", cat: "陸軍戦闘機系統", year: 1941, name: "一式戦闘機「隼」", days: 45, req: "al_1", desc: "蝶型空戦フラップを備えた陸軍の主力軽戦闘機。", weapon: { type: "combat", name: "隼飛行戦隊", attack: 50, speed: 58, cost: 35 } },
-  { id: "al_3", branch: "air", cat: "陸軍戦闘機系統", year: 1944, name: "四式戦闘機「疾風」", days: 80, req: "al_2", desc: "大東亜決戦機と呼ばれた高速・重武装の万能戦闘機。", weapon: { type: "combat", name: "疾風飛行戦隊", attack: 85, speed: 74, cost: 50 } },
-
-  // 艦上爆撃・艦上攻撃機系統
-  { id: "ac_1", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1936, name: "九六式艦上爆撃機", days: 25, req: null, desc: "空母機動部隊の初期急降下爆撃機。", weapon: { type: "combat", name: "九六式艦爆隊", attack: 30, speed: 36, cost: 25 } },
-  { id: "ac_2", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1937, name: "九七式艦上攻撃機", days: 30, req: "ac_1", desc: "雷撃と水平爆撃をこなす高性能艦上攻撃機。", weapon: { type: "combat", name: "九七式艦攻隊", attack: 44, speed: 38, cost: 30 } },
-  { id: "ac_3", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1940, name: "九九式艦上爆撃機", days: 40, req: "ac_2", desc: "高い急降下精度を誇る主力艦上爆撃機。", weapon: { type: "combat", name: "九九式艦爆隊", attack: 58, speed: 43, cost: 35 } },
-  { id: "ac_4", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1943, name: "艦上攻撃機「天山」・艦上爆撃機「彗星」", days: 65, req: "ac_3", desc: "高速化を実現した次世代の艦載攻撃・急降下爆撃機群。", weapon: { type: "combat", name: "天山・彗星攻撃隊", attack: 80, speed: 54, cost: 48 } },
-  { id: "ac_5", branch: "air", cat: "艦上爆撃・艦上攻撃機系統", year: 1945, name: "艦上攻撃機「流星」", days: 90, req: "ac_4", desc: "艦爆と艦攻の任務を1機でこなす逆ガル翼の万能攻撃機。", weapon: { type: "combat", name: "流星攻撃隊", attack: 105, speed: 60, cost: 60 } },
-
-  // 陸上攻撃・重爆撃機系統
-  { id: "ab_1", branch: "air", cat: "陸上攻撃・重爆撃機系統", year: 1936, name: "九六式陸上攻撃機", days: 35, req: null, desc: "長大な航続力で渡洋爆撃を可能にした双発陸上攻撃機。", weapon: { type: "combat", name: "九六式陸攻隊", attack: 45, speed: 35, cost: 40 } },
-  { id: "ab_2", branch: "air", cat: "陸上攻撃・重爆撃機系統", year: 1941, name: "一式陸上攻撃機", days: 55, req: "ab_1", desc: "葉巻型の胴体に長距離雷撃・爆撃能力を備えた主力陸攻。", weapon: { type: "combat", name: "一式陸攻隊", attack: 72, speed: 44, cost: 50 } },
-  { id: "ab_3", branch: "air", cat: "陸上攻撃・重爆撃機系統", year: 1944, name: "四式重爆撃機「飛龍」", days: 80, req: "ab_2", desc: "戦闘機並みの運動性と雷撃能力を併せ持つ陸軍の傑作重爆。", weapon: { type: "combat", name: "飛龍重爆隊", attack: 98, speed: 55, cost: 65 } },
-  { id: "ab_4", branch: "air", cat: "陸上攻撃・重爆撃機系統", year: 1945, name: "試製 連山", days: 110, req: "ab_3", desc: "排気タービン過給器を備えた4発大型戦略爆撃機。", weapon: { type: "combat", name: "連山重爆撃隊", attack: 135, speed: 62, cost: 85 } },
-
-  // 次世代エンジン・ジェット系統
-  { id: "aj_1", branch: "air", cat: "次世代エンジン・ジェット系統", year: 1943, name: "大馬力発動機・排気タービン研究", days: 60, req: null, desc: "2,000馬力級エンジンと高高度過給技術の確立。工業力も向上する。", bonusIndustry: 3, weapon: null },
-  { id: "aj_2", branch: "air", cat: "次世代エンジン・ジェット系統", year: 1945, name: "特殊攻撃機「橘花」", days: 95, req: "aj_1", desc: "国産ターボジェットエンジン「ネ20」を搭載した日本初のジェット機。", weapon: { type: "combat", name: "橘花ジェット隊", attack: 120, speed: 88, cost: 75 } },
-  { id: "aj_3", branch: "air", cat: "次世代エンジン・ジェット系統", year: 1946, name: "局地戦闘機「秋水」", days: 120, req: "aj_2", desc: "ロケット推進により成層圏の敵爆撃機を瞬時に迎撃する防空の切り札。", weapon: { type: "combat", name: "秋水ロケット隊", attack: 150, speed: 105, cost: 90 } },
-
-  // 偵察・哨戒機系統
-  { id: "ar_1", branch: "air", cat: "偵察・哨戒機系統", year: 1937, name: "九七式司令部偵察機", days: 30, req: null, desc: "高速力で敵防空網を突破する陸軍の戦略偵察機。", weapon: { type: "recon", name: "九七式司偵隊", speed: 52, cost: 25, buffAtkPct: 8, buffSpeed: 2, buffDesc: "全空軍 攻撃力+8% / 速度+2" } },
-  { id: "ar_2", branch: "air", cat: "偵察・哨戒機系統", year: 1941, name: "一〇〇式司令部偵察機「新司偵」", days: 50, req: "ar_1", desc: "世界最高水準の高速性能を誇る戦略偵察機。作戦精度が飛躍的に向上。", weapon: { type: "recon", name: "新司偵部隊", speed: 66, cost: 35, buffAtkPct: 15, buffSpeed: 4, buffDesc: "全空軍 攻撃力+15% / 速度+4" } },
-  { id: "ar_3", branch: "air", cat: "偵察・哨戒機系統", year: 1943, name: "艦上偵察機「彩雲」", days: 70, req: "ar_2", desc: "「我に追いつくグラマンなし」と謳われた超高速艦上偵察機。", weapon: { type: "recon", name: "彩雲偵察隊", speed: 75, cost: 45, buffAtkPct: 25, buffSpeed: 6, buffDesc: "全空軍 攻撃力+25% / 速度+6" } }
-];
-
-const japaneseNavyTree = [
-  // 戦艦系統
-  { id: "nb_1", branch: "navy", cat: "戦艦系統", year: 1936, name: "金剛型・扶桑型 近代化改装", days: 35, req: null, desc: "機関換装と防御強化により高速戦艦へと生まれ変わった主力戦艦。", ship: { type: "warship", name: "金剛型高速戦艦", attack: 85, speed: 30, cost: 55 } },
-  { id: "nb_2", branch: "navy", cat: "戦艦系統", year: 1938, name: "長門型戦艦 改装型", days: 50, req: "nb_1", desc: "41cm連装砲を搭載し「ビッグセブン」と恐れられた連合艦隊の象徴。", ship: { type: "warship", name: "長門型戦艦", attack: 110, speed: 25, cost: 70 } },
-  { id: "nb_3", branch: "navy", cat: "戦艦系統", year: 1941, name: "大和型超弩級戦艦", days: 95, req: "nb_2", desc: "46cm三連装砲9門と圧倒的装甲を備えた史上最大の戦艦。", ship: { type: "warship", name: "大和型戦艦", attack: 185, speed: 27, cost: 120 } },
-  { id: "nb_4", branch: "navy", cat: "戦艦系統", year: 1945, name: "超大和型戦艦（改大和型）", days: 130, req: "nb_3", desc: "51cm連装砲を搭載した究極の決戦用超巨砲戦艦計画。", ship: { type: "warship", name: "超大和型戦艦", attack: 240, speed: 28, cost: 160 } },
-
-  // 正規空母系統
-  { id: "nc_1", branch: "navy", cat: "正規空母系統", year: 1937, name: "蒼龍型・飛龍型航空母艦", days: 45, req: null, desc: "日本海軍が本格的に設計した高速・中型正規空母。", ship: { type: "warship", name: "飛龍型正規空母", attack: 95, speed: 34, cost: 65 } },
-  { id: "nc_2", branch: "navy", cat: "正規空母系統", year: 1941, name: "翔鶴型航空母艦", days: 70, req: "nc_1", desc: "高い搭載能力と34ノットの高速力を兼ね備えた最優秀正規空母。", ship: { type: "warship", name: "翔鶴型正規空母", attack: 135, speed: 34, cost: 85 } },
-  { id: "nc_3", branch: "navy", cat: "正規空母系統", year: 1944, name: "装甲空母「大鳳」", days: 95, req: "nc_2", desc: "飛行甲板に重装甲を施し、被弾時の生残性を高めた次世代正規空母。", ship: { type: "warship", name: "大鳳型装甲空母", attack: 165, speed: 33, cost: 105 } },
-  { id: "nc_4", branch: "navy", cat: "正規空母系統", year: 1945, name: "超大型空母「信濃」", days: 120, req: "nc_3", desc: "大和型船体を流用した世界最大の重装甲航空母艦。", ship: { type: "warship", name: "信濃型超大型空母", attack: 200, speed: 27, cost: 130 } },
-
-  // 軽空母系統
-  { id: "nl_1", branch: "navy", cat: "軽空母系統", year: 1936, name: "龍驤型・祥鳳型軽空母", days: 30, req: null, desc: "機動部隊の補助や船団護衛を担う量産型軽空母。", ship: { type: "warship", name: "祥鳳型軽空母", attack: 55, speed: 28, cost: 40 } },
-  { id: "nl_2", branch: "navy", cat: "軽空母系統", year: 1942, name: "飛鷹型・千歳型軽空母", days: 50, req: "nl_1", desc: "優秀貨客船や水上機母艦を改装し、戦力を迅速に補う中型空母。", ship: { type: "warship", name: "飛鷹型軽空母", attack: 80, speed: 29, cost: 52 } },
-
-  // 巡洋艦系統
-  { id: "nca_1", branch: "navy", cat: "巡洋艦系統", year: 1936, name: "高雄型・最上型重巡洋艦", days: 30, req: null, desc: "20cm砲10門と酸素魚雷を備えた世界屈指の重武装巡洋艦。", ship: { type: "warship", name: "最上型重巡洋艦", attack: 52, speed: 35, cost: 35 } },
-  { id: "nca_2", branch: "navy", cat: "巡洋艦系統", year: 1939, name: "利根型重巡洋艦", days: 45, req: "nca_1", desc: "主砲を前部に集中し、後部に強力な水上偵察機運用能力を備えた艦隊の眼。", ship: { type: "warship", name: "利根型重巡洋艦", attack: 68, speed: 35, cost: 42 } },
-  { id: "nca_3", branch: "navy", cat: "巡洋艦系統", year: 1943, name: "阿賀野型軽巡洋艦", days: 60, req: "nca_2", desc: "水雷戦隊の旗艦として設計された近代的軽巡洋艦。", ship: { type: "warship", name: "阿賀野型軽巡洋艦", attack: 75, speed: 35, cost: 45 } },
-
-  // 駆逐艦系統
-  { id: "nd_1", branch: "navy", cat: "駆逐艦系統", year: 1937, name: "朝潮型・陽炎型駆逐艦", days: 25, req: null, desc: "艦隊決戦の主力となる完成された大型艦隊駆逐艦。", ship: { type: "warship", name: "陽炎型駆逐艦", attack: 32, speed: 35, cost: 22 } },
-  { id: "nd_2", branch: "navy", cat: "駆逐艦系統", year: 1942, name: "防空駆逐艦「秋月型」", days: 45, req: "nd_1", desc: "長10cm高角砲8門を備え、空母機動部隊を敵機から守る防空の要。", ship: { type: "warship", name: "秋月型防空駆逐艦", attack: 48, speed: 33, cost: 30 } },
-  { id: "nd_3", branch: "navy", cat: "駆逐艦系統", year: 1943, name: "高速駆逐艦「島風」", days: 60, req: "nd_2", desc: "40ノット超の驚異的速力と五連装魚雷発射管3基を備えた重雷装駆逐艦。", ship: { type: "warship", name: "島風型駆逐艦", attack: 65, speed: 40, cost: 38 } },
-
-  // 潜水艦系統
-  { id: "ns_1", branch: "navy", cat: "潜水艦系統", year: 1938, name: "巡潜乙型潜水艦", days: 35, req: null, desc: "水上偵察機を搭載し、太平洋全域で通商破壊や偵察を行う大型潜水艦。", ship: { type: "warship", name: "伊号巡潜乙型", attack: 42, speed: 23, cost: 28 } },
-  { id: "ns_2", branch: "navy", cat: "潜水艦系統", year: 1944, name: "潜特型潜水艦（伊四〇〇型）", days: 85, req: "ns_1", desc: "特殊攻撃機「晴嵐」3機を搭載し地球一周の航続力を誇る潜水空母。", ship: { type: "warship", name: "伊四〇〇型潜水空母", attack: 90, speed: 19, cost: 65 } },
-
-  // 海軍技術・支援枠
-  { id: "nt_1", branch: "navy", cat: "海軍技術・支援枠", year: 1936, name: "九三式酸素魚雷・夜戦戦術", days: 30, req: null, desc: "無航跡・長射程の酸素魚雷と精強な夜戦訓練により水雷戦力が劇的に向上。", ship: { type: "doctrine", name: "酸素魚雷・夜戦戦術", cost: 30, buffAtkPct: 10, buffSpeed: 1, buffDesc: "全艦隊 火力+10% / 速力+1ノット" } },
-  { id: "nt_2", branch: "navy", cat: "海軍技術・支援枠", year: 1941, name: "第一航空艦隊・集中運用ドクトリン", days: 55, req: "nt_1", desc: "複数の空母を集中運用し、圧倒的な航空打撃力を発揮する機動部隊戦術。", ship: { type: "doctrine", name: "空母機動部隊戦術", cost: 45, buffAtkPct: 20, buffSpeed: 2, buffDesc: "全艦隊 火力+20% / 速力+2ノット" } },
-  { id: "nt_3", branch: "navy", cat: "海軍技術・支援枠", year: 1943, name: "艦載電探・統合防空指揮システム", days: 75, req: "nt_2", desc: "対空・対水上レーダーと直衛戦闘機の管制により艦隊の攻防力が飛躍的に向上。", ship: { type: "doctrine", name: "艦載電探・防空管制", cost: 60, buffAtkPct: 30, buffSpeed: 3, buffDesc: "全艦隊 火力+30% / 速力+3ノット" } }
-];
-const japaneseArmyTree = [
-  // 歩兵装備・師団編成系統
-  { id: "gi_1", branch: "army", cat: "歩兵装備・師団編成系統", year: 1936, name: "三八式歩兵銃・常設師団編成", days: 25, req: null, desc: "日本陸軍の基幹となる精強な常設歩兵師団。", unit: { type: "division", name: "常設歩兵師団", attack: 22, speed: 12, cost: 20 } },
-  { id: "gi_2", branch: "army", cat: "歩兵装備・師団編成系統", year: 1939, name: "九九式小銃・軽機関銃分隊強化", days: 40, req: "gi_1", desc: "7.7mm弾採用の九九式小銃と軽機関銃で分隊火力を向上。", unit: { type: "division", name: "九九式装備歩兵師団", attack: 36, speed: 13, cost: 26 } },
-  { id: "gi_3", branch: "army", cat: "歩兵装備・師団編成系統", year: 1942, name: "精鋭歩兵師団（重機関銃・擲弾筒集中）", days: 60, req: "gi_2", desc: "九二式重機関銃と八九式重擲弾筒を集中配備した実戦師団。", unit: { type: "division", name: "精鋭歩兵師団", attack: 55, speed: 14, cost: 34 } },
-  { id: "gi_4", branch: "army", cat: "歩兵装備・師団編成系統", year: 1945, name: "四式自動小銃・本土決戦師団編成", days: 85, req: "gi_3", desc: "半自動小銃と対戦車火器を大量配備した決戦歩兵師団。", unit: { type: "division", name: "決戦装備歩兵師団", attack: 78, speed: 15, cost: 42 } },
-
-  // 戦車・機甲系統
-  { id: "gt_1", branch: "army", cat: "戦車・機甲系統", year: 1936, name: "八九式中戦車・九五式軽戦車", days: 30, req: null, desc: "歩兵支援と機動偵察を担う初期戦車連隊。", unit: { type: "division", name: "九五式・八九式戦車連隊", attack: 35, speed: 24, cost: 32 } },
-  { id: "gt_2", branch: "army", cat: "戦車・機甲系統", year: 1938, name: "九七式中戦車「チハ」", days: 45, req: "gt_1", desc: "日本陸軍を代表する主力中戦車。新砲塔で対戦車能力も強化。", unit: { type: "division", name: "九七式中戦車連隊", attack: 56, speed: 26, cost: 42 } },
-  { id: "gt_3", branch: "army", cat: "戦車・機甲系統", year: 1942, name: "一式中戦車「チヘ」・三式中戦車「チヌ」", days: 70, req: "gt_2", desc: "75mm戦車砲と強化装甲を備えた本土決戦用中戦車部隊。", unit: { type: "division", name: "三式中戦車師団", attack: 88, speed: 28, cost: 58 } },
-  { id: "gt_4", branch: "army", cat: "戦車・機甲系統", year: 1945, name: "四式中戦車「チト」・五式中戦車「チリ」", days: 105, req: "gt_3", desc: "長砲身75mm砲と重装甲を誇る日本機甲部隊の集大成。", unit: { type: "division", name: "四式・五式重中戦車師団", attack: 130, speed: 30, cost: 80 } },
-
-  // 火砲・野戦砲兵系統
-  { id: "ga_1", branch: "army", cat: "火砲・野戦砲兵系統", year: 1936, name: "九〇式野砲・九一式十糎榴弾砲", days: 25, req: null, desc: "長射程と機動力を兼ね備えた野戦砲兵連隊。", unit: { type: "division", name: "野戦砲兵連隊", attack: 40, speed: 10, cost: 28 } },
-  { id: "ga_2", branch: "army", cat: "火砲・野戦砲兵系統", year: 1939, name: "九六式十五糎榴弾砲", days: 45, req: "ga_1", desc: "高い威力と信頼性で重砲兵の主力となった15cm榴弾砲。", unit: { type: "division", name: "重榴弾砲兵連隊", attack: 64, speed: 9, cost: 38 } },
-  { id: "ga_3", branch: "army", cat: "火砲・野戦砲兵系統", year: 1943, name: "一式機動四十七粍速射砲・自走砲「ホニ」", days: 65, req: "ga_2", desc: "対戦車速射砲と75mm自走砲を組み合わせた機動砲兵部隊。", unit: { type: "division", name: "機動砲兵・ホニ自走砲隊", attack: 92, speed: 18, cost: 50 } },
-  { id: "ga_4", branch: "army", cat: "火砲・野戦砲兵系統", year: 1945, name: "試製四式十五糎自走砲「ホロ」・ロケット砲兵", days: 95, req: "ga_3", desc: "大口径自走榴弾砲と噴進砲による圧倒的制圧火力。", unit: { type: "division", name: "ホロ重自走砲・噴進砲隊", attack: 125, speed: 16, cost: 68 } },
-
-  // 高射砲・野戦防空系統
-  { id: "gaa_1", branch: "army", cat: "高射砲・野戦防空系統", year: 1936, name: "八八式七糎野戦高射砲", days: 25, req: null, desc: "対空・対地の両用が可能な日本陸軍の主力野戦高射砲。", unit: { type: "division", name: "野戦高射砲大隊", attack: 32, speed: 11, cost: 24 } },
-  { id: "gaa_2", branch: "army", cat: "高射砲・野戦防空系統", year: 1940, name: "九九式八糎高射砲・対空機関砲分隊", days: 45, req: "gaa_1", desc: "射高と初速を高めた88mm高射砲と20mm機関砲による防空網。", unit: { type: "division", name: "八糎高射砲連隊", attack: 52, speed: 12, cost: 34 } },
-  { id: "gaa_3", branch: "army", cat: "高射砲・野戦防空系統", year: 1943, name: "三式十二糎高射砲", days: 70, req: "gaa_2", desc: "成層圏を飛ぶ大型爆撃機をも撃墜可能な超重高射砲。", unit: { type: "division", name: "三式十二糎高射砲連隊", attack: 80, speed: 10, cost: 48 } },
-  { id: "gaa_4", branch: "army", cat: "高射砲・野戦防空系統", year: 1945, name: "五式十五糎高射砲・高射レーダー連動管制", days: 100, req: "gaa_3", desc: "電探連動の射撃管制と15cm巨砲による究極の本土防空陣地。", unit: { type: "division", name: "五式十五糎高射砲隊", attack: 115, speed: 10, cost: 65 } },
-
-  // 機械化・自動車化歩兵系統
-  { id: "gm_1", branch: "army", cat: "機械化・自動車化歩兵系統", year: 1937, name: "自動車化歩兵連隊（九四式六輪自動貨車）", days: 30, req: null, desc: "軍用トラックによる高い戦略機動力を備えた自動車化歩兵。", unit: { type: "division", name: "自動車化歩兵連隊", attack: 32, speed: 34, cost: 28 } },
-  { id: "gm_2", branch: "army", cat: "機械化・自動車化歩兵系統", year: 1941, name: "一式半装軌装甲兵車「ホハ」", days: 55, req: "gm_1", desc: "不整地走破性と装甲防御を兼ね備えたハーフトラック機械化歩兵。", unit: { type: "division", name: "機械化歩兵連隊（ホハ装備）", attack: 58, speed: 38, cost: 40 } },
-  { id: "gm_3", branch: "army", cat: "機械化・自動車化歩兵系統", year: 1944, name: "一式装甲兵車「ホキ」・独立混成機甲旅団", days: 85, req: "gm_2", desc: "全装軌装甲兵車と戦車を統合した高速機甲歩兵旅団。", unit: { type: "division", name: "独立機甲歩兵旅団", attack: 90, speed: 42, cost: 55 } },
-
-  // 特殊作戦・空挺・陸戦隊系統
-  { id: "gs_1", branch: "army", cat: "特殊作戦・空挺・陸戦隊系統", year: 1938, name: "特別陸戦隊・上陸用舟艇「大発動艇」", days: 35, req: null, desc: "敵前上陸作戦や島嶼防衛を担う精鋭水陸両用部隊。", unit: { type: "division", name: "海軍特別陸戦隊", attack: 45, speed: 18, cost: 30 } },
-  { id: "gs_2", branch: "army", cat: "特殊作戦・空挺・陸戦隊系統", year: 1941, name: "挺進連隊（空挺部隊・一〇〇式機関短銃）", days: 55, req: "gs_1", desc: "落下傘降下により敵後方要衝を奇襲占領する精鋭空挺連隊。", unit: { type: "division", name: "第一挺進団（空挺部隊）", attack: 68, speed: 32, cost: 42 } },
-  { id: "gs_3", branch: "army", cat: "特殊作戦・空挺・陸戦隊系統", year: 1944, name: "義烈空挺隊・夜間挺進奇襲部隊", days: 80, req: "gs_2", desc: "強行着陸と夜間斬り込み戦術を極めた特殊奇襲コマンド部隊。", unit: { type: "division", name: "義烈空挺特別隊", attack: 98, speed: 36, cost: 56 } },
-
-  // 陸軍戦術・国家総動員（全体バフ ＋ 工業・生産ボーナス）
-  { id: "gd_1", branch: "army", cat: "陸軍戦術・国家総動員", year: 1936, name: "夜襲・白兵突撃ドクトリン", days: 30, req: null, desc: "夜間機動と白兵戦術により全陸軍部隊の戦闘効率を引き上げる。", unit: { type: "doctrine", name: "夜襲・白兵戦術教範", cost: 25, buffAtkPct: 8, buffSpeed: 1, buffDesc: "全陸軍 火力+8% / 速度+1" } },
-  { id: "gd_2", branch: "army", cat: "陸軍戦術・国家総動員", year: 1938, name: "軍需兵器規格化・陸軍造兵廠の拡充", days: 50, req: "gd_1", desc: "兵器の規格統一と造兵廠の拡張により工業力と軍需生産能力を強化する。", bonusIndustry: 2, bonusMilFactory: 1, unit: null },
-  { id: "gd_3", branch: "army", cat: "陸軍戦術・国家総動員", year: 1941, name: "工兵・野戦兵站輸送網の整備", days: 55, req: "gd_2", desc: "架橋・築城能力と前線補給網を強化し全陸軍の継戦・機動力を高める。", unit: { type: "doctrine", name: "野戦工兵・兵站支援網", cost: 40, buffAtkPct: 15, buffSpeed: 2, buffDesc: "全陸軍 火力+15% / 速度+2" } },
-  { id: "gd_4", branch: "army", cat: "陸軍戦術・国家総動員", year: 1943, name: "国家総動員・本土決戦生産体制", days: 75, req: "gd_3", desc: "国家の総力を挙げた軍需増産体制を確立し、工業力と軍需工場を大幅増設する。", bonusIndustry: 3, bonusMilFactory: 2, unit: null },
-  { id: "gd_5", branch: "army", cat: "陸軍戦術・国家総動員", year: 1944, name: "縦深複郭陣地・対戦車肉薄戦術", days: 80, req: "gd_4", desc: "地下陣地網と対戦車肉薄攻撃を統合した粘り強い防衛・反撃ドクトリン。", unit: { type: "doctrine", name: "縦深陣地・対戦車戦術", cost: 55, buffAtkPct: 25, buffSpeed: 3, buffDesc: "全陸軍 火力+25% / 速度+3" } }
-];
-
-const allTechTree = [...japaneseAirTree, ...japaneseNavyTree, ...japaneseArmyTree];
-
-
-// ===================================
-// 6. 研究枠（3〜5枠）＆先行研究デバフ
-// ===================================
-
 function switchResearchTab(tab) {
   gameState.researchTab = tab;
   const btnAir = document.getElementById("tabBtnAir");
@@ -1306,7 +1042,6 @@ function switchResearchTab(tab) {
   }
   renderResearch();
 }
-
 
 function getResearchState() {
   if (!gameState.research) {
@@ -1350,28 +1085,11 @@ function renderSlotUpgrades() {
   if (elSlots) elSlots.textContent = `${st.maxSlots} / 5 枠`;
 
   if (st.maxSlots === 3) {
-    container.innerHTML = `
-      <div class="info-box" style="border-color: var(--gold);">
-        <strong>🔬 研究枠の拡張：技術研究廠の拡充（3枠 ➔ 4枠）</strong>
-        <p class="muted">全分野共通の研究スロットを1枠増やす。<br>必要条件：工業力 55以上 ／ 消費：政治力 40・資金 150</p>
-        <button class="action gold" onclick="upgradeResearchSlot()">研究枠を4枠に拡張する</button>
-      </div>
-    `;
+    container.innerHTML = `<div class="info-box" style="border-color: var(--gold);"><strong>🔬 研究枠の拡張：技術研究廠の拡充（3枠 ➔ 4枠）</strong><p class="muted">全分野共通の研究スロットを1枠増やす。<br>必要条件：工業力 55以上 ／ 消費：政治力 40・資金 150</p><button class="action gold" onclick="upgradeResearchSlot()">研究枠を4枠に拡張する</button></div>`;
   } else if (st.maxSlots === 4) {
-    container.innerHTML = `
-      <div class="info-box" style="border-color: var(--gold);">
-        <strong>🔬 研究枠の拡張：国家科学技術庁の設立（4枠 ➔ 5枠）</strong>
-        <p class="muted">研究体制を最大規模へ拡充する。<br>必要条件：工業力 75以上 ／ 消費：政治力 60・資金 300</p>
-        <button class="action gold" onclick="upgradeResearchSlot()">研究枠を5枠に拡張する</button>
-      </div>
-    `;
+    container.innerHTML = `<div class="info-box" style="border-color: var(--gold);"><strong>🔬 研究枠の拡張：国家科学技術庁の設立（4枠 ➔ 5枠）</strong><p class="muted">研究体制を最大規模へ拡充する。<br>必要条件：工業力 75以上 ／ 消費：政治力 60・資金 300</p><button class="action gold" onclick="upgradeResearchSlot()">研究枠を5枠に拡張する</button></div>`;
   } else {
-    container.innerHTML = `
-      <div class="info-box">
-        <strong>🔬 研究枠の拡張：完了済み（最大 5 / 5 枠）</strong>
-        <p class="muted">研究枠は最大数まで解放されています。</p>
-      </div>
-    `;
+    container.innerHTML = `<div class="info-box"><strong>🔬 研究枠の拡張：完了済み（最大 5 / 5 枠）</strong><p class="muted">研究枠は最大数まで解放されています。</p></div>`;
   }
 }
 
@@ -1418,14 +1136,15 @@ function updateResearchProgress() {
     if (!item) return;
 
     const penalty = getAheadPenaltyInfo(item);
-const law = typeof getTradeLaw === "function" ? getTradeLaw() : { researchBonus: 0 };
-slot.progress += penalty.dailyRate * (1 + law.researchBonus);
+    const law = getTradeLaw();
+    slot.progress += penalty.dailyRate * (1 + law.researchBonus);
 
-
-        if (slot.progress >= item.days) {
+    if (slot.progress >= item.days) {
       st.completed.push(item.id);
-      if (item.bonusIndustry) getPlayer().industry += item.bonusIndustry;
-      if (item.bonusMilFactory) getPlayer().milFactory = (getPlayer().milFactory || 5) + item.bonusMilFactory;
+      if (item.bonusIndustry) getWarState().builtBonus.ind += item.bonusIndustry;
+      if (item.bonusMilFactory) getWarState().builtBonus.mil += item.bonusMilFactory;
+      if (item.bonusIndustry || item.bonusMilFactory) recalculateTerritoryBonuses();
+
       let msg = `【研究完了】「${item.name}」が完了した。`;
       if (item.weapon) msg = `【開発完了】「${item.name}」が完成！「${item.weapon.name}」が軍需工場で生産可能になった。`;
       if (item.ship) msg = `【開発完了】「${item.name}」が完成！「${item.ship.name}」が造船所で建造可能になった。`;
@@ -1437,7 +1156,6 @@ slot.progress += penalty.dailyRate * (1 + law.researchBonus);
       }
       addLog(msg);
     } else {
-
       remainingSlots.push(slot);
     }
   });
@@ -1445,11 +1163,6 @@ slot.progress += penalty.dailyRate * (1 + law.researchBonus);
   st.slots = remainingSlots;
   if (gameState.selectedPage === "research") renderResearch();
 }
-
-// ===================================
-// 7. 研究ツリー画面の描画（空軍・海軍切替）
-// ===================================
-
 function renderResearch() {
   const container = document.getElementById("researchList");
   if (!container) return;
@@ -1470,34 +1183,28 @@ function renderResearch() {
       const penalty = getAheadPenaltyInfo(item);
       const pct = Math.min(100, Math.floor((slot.progress / item.days) * 100));
       const remDays = Math.ceil((item.days - slot.progress) * penalty.multiplier);
-            const tag = item.branch === "navy" ? "⚓" : item.branch === "army" ? "🪖" : "✈️";
+      const tag = item.branch === "navy" ? "⚓" : item.branch === "army" ? "🪖" : "✈️";
 
-      slotsHtml += `
-        <div style="background:#14202b; border:1px solid var(--gold); border-radius:4px; padding:8px;">
-          <div style="font-size:11px; color:var(--gold);">研究枠 ${i + 1}：稼働中 ${tag}</div>
-          <strong style="font-size:13px;">${item.name}</strong>
-          <div class="muted" style="font-size:11px;">進捗 ${pct}%（残り約${remDays}日）</div>
-          <div class="progress" style="margin:5px 0;"><span style="width:${pct}%"></span></div>
-          <button class="action secondary" style="padding:3px 7px; font-size:11px;" onclick="cancelResearch('${item.id}')">中止</button>
-        </div>`;
+      slotsHtml += `<div style="background:#14202b; border:1px solid var(--gold); border-radius:4px; padding:8px;">
+        <div style="font-size:11px; color:var(--gold);">研究枠 ${i + 1}：稼働中 ${tag}</div>
+        <strong style="font-size:13px;">${item.name}</strong>
+        <div class="muted" style="font-size:11px;">進捗 ${pct}%（残り約${remDays}日）</div>
+        <div class="progress" style="margin:5px 0;"><span style="width:${pct}%"></span></div>
+        <button class="action secondary" style="padding:3px 7px; font-size:11px;" onclick="cancelResearch('${item.id}')">中止</button>
+      </div>`;
     } else {
-      slotsHtml += `
-        <div style="background:#14202b; border:1px dashed var(--border); border-radius:4px; padding:8px; display:flex; align-items:center; justify-content:center; min-height:78px;">
-          <span class="muted">研究枠 ${i + 1}：空きスロット</span>
-        </div>`;
+      slotsHtml += `<div style="background:#14202b; border:1px dashed var(--border); border-radius:4px; padding:8px; display:flex; align-items:center; justify-content:center; min-height:78px;"><span class="muted">研究枠 ${i + 1}：空きスロット</span></div>`;
     }
   }
   slotsHtml += `</div></div>`;
+
   const treeData = currentTab === "navy" ? japaneseNavyTree : currentTab === "army" ? japaneseArmyTree : japaneseAirTree;
   const categories = currentTab === "navy"
     ? ["戦艦系統", "正規空母系統", "軽空母系統", "巡洋艦系統", "駆逐艦系統", "潜水艦系統", "海軍技術・支援枠"]
     : currentTab === "army"
     ? ["歩兵装備・師団編成系統", "戦車・機甲系統", "火砲・野戦砲兵系統", "高射砲・野戦防空系統", "機械化・自動車化歩兵系統", "特殊作戦・空挺・陸戦隊系統", "陸軍戦術・国家総動員"]
     : ["艦上戦闘機系統", "局地迎撃機系統", "陸軍戦闘機系統", "艦上爆撃・艦上攻撃機系統", "陸上攻撃・重爆撃機系統", "次世代エンジン・ジェット系統", "偵察・哨戒機系統"];
-
   const icon = currentTab === "navy" ? "⚓" : currentTab === "army" ? "🪖" : "✈️";
-
-  
 
   const treeHtml = categories.map(cat => {
     const items = treeData.filter(t => t.cat === cat);
@@ -1524,45 +1231,30 @@ function renderResearch() {
         statusText = `<span class="muted">🔒 前提：「${reqItem ? reqItem.name : ""}」</span>`;
       }
 
-            let specHtml = "";
+      let specHtml = "";
       if (item.branch === "air") {
-        if (!item.weapon) {
-          specHtml = `<div style="font-size:12px; color:#8ec5fc; margin-top:4px;">効果：工業力 +${item.bonusIndustry} / ジェット機開発解放</div>`;
-        } else if (item.weapon.type === "recon") {
-          specHtml = `<div style="font-size:12px; color:#6fd18b; margin-top:4px;">偵察機バフ：${item.weapon.name}（編成時：${item.weapon.buffDesc} / 速度 ${item.weapon.speed}）</div>`;
-        } else {
-          specHtml = `<div style="font-size:12px; color:#8ec5fc; margin-top:4px;">解放機体：${item.weapon.name}（⚔️攻撃力 ${item.weapon.attack} / 💨速度 ${item.weapon.speed} / コスト ${item.weapon.cost}）</div>`;
-        }
+        if (!item.weapon) specHtml = `<div style="font-size:12px; color:#8ec5fc; margin-top:4px;">効果：工業力 +${item.bonusIndustry} / ジェット機開発解放</div>`;
+        else if (item.weapon.type === "recon") specHtml = `<div style="font-size:12px; color:#6fd18b; margin-top:4px;">偵察機バフ：${item.weapon.name}（編成時：${item.weapon.buffDesc} / 速度 ${item.weapon.speed}）</div>`;
+        else specHtml = `<div style="font-size:12px; color:#8ec5fc; margin-top:4px;">解放機体：${item.weapon.name}（⚔️攻撃力 ${item.weapon.attack} / 💨速度 ${item.weapon.speed} / コスト ${item.weapon.cost}）</div>`;
       } else if (item.branch === "army") {
-        if (!item.unit) {
-          specHtml = `<div style="font-size:12px; color:#6fd18b; margin-top:4px;">国家ボーナス：工業力 +${item.bonusIndustry} / 軍需工場 +${item.bonusMilFactory}</div>`;
-        } else if (item.unit.type === "doctrine") {
-          specHtml = `<div style="font-size:12px; color:#6fd18b; margin-top:4px;">陸軍戦術バフ：${item.unit.name}（適用時：${item.unit.buffDesc} / コスト ${item.unit.cost}）</div>`;
-        } else {
-          specHtml = `<div style="font-size:12px; color:#8ec5fc; margin-top:4px;">編成解放：${item.unit.name}（⚔️火力 ${item.unit.attack} / 🏃速度 ${item.unit.speed} / 生産コスト ${item.unit.cost}）</div>`;
-        }
+        if (!item.unit) specHtml = `<div style="font-size:12px; color:#6fd18b; margin-top:4px;">国家ボーナス：工業力 +${item.bonusIndustry} / 軍需工場 +${item.bonusMilFactory}</div>`;
+        else if (item.unit.type === "doctrine") specHtml = `<div style="font-size:12px; color:#6fd18b; margin-top:4px;">陸軍戦術バフ：${item.unit.name}（適用時：${item.unit.buffDesc} / コスト ${item.unit.cost}）</div>`;
+        else specHtml = `<div style="font-size:12px; color:#8ec5fc; margin-top:4px;">編成解放：${item.unit.name}（⚔️火力 ${item.unit.attack} / 🏃速度 ${item.unit.speed} / 生産コスト ${item.unit.cost}）</div>`;
       } else {
-        if (item.ship.type === "doctrine") {
-          specHtml = `<div style="font-size:12px; color:#6fd18b; margin-top:4px;">艦隊支援バフ：${item.ship.name}（編成時：${item.ship.buffDesc} / コスト ${item.ship.cost}）</div>`;
-        } else {
-          specHtml = `<div style="font-size:12px; color:#8ec5fc; margin-top:4px;">建造解放：${item.ship.name}（🔥火力 ${item.ship.attack} / ⚓速力 ${item.ship.speed}ノット / 建造コスト ${item.ship.cost}）</div>`;
-        }
+        if (item.ship.type === "doctrine") specHtml = `<div style="font-size:12px; color:#6fd18b; margin-top:4px;">艦隊支援バフ：${item.ship.name}（編成時：${item.ship.buffDesc} / コスト ${item.ship.cost}）</div>`;
+        else specHtml = `<div style="font-size:12px; color:#8ec5fc; margin-top:4px;">建造解放：${item.ship.name}（🔥火力 ${item.ship.attack} / ⚓速力 ${item.ship.speed}ノット / 建造コスト ${item.ship.cost}）</div>`;
       }
 
-
-           return ` <div class="info-box" style="margin-bottom:8px; ${!isUnlocked && !isDone ? 'opacity:0.58;' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <div>
-              <span style="background:#354756; color:var(--gold); padding:2px 6px; border-radius:3px; font-size:11px; margin-right:6px;">${item.year}年</span>
-              <strong>${item.name}</strong>
-            </div>
-            <div>${statusText}</div>
-          </div>
-          ${penaltyBadge}
-          <p class="muted" style="margin:4px 0; font-size:12px;">${item.desc}</p>
-          ${specHtml}
-          ${actionHtml}
-        </div>`;
+      return `<div class="info-box" style="margin-bottom:8px; ${!isUnlocked && !isDone ? 'opacity:0.58;' : ''}">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <div><span style="background:#354756; color:var(--gold); padding:2px 6px; border-radius:3px; font-size:11px; margin-right:6px;">${item.year}年</span><strong>${item.name}</strong></div>
+          <div>${statusText}</div>
+        </div>
+        ${penaltyBadge}
+        <p class="muted" style="margin:4px 0; font-size:12px;">${item.desc}</p>
+        ${specHtml}
+        ${actionHtml}
+      </div>`;
     }).join("");
 
     return `<h3 style="color:var(--gold); margin:18px 0 8px;">${icon} ${cat}</h3>${cardsHtml}`;
@@ -1570,10 +1262,6 @@ function renderResearch() {
 
   container.innerHTML = slotsHtml + treeHtml;
 }
-
-// ===================================
-// 8. 軍需工場（空軍）＆ 造船所（海軍）の複数ライン生産システム
-// ===================================
 
 function getWeaponCatalog() {
   const baseWeapons = [
@@ -1592,7 +1280,6 @@ function getWeaponCatalog() {
   }));
   return [...baseWeapons, ...techWeapons, ...techArmy];
 }
-
 
 function getShipCatalog() {
   const baseShips = [{ id: "s_init", type: "warship", name: "睦月型駆逐艦（初期艦隊）", reqTech: null, attack: 20, speed: 37, cost: 18 }];
@@ -1634,12 +1321,10 @@ function addAirProductionLine(weaponId) {
   if (weapon.reqTech && !getResearchState().completed.includes(weapon.reqTech)) return;
   if (prod.lines.some(l => l.weaponId === weaponId)) return;
 
-  const total = getEffectiveCapacities().milFactory;
-  const free = total - getUsedMilFactories();
+  const free = getEffectiveCapacities().milFactory - getUsedMilFactories();
   const assign = free > 0 ? 1 : 0;
-
   prod.lines.push({ weaponId, factories: assign, progress: 0 });
-  addLog("🏭 軍需工場に「" + weapon.name + "」の生産ラインを追加した（割当：" + assign + "工場）。");
+  addLog(`🏭 軍需工場に「${weapon.name}」の生産ラインを追加した（割当：${assign}工場）。`);
   renderProduction();
 }
 
@@ -1647,15 +1332,9 @@ function adjustAirFactory(weaponId, delta) {
   const prod = getProductionState();
   const line = prod.lines.find(l => l.weaponId === weaponId);
   if (!line) return;
-
-  const total = getEffectiveCapacities().milFactory;
-  const free = total - getUsedMilFactories();
-
-  if (delta > 0 && free > 0) {
-    line.factories += 1;
-  } else if (delta < 0 && line.factories > 0) {
-    line.factories -= 1;
-  }
+  const free = getEffectiveCapacities().milFactory - getUsedMilFactories();
+  if (delta > 0 && free > 0) line.factories += 1;
+  else if (delta < 0 && line.factories > 0) line.factories -= 1;
   renderProduction();
 }
 
@@ -1663,7 +1342,7 @@ function removeAirProductionLine(weaponId) {
   const prod = getProductionState();
   const weapon = getWeaponCatalog().find(w => w.id === weaponId);
   prod.lines = prod.lines.filter(l => l.weaponId !== weaponId);
-  addLog("🏭 「" + (weapon ? weapon.name : "") + "」の生産ラインを閉鎖した。");
+  addLog(`🏭 「${weapon ? weapon.name : ""}」の生産ラインを閉鎖した。`);
   renderProduction();
 }
 
@@ -1674,12 +1353,10 @@ function addNavalProductionLine(shipId) {
   if (ship.reqTech && !getResearchState().completed.includes(ship.reqTech)) return;
   if (nprod.lines.some(l => l.shipId === shipId)) return;
 
-  const total = getEffectiveCapacities().dockyard;
-  const free = total - getUsedDockyards();
+  const free = getEffectiveCapacities().dockyard - getUsedDockyards();
   const assign = free > 0 ? 1 : 0;
-
   nprod.lines.push({ shipId, dockyards: assign, progress: 0 });
-  addLog("⚓ 造船所に「" + ship.name + "」の建造ラインを追加した（割当：" + assign + "造船所）。");
+  addLog(`⚓ 造船所に「${ship.name}」の建造ラインを追加した（割当：${assign}造船所）。`);
   renderNavalProduction();
 }
 
@@ -1687,15 +1364,9 @@ function adjustNavalDockyard(shipId, delta) {
   const nprod = getNavalProductionState();
   const line = nprod.lines.find(l => l.shipId === shipId);
   if (!line) return;
-
-  const total = getEffectiveCapacities().dockyard;
-  const free = total - getUsedDockyards();
-
-  if (delta > 0 && free > 0) {
-    line.dockyards += 1;
-  } else if (delta < 0 && line.dockyards > 0) {
-    line.dockyards -= 1;
-  }
+  const free = getEffectiveCapacities().dockyard - getUsedDockyards();
+  if (delta > 0 && free > 0) line.dockyards += 1;
+  else if (delta < 0 && line.dockyards > 0) line.dockyards -= 1;
   renderNavalProduction();
 }
 
@@ -1703,7 +1374,7 @@ function removeNavalProductionLine(shipId) {
   const nprod = getNavalProductionState();
   const ship = getShipCatalog().find(s => s.id === shipId);
   nprod.lines = nprod.lines.filter(l => l.shipId !== shipId);
-  addLog("⚓ 「" + (ship ? ship.name : "") + "」の建造ラインを閉鎖した。");
+  addLog(`⚓ 「${ship ? ship.name : ""}」の建造ラインを閉鎖した。`);
   renderNavalProduction();
 }
 
@@ -1712,7 +1383,7 @@ function assignReconUnit(weaponId) {
   if (weaponId && (prod.stockpile[weaponId] || 0) <= 0) return;
   prod.assignedReconId = weaponId || null;
   const recon = getWeaponCatalog().find(w => w.id === weaponId);
-  addLog(recon ? "空軍編成の偵察支援に「" + recon.name + "」を組み込んだ（" + recon.buffDesc + "）。" : "空軍編成から偵察機を外した。");
+  addLog(recon ? `空軍編成の偵察支援に「${recon.name}」を組み込んだ（${recon.buffDesc}）。` : "空軍編成から偵察機を外した。");
   renderMilitary();
 }
 
@@ -1721,7 +1392,7 @@ function assignArmyDoctrine(weaponId) {
   if (weaponId && (prod.stockpile[weaponId] || 0) <= 0) return;
   prod.assignedArmyDoctrineId = weaponId || null;
   const doc = getWeaponCatalog().find(w => w.id === weaponId);
-  addLog(doc ? "陸軍編成の戦術支援に「" + doc.name + "」を適用した（" + doc.buffDesc + "）。" : "陸軍戦術支援を外した。");
+  addLog(doc ? `陸軍編成の戦術支援に「${doc.name}」を適用した（${doc.buffDesc}）。` : "陸軍戦術支援を外した。");
   renderMilitary();
 }
 
@@ -1730,10 +1401,9 @@ function assignNavyDoctrine(shipId) {
   if (shipId && (nprod.stockpile[shipId] || 0) <= 0) return;
   nprod.assignedDoctrineId = shipId || null;
   const doc = getShipCatalog().find(s => s.id === shipId);
-  addLog(doc ? "連合艦隊の支援技術に「" + doc.name + "」を適用した（" + doc.buffDesc + "）。" : "艦隊支援技術を外した。");
+  addLog(doc ? `連合艦隊の支援技術に「${doc.name}」を適用した（${doc.buffDesc}）。` : "艦隊支援技術を外した。");
   renderNavy();
 }
-
 function getProdSpeedMultiplier() {
   const law = getTradeLaw();
   const res = getResourceBalance();
@@ -1757,16 +1427,16 @@ function updateProductionProgress() {
       prod.stockpile[weapon.id] = (prod.stockpile[weapon.id] || 0) + 1;
       if (weapon.branch === "army") {
         const unitLabel = weapon.type === "doctrine" ? "式" : "師団";
-        addLog("【編成完了】軍需工場にて「" + weapon.name + "」1" + unitLabel + "が帝国陸軍に配備された！");
+        addLog(`【編成完了】軍需工場にて「${weapon.name}」1${unitLabel}が帝国陸軍に配備された！`);
         if (weapon.type === "doctrine" && !prod.assignedArmyDoctrineId) {
           prod.assignedArmyDoctrineId = weapon.id;
-          addLog("「" + weapon.name + "」が自動的に陸軍編成の戦術支援に適用された！");
+          addLog(`「${weapon.name}」が自動的に陸軍編成の戦術支援に適用された！`);
         }
       } else {
-        addLog("【配備完了】軍需工場にて「" + weapon.name + "」1隊が実戦配備された！");
+        addLog(`【配備完了】軍需工場にて「${weapon.name}」1隊が実戦配備された！`);
         if (weapon.type === "recon" && !prod.assignedReconId) {
           prod.assignedReconId = weapon.id;
-          addLog("「" + weapon.name + "」が自動的に空軍編成の偵察支援に配備された！");
+          addLog(`「${weapon.name}」が自動的に空軍編成の偵察支援に配備された！`);
         }
       }
     }
@@ -1789,18 +1459,14 @@ function updateNavalProductionProgress() {
       line.progress -= ship.cost;
       nprod.stockpile[ship.id] = (nprod.stockpile[ship.id] || 0) + 1;
       const unitLabel = ship.type === "doctrine" ? "式" : "隻";
-      addLog("【竣工完了】造船所にて「" + ship.name + "」1" + unitLabel + "が連合艦隊に就役した！");
+      addLog(`【竣工完了】造船所にて「${ship.name}」1${unitLabel}が連合艦隊に就役した！`);
       if (ship.type === "doctrine" && !nprod.assignedDoctrineId) {
         nprod.assignedDoctrineId = ship.id;
-        addLog("「" + ship.name + "」が自動的に連合艦隊の支援枠に適用された！");
+        addLog(`「${ship.name}」が自動的に連合艦隊の支援枠に適用された！`);
       }
     }
   });
 }
-
-// ===================================
-// 9. 生産画面の描画（複数ライン・工場割り当てUI）
-// ===================================
 
 function renderProduction() {
   const statusEl = document.getElementById("productionStatus");
@@ -1810,87 +1476,67 @@ function renderProduction() {
   const prod = getProductionState();
   const researchState = getResearchState();
   const catalog = getWeaponCatalog();
-
-  const cap = getEffectiveCapacities();
-  const totalFactories = cap.milFactory;
+  const totalFactories = getEffectiveCapacities().milFactory;
   const usedFactories = getUsedMilFactories();
   const freeFactories = totalFactories - usedFactories;
   const mult = getProdSpeedMultiplier();
   const effPct = Math.round(mult * 100);
   const effColor = effPct < 100 ? "#ff6b6b" : effPct > 100 ? "#6fd18b" : "var(--text)";
 
-  let linesHtml = `<div class="info-box" style="border-color: var(--gold);">
+  let linesHtml = `<div class="info-box" style="border-color: var(--gold); margin-bottom:14px;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-      <h3 style="margin:0; color:var(--gold);">🏭 軍需工場 割り当て状況（使用中：${usedFactories} / ${totalFactories} 工場）</h3>
-      <div>
-        <span style="margin-right:12px; font-size:13px;">生産効率：<strong style="color:${effColor};">${effPct}%</strong></span>
-        <span style="color:${freeFactories > 0 ? '#6fd18b' : 'var(--muted)'}; font-weight:bold;">空き工場：${freeFactories}</span>
-      </div>
+      <h3 style="margin:0; color:var(--gold);">🏭 軍需工場 割り当て（使用中：${usedFactories} / ${totalFactories} 工場）</h3>
+      <div><span style="margin-right:12px; font-size:13px;">生産効率：<strong style="color:${effColor};">${effPct}%</strong></span><span style="color:${freeFactories > 0 ? '#6fd18b' : 'var(--muted)'}; font-weight:bold;">空き工場：${freeFactories}</span></div>
     </div>`;
 
   if (prod.lines.length === 0) {
-    linesHtml += `<p class="muted" style="margin:0;">稼働中の生産ラインがありません。下の一覧から「生産ラインを追加」してください。</p>`;
+    linesHtml += `<p class="muted" style="margin:0;">稼働中の生産ラインがありません。</p>`;
   } else {
     linesHtml += prod.lines.map(line => {
       const w = catalog.find(item => item.id === line.weaponId);
       if (!w) return "";
       const pct = Math.min(100, Math.floor((line.progress / w.cost) * 100));
       const actualSpeed = line.factories * 0.4 * mult;
-      const dailySpeed = actualSpeed.toFixed(2);
       const remDays = line.factories > 0 ? Math.ceil((w.cost - line.progress) / actualSpeed) + "日" : "停止中";
 
       return `<div style="background:#14202b; border:1px solid var(--border); border-radius:4px; padding:10px; margin-bottom:8px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <strong>${w.name}</strong>
-            <div class="muted" style="font-size:12px;">割当：<strong>${line.factories} 工場</strong>（実効速度 ${dailySpeed}/日）｜ 進捗：${Math.floor(line.progress)} / ${w.cost}（${pct}%・残り約${remDays}）</div>
-          </div>
+          <div><strong>${w.name}</strong><div class="muted" style="font-size:12px;">割当：<strong>${line.factories} 工場</strong>（${actualSpeed.toFixed(2)}/日）｜ 進捗：${pct}%（残り約${remDays}）</div></div>
           <div style="display:flex; align-items:center; gap:5px;">
             <button class="action secondary" style="padding:4px 10px;" onclick="adjustAirFactory('${w.id}', -1)" ${line.factories <= 0 ? "disabled" : ""}>－</button>
             <span style="min-width:24px; text-align:center; font-weight:bold;">${line.factories}</span>
             <button class="action" style="padding:4px 10px;" onclick="adjustAirFactory('${w.id}', 1)" ${freeFactories <= 0 ? "disabled" : ""}>＋</button>
-            <button class="action secondary" style="padding:4px 8px; margin-left:6px; font-size:12px;" onclick="removeAirProductionLine('${w.id}')">ライン閉鎖</button>
+            <button class="action secondary" style="padding:4px 8px; margin-left:6px; font-size:12px;" onclick="removeAirProductionLine('${w.id}')">閉鎖</button>
           </div>
         </div>
         <div class="progress"><span style="width:${pct}%"></span></div>
       </div>`;
     }).join("");
   }
-  linesHtml += `</div>`;
-  statusEl.innerHTML = linesHtml;
+  statusEl.innerHTML = linesHtml + `</div>`;
 
   catalogEl.innerHTML = catalog.map(w => {
     const isUnlocked = !w.reqTech || researchState.completed.includes(w.reqTech);
     const activeLine = prod.lines.find(l => l.weaponId === w.id);
     const owned = prod.stockpile[w.id] || 0;
     const actionBtn = !isUnlocked ? `<span class="muted" style="font-size:12px;">🔒 未開発</span>`
-      : activeLine ? `<span style="color:var(--gold); font-weight:bold;">⚙️ ライン稼働中（${activeLine.factories}工場）</span>`
-      : `<button class="action" onclick="addAirProductionLine('${w.id}')">＋ 生産ラインを追加</button>`;
+      : activeLine ? `<span style="color:var(--gold); font-weight:bold;">⚙️ 稼働中（${activeLine.factories}工場）</span>`
+      : `<button class="action" onclick="addAirProductionLine('${w.id}')">＋ ライン追加</button>`;
     const isArmy = w.branch === "army";
     const isBuff = w.type === "recon" || w.type === "doctrine";
     const unitLabel = w.type === "doctrine" ? "式" : isArmy ? "師団" : "隊";
-    let specLine = "";
-    if (w.type === "recon") {
-      specLine = `🔭 編成バフ: <strong>${w.buffDesc}</strong> ｜ 💨 速度: <strong>${w.speed}</strong> ｜ 🏭 コスト: ${w.cost}`;
-    } else if (w.type === "doctrine") {
-      specLine = `📜 戦術バフ: <strong>${w.buffDesc}</strong> ｜ 🏭 コスト: ${w.cost}`;
-    } else if (isArmy) {
-      specLine = `⚔️ 火力: <strong>${w.attack}</strong> ｜ 🏃 速度: <strong>${w.speed}</strong> ｜ 🏭 コスト: ${w.cost}`;
-    } else {
-      specLine = `⚔️ 攻撃力: <strong>${w.attack}</strong> ｜ 💨 速度: <strong>${w.speed}</strong> ｜ 🏭 コスト: ${w.cost}`;
-    }
+    const specLine = w.type === "recon" ? `🔭 バフ: <strong>${w.buffDesc}</strong> ｜ 💨 速度: ${w.speed} ｜ コスト: ${w.cost}`
+      : w.type === "doctrine" ? `📜 バフ: <strong>${w.buffDesc}</strong> ｜ コスト: ${w.cost}`
+      : `⚔️ 火力: <strong>${w.attack}</strong> ｜ 🏃 速度: <strong>${w.speed}</strong> ｜ コスト: ${w.cost}`;
 
     return `<div class="info-box" style="margin-bottom:8px; ${!isUnlocked ? 'opacity:0.52;' : ''}">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div><strong>${isArmy ? '🪖 ' : '✈️ '}${w.name}</strong> <span class="muted">(配備数: ${owned}${unitLabel})</span>
-          <div style="font-size:12px; margin-top:4px; color:${isBuff ? '#6fd18b' : '#8ec5fc'};">${specLine}</div>
-        </div>
+        <div><strong>${isArmy ? '🪖 ' : '✈️ '}${w.name}</strong> <span class="muted">(配備: ${owned}${unitLabel})</span><div style="font-size:12px; margin-top:4px; color:${isBuff ? '#6fd18b' : '#8ec5fc'};">${specLine}</div></div>
         <div>${actionBtn}</div>
       </div>
     </div>`;
   }).join("");
 }
-
 
 function renderNavalProduction() {
   const statusEl = document.getElementById("navalProductionStatus");
@@ -1900,87 +1546,54 @@ function renderNavalProduction() {
   const nprod = getNavalProductionState();
   const researchState = getResearchState();
   const catalog = getShipCatalog();
-
-  const cap = getEffectiveCapacities();
-  const totalDockyards = cap.dockyard;
+  const totalDockyards = getEffectiveCapacities().dockyard;
   const usedDockyards = getUsedDockyards();
   const freeDockyards = totalDockyards - usedDockyards;
   const mult = getProdSpeedMultiplier();
   const effPct = Math.round(mult * 100);
   const effColor = effPct < 100 ? "#ff6b6b" : effPct > 100 ? "#6fd18b" : "var(--text)";
 
-  let linesHtml = `<div class="info-box" style="border-color: var(--gold);">
+  let linesHtml = `<div class="info-box" style="border-color: var(--gold); margin-bottom:14px;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-      <h3 style="margin:0; color:var(--gold);">⚓ 造船所 割り当て状況（使用中：${usedDockyards} / ${totalDockyards} 造船所）</h3>
-      <div>
-        <span style="margin-right:12px; font-size:13px;">建造効率：<strong style="color:${effColor};">${effPct}%</strong></span>
-        <span style="color:${freeDockyards > 0 ? '#6fd18b' : 'var(--muted)'}; font-weight:bold;">空き造船所：${freeDockyards}</span>
-      </div>
+      <h3 style="margin:0; color:var(--gold);">⚓ 造船所 割り当て（使用中：${usedDockyards} / ${totalDockyards} 造船所）</h3>
+      <div><span style="margin-right:12px; font-size:13px;">建造効率：<strong style="color:${effColor};">${effPct}%</strong></span><span style="color:${freeDockyards > 0 ? '#6fd18b' : 'var(--muted)'}; font-weight:bold;">空き造船所：${freeDockyards}</span></div>
     </div>`;
 
   if (nprod.lines.length === 0) {
-    linesHtml += `<p class="muted" style="margin:0;">稼働中の建造ラインがありません。下の一覧から「建造ラインを追加」してください。</p>`;
+    linesHtml += `<p class="muted" style="margin:0;">稼働中の建造ラインがありません。</p>`;
   } else {
     linesHtml += nprod.lines.map(line => {
       const s = catalog.find(item => item.id === line.shipId);
       if (!s) return "";
       const pct = Math.min(100, Math.floor((line.progress / s.cost) * 100));
       const actualSpeed = line.dockyards * 0.5 * mult;
-      const dailySpeed = actualSpeed.toFixed(2);
       const remDays = line.dockyards > 0 ? Math.ceil((s.cost - line.progress) / actualSpeed) + "日" : "停止中";
 
       return `<div style="background:#14202b; border:1px solid var(--border); border-radius:4px; padding:10px; margin-bottom:8px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <strong>${s.name}</strong>
-            <div class="muted" style="font-size:12px;">割当：<strong>${line.dockyards} 造船所</strong>（実効速度 ${dailySpeed}/日）｜ 進捗：${Math.floor(line.progress)} / ${s.cost}（${pct}%・残り約${remDays}）</div>
-          </div>
+          <div><strong>${s.name}</strong><div class="muted" style="font-size:12px;">割当：<strong>${line.dockyards} 造船所</strong>（${actualSpeed.toFixed(2)}/日）｜ 進捗：${pct}%（残り約${remDays}）</div></div>
           <div style="display:flex; align-items:center; gap:5px;">
             <button class="action secondary" style="padding:4px 10px;" onclick="adjustNavalDockyard('${s.id}', -1)" ${line.dockyards <= 0 ? "disabled" : ""}>－</button>
             <span style="min-width:24px; text-align:center; font-weight:bold;">${line.dockyards}</span>
             <button class="action" style="padding:4px 10px;" onclick="adjustNavalDockyard('${s.id}', 1)" ${freeDockyards <= 0 ? "disabled" : ""}>＋</button>
-            <button class="action secondary" style="padding:4px 8px; margin-left:6px; font-size:12px;" onclick="removeNavalProductionLine('${s.id}')">ライン閉鎖</button>
+            <button class="action secondary" style="padding:4px 8px; margin-left:6px; font-size:12px;" onclick="removeNavalProductionLine('${s.id}')">閉鎖</button>
           </div>
         </div>
         <div class="progress"><span style="width:${pct}%"></span></div>
       </div>`;
     }).join("");
   }
-  linesHtml += `</div>`;
-  statusEl.innerHTML = linesHtml;
+  statusEl.innerHTML = linesHtml + `</div>`;
 
   catalogEl.innerHTML = catalog.map(s => {
     const isUnlocked = !s.reqTech || researchState.completed.includes(s.reqTech);
     const activeLine = nprod.lines.find(l => l.shipId === s.id);
-    const owned = nprod.stockpile[s.id] || 0;
-    const unitLabel = s.type === "doctrine" ? "式" : "隻";
-    const actionBtn = !isUnlocked ? `<span class="muted" style="font-size:12px;">🔒 未開発</span>`
-      : activeLine ? `<span style="color:var(--gold); font-weight:bold;">⚓ ライン稼働中（${activeLine.dockyards}造船所）</span>`
-      : `<button class="action" onclick="addNavalProductionLine('${s.id}')">＋ 建造ラインを追加</button>`;
-    const specLine = s.type === "doctrine"
-      ? `🔱 艦隊バフ: <strong>${s.buffDesc}</strong> ｜ ⚓ 建造コスト: ${s.cost}`
-      : `🔥 火力: <strong>${s.attack}</strong> ｜ ⚓ 速力: <strong>${s.speed}ノット</strong> ｜ ⚓ 建造コスト: ${s.cost}`;
-
-    return `<div class="info-box" style="margin-bottom:8px; ${!isUnlocked ? 'opacity:0.52;' : ''}">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div><strong>${s.name}</strong> <span class="muted">（保有数：${owned}${unitLabel}）</span>
-          <div style="font-size:12px; margin-top:4px; color:${s.type === 'doctrine' ? '#6fd18b' : '#8ec5fc'};">${specLine}</div>
-        </div>
-        <div>${actionBtn}</div>
-      </div>
-    </div>`;
-  }).join("");
-}
-
-
-
 function renderMilitary() {
   const prod = getProductionState();
   const catalog = getWeaponCatalog();
   const airCatalog = catalog.filter(w => w.branch !== "army");
   const armyCatalog = catalog.filter(w => w.branch === "army");
 
-  // 1. 帝国空軍の集計・描画
   let airCount = 0, baseAttack = 0, totalSpeed = 0, rowsHtml = "";
   const activeRecon = prod.assignedReconId ? airCatalog.find(w => w.id === prod.assignedReconId) : null;
   const buffAtkPct = activeRecon ? activeRecon.buffAtkPct : 0;
@@ -1992,12 +1605,7 @@ function renderMilitary() {
       airCount += count;
       baseAttack += w.attack * count;
       totalSpeed += w.speed * count;
-      rowsHtml += `<tr>
-        <td>${w.name} ${w.type === "recon" ? '<span style="color:#6fd18b; font-size:11px;">[偵察支援]</span>' : ''}</td>
-        <td>${count} 隊</td>
-        <td>${w.type === "recon" ? w.buffDesc : `${w.attack} (計 ${w.attack * count})`}</td>
-        <td>${w.speed}</td>
-      </tr>`;
+      rowsHtml += `<tr><td>${w.name} ${w.type === "recon" ? '<span style="color:#6fd18b; font-size:11px;">[偵察]</span>' : ''}</td><td>${count} 隊</td><td>${w.type === "recon" ? w.buffDesc : `${w.attack} (計 ${w.attack * count})`}</td><td>${w.speed}</td></tr>`;
     }
   });
 
@@ -2011,25 +1619,16 @@ function renderMilitary() {
     document.getElementById("milAvgSpeed").textContent = buffSpeed > 0 ? `${avgSpeed} (+${buffSpeed})` : `${avgSpeed}`;
 
     const ownedRecons = airCatalog.filter(w => w.type === "recon" && (prod.stockpile[w.id] || 0) > 0);
-    let reconSelectHtml = `<div class="info-box" style="border-color:#4a895b;"><h3 style="color:#6fd18b; margin-top:0;">🔭 偵察機支援枠（全航空隊バフ）</h3>`;
+    let reconSelectHtml = `<div class="info-box" style="border-color:#4a895b;"><h3 style="color:#6fd18b; margin-top:0;">🔭 偵察機支援枠</h3>`;
     if (ownedRecons.length === 0) {
-      reconSelectHtml += `<p class="muted">保有している偵察機がありません。「偵察・哨戒機系統」を研究し生産すると、空軍全体にバフを付与できます。</p>`;
+      reconSelectHtml += `<p class="muted">保有偵察機なし。</p>`;
     } else {
-      reconSelectHtml += `<p class="muted">編成に組み込む偵察機を選択（現在適用中: <strong>${activeRecon ? activeRecon.name + " [" + activeRecon.buffDesc + "]" : "なし"}</strong>）</p>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
-          ${ownedRecons.map(r => `<button class="action ${prod.assignedReconId === r.id ? 'gold' : 'secondary'}" onclick="assignReconUnit('${r.id}')">${r.name} (${r.buffDesc})</button>`).join("")}
-          ${activeRecon ? `<button class="action secondary" onclick="assignReconUnit(null)">外す</button>` : ''}
-        </div>`;
+      reconSelectHtml += `<p class="muted">適用中: <strong>${activeRecon ? activeRecon.name + " [" + activeRecon.buffDesc + "]" : "なし"}</strong></p><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">${ownedRecons.map(r => `<button class="action ${prod.assignedReconId === r.id ? 'gold' : 'secondary'}" onclick="assignReconUnit('${r.id}')">${r.name}</button>`).join("")}${activeRecon ? `<button class="action secondary" onclick="assignReconUnit(null)">外す</button>` : ''}</div>`;
     }
-    reconSelectHtml += `</div>`;
-    document.getElementById("reconBuffPanel").innerHTML = reconSelectHtml;
-    document.getElementById("militaryRoster").innerHTML = `<div class="info-box"><h3>配備済み航空隊一覧</h3>
-      <table><tr><th>航空隊・機種名</th><th>配備数</th><th>攻撃力 / 支援効果</th><th>速度</th></tr>
-      ${rowsHtml || '<tr><td colspan="4" class="muted">配備されている航空隊がありません。</td></tr>'}</table>
-    </div>`;
+    document.getElementById("reconBuffPanel").innerHTML = reconSelectHtml + `</div>`;
+    document.getElementById("militaryRoster").innerHTML = `<div class="info-box"><h3>配備済み航空隊</h3><table><tr><th>機種名</th><th>数</th><th>攻撃力</th><th>速度</th></tr>${rowsHtml || '<tr><td colspan="4" class="muted">なし</td></tr>'}</table></div>`;
   }
 
-  // 2. 帝国陸軍の集計・描画
   let armyCount = 0, armyBaseAttack = 0, armyTotalSpeed = 0, armyRowsHtml = "";
   const activeArmyDoc = prod.assignedArmyDoctrineId ? armyCatalog.find(w => w.id === prod.assignedArmyDoctrineId) : null;
   const armyBuffAtkPct = activeArmyDoc ? activeArmyDoc.buffAtkPct : 0;
@@ -2038,18 +1637,9 @@ function renderMilitary() {
   armyCatalog.forEach(w => {
     const count = prod.stockpile[w.id] || 0;
     if (count > 0) {
-      if (w.type === "division") {
-        armyCount += count;
-        armyBaseAttack += w.attack * count;
-        armyTotalSpeed += w.speed * count;
-      }
+      if (w.type === "division") { armyCount += count; armyBaseAttack += w.attack * count; armyTotalSpeed += w.speed * count; }
       const unitLabel = w.type === "doctrine" ? "式" : "師団";
-      armyRowsHtml += `<tr>
-        <td>${w.name} ${w.type === "doctrine" ? '<span style="color:#6fd18b; font-size:11px;">[陸軍戦術支援]</span>' : ''}</td>
-        <td>${count} ${unitLabel}</td>
-        <td>${w.type === "doctrine" ? w.buffDesc : `${w.attack} (計 ${w.attack * count})`}</td>
-        <td>${w.type === "doctrine" ? '-' : w.speed}</td>
-      </tr>`;
+      armyRowsHtml += `<tr><td>${w.name} ${w.type === "doctrine" ? '<span style="color:#6fd18b; font-size:11px;">[戦術]</span>' : ''}</td><td>${count} ${unitLabel}</td><td>${w.type === "doctrine" ? w.buffDesc : `${w.attack} (計 ${w.attack * count})`}</td><td>${w.type === "doctrine" ? '-' : w.speed}</td></tr>`;
     }
   });
 
@@ -2063,22 +1653,14 @@ function renderMilitary() {
     document.getElementById("milArmySpeed").textContent = armyBuffSpeed > 0 ? `${avgArmySpeed} (+${armyBuffSpeed})` : `${avgArmySpeed}`;
 
     const ownedArmyDocs = armyCatalog.filter(w => w.type === "doctrine" && (prod.stockpile[w.id] || 0) > 0);
-    let armyBuffHtml = `<div class="info-box" style="border-color:#4a895b;"><h3 style="color:#6fd18b; margin-top:0;">📜 陸軍戦術・支援枠（全陸軍バフ）</h3>`;
+    let armyBuffHtml = `<div class="info-box" style="border-color:#4a895b;"><h3 style="color:#6fd18b; margin-top:0;">📜 陸軍戦術支援枠</h3>`;
     if (ownedArmyDocs.length === 0) {
-      armyBuffHtml += `<p class="muted">保有している陸軍戦術教範がありません。「陸軍戦術・国家総動員」系統を研究し生産すると、全陸軍にバフを付与できます。</p>`;
+      armyBuffHtml += `<p class="muted">保有教範なし。</p>`;
     } else {
-      armyBuffHtml += `<p class="muted">適用する陸軍戦術を選択（現在適用中: <strong>${activeArmyDoc ? activeArmyDoc.name + " [" + activeArmyDoc.buffDesc + "]" : "なし"}</strong>）</p>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
-          ${ownedArmyDocs.map(d => `<button class="action ${prod.assignedArmyDoctrineId === d.id ? 'gold' : 'secondary'}" onclick="assignArmyDoctrine('${d.id}')">${d.name} (${d.buffDesc})</button>`).join("")}
-          ${activeArmyDoc ? `<button class="action secondary" onclick="assignArmyDoctrine(null)">外す</button>` : ''}
-        </div>`;
+      armyBuffHtml += `<p class="muted">適用中: <strong>${activeArmyDoc ? activeArmyDoc.name + " [" + activeArmyDoc.buffDesc + "]" : "なし"}</strong></p><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">${ownedArmyDocs.map(d => `<button class="action ${prod.assignedArmyDoctrineId === d.id ? 'gold' : 'secondary'}" onclick="assignArmyDoctrine('${d.id}')">${d.name}</button>`).join("")}${activeArmyDoc ? `<button class="action secondary" onclick="assignArmyDoctrine(null)">外す</button>` : ''}</div>`;
     }
-    armyBuffHtml += `</div>`;
-    document.getElementById("armyBuffPanel").innerHTML = armyBuffHtml;
-    document.getElementById("armyRoster").innerHTML = `<div class="info-box"><h3>配備済み陸軍師団・部隊一覧</h3>
-      <table><tr><th>師団・部隊名</th><th>保有数</th><th>火力 / 支援効果</th><th>速度</th></tr>
-      ${armyRowsHtml || '<tr><td colspan="4" class="muted">配備されている陸軍部隊がありません。</td></tr>'}</table>
-    </div>`;
+    document.getElementById("armyBuffPanel").innerHTML = armyBuffHtml + `</div>`;
+    document.getElementById("armyRoster").innerHTML = `<div class="info-box"><h3>配備済み陸軍部隊</h3><table><tr><th>師団名</th><th>数</th><th>火力</th><th>速度</th></tr>${armyRowsHtml || '<tr><td colspan="4" class="muted">なし</td></tr>'}</table></div>`;
   }
 }
 
@@ -2094,18 +1676,9 @@ function renderNavy() {
   catalog.forEach(s => {
     const count = nprod.stockpile[s.id] || 0;
     if (count > 0) {
-      if (s.type === "warship") {
-        shipCount += count;
-        baseAttack += s.attack * count;
-        totalSpeed += s.speed * count;
-      }
+      if (s.type === "warship") { shipCount += count; baseAttack += s.attack * count; totalSpeed += s.speed * count; }
       const unitLabel = s.type === "doctrine" ? "式" : "隻";
-      rowsHtml += `<tr>
-        <td>${s.name} ${s.type === "doctrine" ? '<span style="color:#6fd18b; font-size:11px;">[艦隊支援]</span>' : ''}</td>
-        <td>${count} ${unitLabel}</td>
-        <td>${s.type === "doctrine" ? s.buffDesc : `${s.attack}（計 ${s.attack * count}）`}</td>
-        <td>${s.type === "doctrine" ? "-" : s.speed + " ノット"}</td>
-      </tr>`;
+      rowsHtml += `<tr><td>${s.name} ${s.type === "doctrine" ? '<span style="color:#6fd18b; font-size:11px;">[支援]</span>' : ''}</td><td>${count} ${unitLabel}</td><td>${s.type === "doctrine" ? s.buffDesc : `${s.attack} (計 ${s.attack * count})`}</td><td>${s.type === "doctrine" ? "-" : s.speed + " ノット"}</td></tr>`;
     }
   });
 
@@ -2119,21 +1692,14 @@ function renderNavy() {
     document.getElementById("milNavySpeed").textContent = buffSpeed > 0 ? `${avgSpeed} (+${buffSpeed}) ノット` : `${avgSpeed} ノット`;
 
     const ownedDocs = catalog.filter(s => s.type === "doctrine" && (nprod.stockpile[s.id] || 0) > 0);
-    let docSelectHtml = `<div class="info-box" style="border-color: #4a895b;"><h3 style="color:#6fd18b;">🔱 連合艦隊：海軍技術・支援枠</h3>`;
+    let docSelectHtml = `<div class="info-box" style="border-color: #4a895b;"><h3 style="color:#6fd18b;">🔱 艦隊支援技術枠</h3>`;
     if (ownedDocs.length === 0) {
-      docSelectHtml += `<p class="muted">保有している海軍支援技術がありません。「海軍技術・支援枠」を研究し整備すると、全艦隊にバフを付与できます。</p>`;
+      docSelectHtml += `<p class="muted">保有支援技術なし。</p>`;
     } else {
-      docSelectHtml += `<p class="muted">適用する艦隊支援技術を選択（現在適用中：<strong>${activeDoc ? activeDoc.name + " / " + activeDoc.buffDesc : "なし"}</strong>）</p>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
-          ${ownedDocs.map(d => `<button class="action ${nprod.assignedDoctrineId === d.id ? 'gold' : 'secondary'}" onclick="assignNavyDoctrine('${d.id}')">${nprod.assignedDoctrineId === d.id ? '✔ 適用中：' : ''}${d.name}（${d.buffDesc}）</button>`).join("")}
-        </div>`;
+      docSelectHtml += `<p class="muted">適用中：<strong>${activeDoc ? activeDoc.name + " / " + activeDoc.buffDesc : "なし"}</strong></p><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">${ownedDocs.map(d => `<button class="action ${nprod.assignedDoctrineId === d.id ? 'gold' : 'secondary'}" onclick="assignNavyDoctrine('${d.id}')">${d.name}</button>`).join("")}</div>`;
     }
-    docSelectHtml += `</div>`;
-
-    document.getElementById("navyBuffPanel").innerHTML = docSelectHtml;
-    document.getElementById("navyRoster").innerHTML = `<div class="info-box"><h3>連合艦隊 保有艦艇一覧</h3>
-      <table><tr><th>艦型・装備名</th><th>保有数</th><th>火力 / 支援効果</th><th>速力</th></tr>
-      ${rowsHtml || '<tr><td colspan="4" class="muted">配備されている艦艇がありません。</td></tr>'}</table></div>`;
+    document.getElementById("navyBuffPanel").innerHTML = docSelectHtml + `</div>`;
+    document.getElementById("navyRoster").innerHTML = `<div class="info-box"><h3>保有艦艇一覧</h3><table><tr><th>艦型名</th><th>数</th><th>火力</th><th>速力</th></tr>${rowsHtml || '<tr><td colspan="4" class="muted">なし</td></tr>'}</table></div>`;
   }
 }
 
@@ -2159,11 +1725,6 @@ function loadGame() {
     addLog("セーブデータを読み込みました。");
   } catch (e) {}
 }
-
-// ===================================
-// 12. 1936年リアル地図＆規模別地域分割システム
-// ===================================
-
 const ISO_1936_MAP = {
   "392": "JAP", "410": "JAP", "408": "JAP", "158": "JAP",
   "156": "CHI", "496": "SOV", "764": "SIA", "036": "AST", "554": "NZL",
@@ -2175,8 +1736,7 @@ const ISO_1936_MAP = {
   "250": "FRA", "704": "FRA", "418": "FRA", "116": "FRA", "012": "FRA",
   "504": "FRA", "788": "FRA", "686": "FRA", "466": "FRA", "562": "FRA",
   "148": "FRA", "384": "FRA", "324": "FRA", "854": "FRA", "120": "FRA",
-  "178": "FRA", "266": "FRA", "140": "FRA", "450": "FRA", "760": "FRA",
-  "422": "FRA",
+  "178": "FRA", "266": "FRA", "140": "FRA", "450": "FRA", "760": "FRA", "422": "FRA",
   "276": "GER", "380": "ITA", "434": "ITA", "232": "ITA", "706": "ITA",
   "643": "SOV", "804": "SOV", "112": "SOV", "398": "SOV", "860": "SOV",
   "795": "SOV", "417": "SOV", "762": "SOV", "268": "SOV", "051": "SOV",
@@ -2329,6 +1889,7 @@ const REAL_SCALE_PROVINCES = [
   ["pac_moresby", "ポートモレスビー", "AST", [147.2, -9.4], 0, 0, 0, {}, true],
   ["sa_cub", "キューバ", "CUB", [-79.5, 22.0], 11, 1, 0, { steel: 6, aluminum: 2 }, true]
 ];
+
 const SEA_LANES = [
   ["jp_kyushu", "jp_korea_s"], ["jp_kyushu", "jp_taiwan"], ["jp_kanto", "pac_iwo"],
   ["pac_iwo", "pac_saipan"], ["pac_saipan", "pac_guam"], ["pac_saipan", "pac_truk"],
@@ -2345,7 +1906,6 @@ const SEA_LANES = [
   ["eu_fra_s", "af_frw"], ["us_east", "sa_cub"], ["mx_main", "sa_cub"],
   ["sa_cub", "sa_col"], ["jp_karafuto", "us_alaska"]
 ];
-
 function buildInitialProvinces() {
   const map = {};
   const boxes = {};
@@ -2442,58 +2002,6 @@ function recalculateTerritoryBonuses() {
   };
 }
 
-buildIndustry = function() {
-  const c = getPlayer();
-  if (c.money < 100) { addLog("資金が不足しています（必要：100）。"); return; }
-  c.money -= 100;
-  getWarState().builtBonus.ind += 1;
-  recalculateTerritoryBonuses();
-  addLog("工業開発計画を実施！基礎工業力が " + c.industry + " に上昇した。");
-  updateUI();
-};
-
-buildMilFactory = function() {
-  const c = getPlayer();
-  if (c.money < 120) { addLog("資金が不足しています（必要：120）。"); return; }
-  c.money -= 120;
-  getWarState().builtBonus.mil += 1;
-  recalculateTerritoryBonuses();
-  addLog("🏭 軍需工場を新設！（計 " + c.milFactory + " 工場）");
-  updateUI();
-};
-
-buildDockyard = function() {
-  const c = getPlayer();
-  if (c.money < 120) { addLog("資金が不足しています（必要：120）。"); return; }
-  c.money -= 120;
-  getWarState().builtBonus.dock += 1;
-  recalculateTerritoryBonuses();
-  addLog("⚓ 造船所を新設！（計 " + c.dockyard + " 造船所）");
-  updateUI();
-};
-
-buildResourceMine = function() {
-  const c = getPlayer();
-  if (c.money < 140) { addLog("資金が不足しています（必要：140）。"); return; }
-  c.money -= 140;
-  getWarState().builtBonus.steel += 2;
-  getWarState().builtBonus.aluminum += 1;
-  recalculateTerritoryBonuses();
-  addLog("⛏️ 国内鉱山・精製所を開発！鉄鋼産出 +2 / アルミ産出 +1。");
-  updateUI();
-};
-
-buildSyntheticRefinery = function() {
-  const c = getPlayer();
-  if (c.money < 160) { addLog("資金が不足しています（必要：160）。"); return; }
-  c.money -= 160;
-  getWarState().builtBonus.oil += 2;
-  getWarState().builtBonus.rubber += 2;
-  recalculateTerritoryBonuses();
-  addLog("🧪 人造石油・合成ゴム工場を建設！石油産出 +2 / ゴム産出 +2。");
-  updateUI();
-};
-
 function declareWar(targetCode) {
   const st = getWarState();
   const c = getPlayer();
@@ -2512,7 +2020,7 @@ function declareWar(targetCode) {
       ct.relation = Math.max(-100, (ct.relation || 0) - 10);
     }
   });
-  addLog("⚔️ 【宣戦布告】大日本帝国は「" + target.name + "」に対して宣戦を布告した！");
+  addLog(`⚔️ 【宣戦布告】大日本帝国は「${target.name}」に対して宣戦を布告した！`);
   updateUI();
   if (gameState.selectedPage === "map") renderWorld1936Map();
 }
@@ -2522,25 +2030,25 @@ function setAttackTarget(provId) {
   const prov = st.provinces[provId];
   if (!prov || prov.owner === "JAP") return;
   if (!st.wars.includes(prov.owner)) {
-    addLog("⚠️ " + countries[prov.owner].name + "とは交戦状態ではありません。先に宣戦布告してください。");
+    addLog(`⚠️ ${countries[prov.owner].name}とは交戦状態ではありません。先に宣戦布告してください。`);
     return;
   }
   if (st.activeBattles.some(b => b.targetProvId === provId)) {
-    addLog("⚠️ 「" + prov.name + "」ではすでに作戦進行中です。");
+    addLog(`⚠️ 「${prov.name}」ではすでに作戦進行中です。`);
     return;
   }
   if (st.activeBattles.length >= MAX_ACTIVE_BATTLES) {
-    addLog("⚠️ 同時作戦は最大" + MAX_ACTIVE_BATTLES + "正面までです。");
+    addLog(`⚠️ 同時作戦は最大${MAX_ACTIVE_BATTLES}正面までです。`);
     return;
   }
   const canReach = prov.adj.some(adjId => st.provinces[adjId] && st.provinces[adjId].owner === "JAP");
   if (!canReach) {
-    addLog("⚠️ 「" + prov.name + "」へは自国領・占領地が隣接していません。");
+    addLog(`⚠️ 「${prov.name}」へは自国領・占領地が隣接していません。`);
     return;
   }
   st.activeBattles.push({ targetProvId: provId, progress: 0 });
   st.activeBattle = st.activeBattles[0] || null;
-  addLog("🚩 【作戦開始】「" + prov.name + "」への攻略作戦を開始。");
+  addLog(`🚩 【作戦開始】「${prov.name}」への攻略作戦を開始。`);
   renderWorld1936Map();
 }
 
@@ -2549,7 +2057,7 @@ function cancelAttackTarget(provId) {
   const prov = st.provinces[provId];
   st.activeBattles = st.activeBattles.filter(b => b.targetProvId !== provId);
   st.activeBattle = st.activeBattles[0] || null;
-  if (prov) addLog("↩️ 「" + prov.name + "」への攻略作戦を中止した。");
+  if (prov) addLog(`↩️ 「${prov.name}」への攻略作戦を中止した。`);
   renderWorld1936Map();
 }
 
@@ -2594,11 +2102,11 @@ function updateWarProgress() {
       prov.owner = "JAP";
       recalculateTerritoryBonuses();
       const note = prov.kind === "island" ? "海路中継点を確保。" : "資源と工業施設を接収。";
-      addLog("🎖️ 【占領完了】「" + prov.name + "」を制圧！" + note);
+      addLog(`🎖️ 【占領完了】「${prov.name}」を制圧！${note}`);
       const remaining = Object.values(st.provinces).filter(p => p.owner === oldOwner);
       if (remaining.length === 0) {
         st.wars = st.wars.filter(w => w !== oldOwner);
-        addLog("🏳️ 【国家降伏】「" + countries[oldOwner].name + "」は全土を失い降伏した！");
+        addLog(`🏳️ 【国家降伏】「${countries[oldOwner].name}」は全土を失い降伏した！`);
       }
     } else {
       nextBattles.push(battle);
@@ -2609,17 +2117,6 @@ function updateWarProgress() {
   st.activeBattle = st.activeBattles[0] || null;
   if (gameState.selectedPage === "map") renderWorld1936Map();
 }
-
-const _origNextDay = nextDay;
-nextDay = function() {
-  _origNextDay();
-  updateWarProgress();
-  updateUI();
-};
-
-const world1936Style = document.createElement("style");
-world1936Style.textContent = "#world-map { width: 100%; background: #0d2133; border-radius: 7px; overflow: hidden; border: 1px solid var(--border); } .map-viewport { position: relative; width: 100%; overflow: hidden; cursor: grab; background: #10283d; touch-action: none; } .map-viewport:active { cursor: grabbing; } .map-canvas { position: relative; width: 100%; transform-origin: 0 0; } .world-svg { width: 100%; height: auto; display: block; user-select: none; } .prov-poly { stroke: rgba(15, 25, 35, 0.65); stroke-width: 0.7; cursor: pointer; transition: fill-opacity 0.15s; } .prov-poly:hover { fill-opacity: 0.65 !important; stroke: #ffffff; stroke-width: 1.4; } .prov-poly.selected { stroke: #ffd166; stroke-width: 2.2; fill-opacity: 0.55 !important; } .prov-poly.battle { stroke: #ff4d6d; stroke-width: 2.6; fill-opacity: 0.6 !important; } .map-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: #182632; border-bottom: 1px solid var(--border); } #world1936-info { background: #192632; color: #e5edf4; padding: 14px; border-top: 1px solid var(--border); }";
-document.head.appendChild(world1936Style);
 
 let mapScale = 1, mapX = 0, mapY = 0, selectedProvId = "jp_kanto", currentWorldFilter = "all";
 let worldLandPathD = null, worldCountryShapes = null, worldCoastPromise = null;
@@ -2641,8 +2138,7 @@ function ringToPath(ring) {
 
 function ensureWorldCoastline() {
   if (worldCountryShapes || worldCoastPromise || typeof topojson === "undefined") return worldCoastPromise;
-  const atlasUrl = "https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
-  worldCoastPromise = fetch(atlasUrl)
+  worldCoastPromise = fetch("https://jsdelivr.net")
     .then(r => r.json())
     .then(topo => {
       const land = topojson.feature(topo, topo.objects.land);
@@ -2745,7 +2241,7 @@ function renderWorld1936Map() {
   canvas.id = "mapCanvas";
   canvas.style.transform = "translate(" + mapX + "px, " + mapY + "px) scale(" + mapScale + ")";
 
-    const svgNS = "http://" + "www.w3.org/2000/svg";
+  const svgNS = "http://w3.org";
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("class", "world-svg");
   svg.setAttribute("viewBox", "0 0 1000 470");
@@ -2809,7 +2305,7 @@ function renderWorld1936Map() {
     });
   }
 
-    const routeG = document.createElementNS(svgNS, "g");
+  const routeG = document.createElementNS(svgNS, "g");
   routeG.setAttribute("stroke", "#8ecae6"); routeG.setAttribute("stroke-width", "0.8");
   routeG.setAttribute("stroke-dasharray", "3,3"); routeG.setAttribute("opacity", "0.5"); routeG.setAttribute("pointer-events", "none");
 
@@ -2880,164 +2376,6 @@ function renderWorld1936Map() {
       }
     });
   }
-
-  svg.appendChild(landG);
-
-  if (worldLandPathD) {
-    const coast = document.createElementNS(svgNS, "path");
-    coast.setAttribute("d", worldLandPathD); coast.setAttribute("fill", "none");
-    coast.setAttribute("stroke", "#08121a"); coast.setAttribute("stroke-width", "1.0"); coast.setAttribute("pointer-events", "none");
-    svg.appendChild(coast);
-  }
-
-  svg.appendChild(routeG);
-  svg.appendChild(islandG);
-
-  const capG = document.createElementNS(svgNS, "g");
-  capG.setAttribute("pointer-events", "none");
-  [
-    ["東京", 139.7, 35.7, true], ["南京", 118.8, 32.0, false], ["新京", 125.3, 43.9, false],
-    ["シンガポール", 103.8, 1.3, false], ["モスクワ", 37.6, 55.8, true], ["ベルリン", 13.4, 52.5, true],
-    ["ロンドン", -0.1, 51.5, true], ["パリ", 2.3, 48.9, true], ["ワシントン", -77.0, 38.9, true]
-  ].forEach(([label, lon, lat, isMajor]) => {
-    const [cx, cy] = lonLatToSvg(lon, lat);
-    const c = document.createElementNS(svgNS, "circle");
-    c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", isMajor ? "2.4" : "1.8");
-    c.setAttribute("fill", "#ffd166"); c.setAttribute("stroke", "#0b151e"); c.setAttribute("stroke-width", "0.7");
-    const t = document.createElementNS(svgNS, "text");
-    t.setAttribute("x", cx + 3.5); t.setAttribute("y", cy + 2.5);
-    t.setAttribute("fill", "#f8f9fa"); t.setAttribute("font-size", "7"); t.setAttribute("font-weight", "bold");
-    t.style.textShadow = "1px 1px 2px #000";
-    t.textContent = label;
-    capG.appendChild(c); capG.appendChild(t);
-  });
-  svg.appendChild(capG);
-
-  canvas.appendChild(svg);
-  viewport.appendChild(canvas);
-  container.appendChild(viewport);
-
-  const infoBox = document.createElement("div");
-  infoBox.id = "world1936-info";
-  container.appendChild(infoBox);
-
-  setupMapDrag();
-  showProvinceDetail(selectedProvId);
-  renderWorldCountriesTable();
-}
-
-
-function selectProvince(provId) {
-  selectedProvId = provId;
-  renderWorld1936Map();
-}
-
-function showProvinceDetail(provId) {
-  const info = document.getElementById("world1936-info");
-  const st = getWarState();
-  const p = st.provinces[provId] || st.provinces.jp_kanto;
-  if (!info || !p) return;
-
-  const owner = countries[p.owner];
-  const core = countries[p.core];
-  const isOccupied = p.owner !== p.core;
-  const isAtWar = st.wars.includes(p.owner);
-  const canReach = p.adj.some(adjId => st.provinces[adjId] && st.provinces[adjId].owner === "JAP");
-  const isBattling = st.activeBattles.some(b => b.targetProvId === provId);
-  const adjNames = p.adj.map(id => st.provinces[id] ? st.provinces[id].name.split("・")[0] : "").filter(Boolean).join(" / ");
-  const ownerRes = owner ? owner.resources : { oil: 0, steel: 0, aluminum: 0, rubber: 0 };
-
-  info.textContent = "";
-  const topRow = document.createElement("div");
-  topRow.style.cssText = "display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;";
-
-  const leftCol = document.createElement("div");
-  const titleLine = document.createElement("div");
-  titleLine.style.cssText = "display:flex; align-items:center; gap:8px; flex-wrap:wrap;";
-  const swatch = document.createElement("span");
-  swatch.style.cssText = "display:inline-block; width:14px; height:14px; border-radius:3px; background:" + (owner ? owner.color : "#555") + "; border:1px solid #fff;";
-  const ownerStrong = document.createElement("strong");
-  ownerStrong.style.cssText = "font-size:17px; color:var(--gold);";
-  ownerStrong.textContent = owner ? owner.name : p.owner;
-  const capMuted = document.createElement("span");
-  capMuted.className = "muted";
-  capMuted.textContent = "（首都：" + (owner ? owner.capital : "-") + " ／ 関係値：" + (owner ? owner.relation : 0) + "）";
-  titleLine.appendChild(swatch);
-  titleLine.appendChild(ownerStrong);
-  titleLine.appendChild(capMuted);
-
-  const subLine = document.createElement("div");
-  subLine.style.cssText = "margin-top:6px; font-size:13px;";
-  subLine.textContent = "選択地域：" + p.name + (p.kind === "island" ? " [島嶼中継]" : "") + (isOccupied ? " 【占領地／元：" + (core ? core.name : "") + "】" : "");
-  leftCol.appendChild(titleLine);
-  leftCol.appendChild(subLine);
-
-  const rightCol = document.createElement("div");
-  if (p.owner === "JAP") {
-    const ownedSpan = document.createElement("span");
-    ownedSpan.style.cssText = "color:#6fd18b; font-weight:bold;";
-    ownedSpan.textContent = "✔ 大日本帝国 支配領土";
-    rightCol.appendChild(ownedSpan);
-  } else {
-    rightCol.style.cssText = "display:flex; gap:6px; flex-wrap:wrap;";
-    const dipBtn = document.createElement("button");
-    dipBtn.className = "action";
-    dipBtn.style.cssText = "padding:5px 9px; font-size:12px;";
-    dipBtn.textContent = "関係改善（政治力15）";
-    dipBtn.onclick = () => { improveRelation(p.owner); renderWorld1936Map(); };
-    rightCol.appendChild(dipBtn);
-
-    if (!isAtWar) {
-      const warBtn = document.createElement("button");
-      warBtn.className = "action";
-      warBtn.style.cssText = "padding:5px 9px; font-size:12px; background:#9b2226; border-color:#e63946;";
-      warBtn.textContent = "⚔️ 宣戦布告（政治力25）";
-      warBtn.onclick = () => declareWar(p.owner);
-      rightCol.appendChild(warBtn);
-    } else if (isBattling) {
-      const cancelBtn = document.createElement("button");
-      cancelBtn.className = "action secondary";
-      cancelBtn.style.cssText = "padding:5px 9px; font-size:12px;";
-      cancelBtn.textContent = "↩️ 進軍中止";
-      cancelBtn.onclick = () => cancelAttackTarget(provId);
-      rightCol.appendChild(cancelBtn);
-    } else if (st.activeBattles.length >= MAX_ACTIVE_BATTLES) {
-      const limitSpan = document.createElement("span");
-      limitSpan.className = "muted";
-      limitSpan.style.fontSize = "12px";
-      limitSpan.textContent = "⚠️ 同時作戦上限（" + MAX_ACTIVE_BATTLES + "正面）";
-      rightCol.appendChild(limitSpan);
-    } else if (canReach) {
-      const atkBtn = document.createElement("button");
-      atkBtn.className = "action gold";
-      atkBtn.style.cssText = "padding:5px 9px; font-size:12px;";
-      atkBtn.textContent = "🚩 この地域へ進軍";
-      atkBtn.onclick = () => setAttackTarget(provId);
-      rightCol.appendChild(atkBtn);
-    } else {
-      const lockSpan = document.createElement("span");
-      lockSpan.className = "muted";
-      lockSpan.style.fontSize = "12px";
-      lockSpan.textContent = "🔒 隣接領土・中継島の確保が必要";
-      rightCol.appendChild(lockSpan);
-    }
-  }
-
-  topRow.appendChild(leftCol);
-  topRow.appendChild(rightCol);
-  info.appendChild(topRow);
-
-  const resLine = document.createElement("div");
-  resLine.style.cssText = "margin-top:8px; font-size:12px; color:#8ec5fc;";
-  resLine.textContent = "この地域の産出：工業力 +" + p.ind + " / 軍需 +" + p.mil + " / 造船 +" + p.dock + " ｜ 資源：🛢️" + p.res.oil + " 🔩" + p.res.steel + " ✈️" + p.res.aluminum + " 🛞" + p.res.rubber;
-  info.appendChild(resLine);
-
-  const adjLine = document.createElement("div");
-  adjLine.className = "muted";
-  adjLine.style.cssText = "font-size:12px; margin-top:3px;";
-  adjLine.textContent = (owner ? owner.name : "") + " 国家全体：工業力 " + (owner ? owner.industry : 0) + " ／ 資源 🛢️" + ownerRes.oil + " 🔩" + ownerRes.steel + " ✈️" + ownerRes.aluminum + " 🛞" + ownerRes.rubber + " ｜ 隣接：" + adjNames;
-  info.appendChild(adjLine);
-}
 
 function filterWorldList(region, btn) {
   currentWorldFilter = region;
@@ -3169,14 +2507,6 @@ function setupMapDrag() {
   viewport.addEventListener("touchend", () => { isDragging = false; });
 }
 
-document.querySelector('[data-page="map"]').addEventListener("click", () => {
-  renderWorld1936Map();
-});
-
-// ===================================
-// 12.5 貿易画面・外交画面・資源パネルの描画
-// ===================================
-
 function renderTrade() {
   const sumEl = document.getElementById("resourceSummaryPanel");
   const lawEl = document.getElementById("tradeLawPanel");
@@ -3273,11 +2603,8 @@ function renderDiplomacy() {
   container.innerHTML = '<table><tr><th>国家</th><th>関係値</th><th>貿易状態</th><th>外交工作</th></tr>' + rows + '</table>';
 }
 
-// ===================================
-// 13. ゲーム初期化
-// ===================================
-
 function initializeGame() {
+  recalculateTerritoryBonuses();
   addLog("1936年1月1日、大日本帝国の国家運営が始まった。");
   renderResearch();
   updateUI();
