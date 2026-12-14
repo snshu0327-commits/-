@@ -3321,6 +3321,84 @@ ensureWorldCoastline = function() {
 if (gameState.selectedPage === "map") {
   renderWorld1936Map();
 }
+/* === 海域名ラベル追加パッチ === */
+
+const SEA_NAME_LABELS = [
+  // 大洋（文字大きめ）
+  { name: "北 太 平 洋", lon: -162, lat: 34, size: 11, rot: -8 },
+  { name: "南 太 平 洋", lon: -135, lat: -22, size: 11, rot: 0 },
+  { name: "北 大 西 洋", lon: -42, lat: 33, size: 11, rot: -12 },
+  { name: "南 大 西 洋", lon: -18, lat: -22, size: 10.5, rot: 0 },
+  { name: "イ ン ド 洋", lon: 78, lat: -18, size: 11, rot: 0 },
+  { name: "北 極 海", lon: 95, lat: 78, size: 9, rot: 0 },
+
+  // アジア・太平洋の戦略海域（サイズ中〜小）
+  { name: "日本海", lon: 135.2, lat: 39.8, size: 5.5, rot: -38 },
+  { name: "東シナ海", lon: 125.5, lat: 29.0, size: 5.5, rot: -25 },
+  { name: "南シナ海", lon: 114.2, lat: 14.5, size: 6.5, rot: -32 },
+  { name: "オホーツク海", lon: 148.5, lat: 54.0, size: 6.0, rot: -15 },
+  { name: "ベーリング海", lon: -176.0, lat: 57.5, size: 6.5, rot: 0 },
+  { name: "フィリピン海", lon: 134.0, lat: 18.0, size: 6.8, rot: 0 },
+  { name: "珊瑚海", lon: 155.5, lat: -17.5, size: 6.2, rot: -15 },
+  { name: "ジャワ海", lon: 111.5, lat: -5.2, size: 5.0, rot: 0 },
+  { name: "ベンガル湾", lon: 88.0, lat: 14.5, size: 6.5, rot: 0 },
+  { name: "アラビア海", lon: 64.5, lat: 15.5, size: 6.5, rot: 0 },
+
+  // 欧州・中東・米州の海域
+  { name: "地 中 海", lon: 17.5, lat: 35.2, size: 6.5, rot: 8 },
+  { name: "北 海", lon: 3.2, lat: 56.2, size: 5.5, rot: 0 },
+  { name: "バルト海", lon: 19.2, lat: 57.2, size: 5.0, rot: -35 },
+  { name: "黒 海", lon: 34.5, lat: 43.2, size: 5.2, rot: 0 },
+  { name: "紅 海", lon: 38.5, lat: 20.5, size: 5.0, rot: 58 },
+  { name: "ペルシア湾", lon: 51.5, lat: 26.8, size: 4.5, rot: 35 },
+  { name: "メキシコ湾", lon: -90.0, lat: 25.0, size: 6.2, rot: 0 },
+  { name: "カリブ海", lon: -75.5, lat: 15.0, size: 6.0, rot: -10 }
+];
+
+(function hookSeaLabelsIntoRender() {
+  const origRender = renderWorld1936Map;
+  renderWorld1936Map = function() {
+    origRender.apply(this, arguments);
+
+    const svg = document.querySelector("#world-map svg.world-svg");
+    if (!svg) return;
+
+    const svgNS = "http://" + "www.w3.org/2000/svg";
+    const seaG = document.createElementNS(svgNS, "g");
+    seaG.setAttribute("pointer-events", "none");
+
+    SEA_NAME_LABELS.forEach(s => {
+      const [cx, cy] = lonLatToSvg(s.lon, s.lat);
+      const txt = document.createElementNS(svgNS, "text");
+      txt.setAttribute("x", cx);
+      txt.setAttribute("y", cy);
+      txt.setAttribute("text-anchor", "middle");
+      txt.setAttribute("dominant-baseline", "middle");
+      txt.setAttribute("fill", "#8ecae6");
+      txt.setAttribute("opacity", "0.36");
+      txt.setAttribute("font-size", s.size);
+      txt.setAttribute("font-style", "italic");
+      txt.setAttribute("letter-spacing", s.size >= 9 ? "3" : "1.2");
+      if (s.rot) {
+        txt.setAttribute("transform", `rotate(${s.rot} ${cx} ${cy})`);
+      }
+      txt.textContent = s.name;
+      seaG.appendChild(txt);
+    });
+
+    // 海洋背景・グリッドのすぐ上、陸地（landG）より下のレイヤーに挿入して文字が陸に被らないようにする
+    const firstLandOrRoute = svg.querySelector("g[clip-path], g[stroke-dasharray]");
+    if (firstLandOrRoute) {
+      svg.insertBefore(seaG, firstLandOrRoute);
+    } else {
+      svg.appendChild(seaG);
+    }
+  };
+
+  if (gameState.selectedPage === "map") {
+    renderWorld1936Map();
+  }
+})();
 
 </script>
 </body>
