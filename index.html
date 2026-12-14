@@ -159,7 +159,11 @@ footer { text-align: center; color: var(--muted); padding: 18px; font-size: 11px
 }
 </style>
 <script>
-document.write('<script src="https://' + 'cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"><\/script>');
+(function() {
+  var s = document.createElement("script");
+  s.src = "https://" + "cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js";
+  document.head.appendChild(s);
+})();
 </script>
 
 
