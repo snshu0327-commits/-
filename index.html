@@ -3399,6 +3399,230 @@ const SEA_NAME_LABELS = [
     renderWorld1936Map();
   }
 })();
+/* === 四角いプロヴィンス枠の完全廃止 ＆ リアル国境・州境ポリゴン直接タップ化パッチ === */
+
+let worldProvincePaths = {}; // provId -> { d: SVGパス文字列, center: [x, y] }
+
+// 1. ポリゴンの重心（中心座標）を自動計算するヘルパー（進軍矢印やハブ表示用）
+function computeRingCenter(ring) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (let i = 0; i < ring.length; i++) {
+    const [x, y] = lonLatToSvg(ring[i][0], ring[i][1]);
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  return [Number(((minX + maxX) / 2).toFixed(1)), Number(((minY + maxY) / 2).toFixed(1))];
+}
+
+// 2. 実際の国・州ポリゴンから、対応するゲーム内プロヴィンスIDへ自動マッピング
+function mapFeatureToProvinceId(iso, lon, lat) {
+  // 日本帝国
+  if (iso === "392") {
+    if (lat >= 41.3) return "jp_hokkaido";
+    if (lat >= 37.0) return "jp_tohoku";
+    if (lon >= 138.3 && lat >= 34.8) return "jp_kanto";
+    if (lon >= 134.2) return "jp_chukan";
+    return "jp_kyushu";
+  }
+  if (iso === "408") return "jp_korea_n";
+  if (iso === "410") return "jp_korea_s";
+  if (iso === "158") return "jp_taiwan";
+
+  // 中華民国・満州
+  if (iso === "156") {
+    if (lon >= 125.0 && lat >= 40.0) return "jp_manchuria_e";
+    if (lon >= 116.0 && lat >= 40.2) return "jp_manchuria_w";
+    if (lat >= 39.5 && lon >= 104.0 && lon < 116.0) return "cn_chahar";
+    if (lon >= 113.5 && lat >= 36.2) return "cn_hebei";
+    if (lon >= 116.0 && lat >= 34.4 && lat < 37.8) return "cn_shandong";
+    if (lon >= 106.0 && lon < 114.2 && lat >= 33.5) return "cn_shanxi";
+    if (lon >= 116.2 && lat >= 30.6 && lat < 34.8) return "cn_jiangsu";
+    if (lon >= 116.5 && lat < 30.8) return "cn_zhemin";
+    if (lat < 25.4 && lon >= 106.5) return "cn_guangdong";
+    if (lon >= 108.5 && lat >= 29.2 && lat < 36.2) return "cn_hubei";
+    if (lon >= 108.8 && lat >= 24.8 && lat < 29.8) return "cn_hunan";
+    if (lon >= 97.5 && lat < 34.2) return "cn_sichuan";
+    return "cn_west";
+  }
+
+  // 東南アジア・太平洋・オセアニア
+  if (iso === "764") return "sea_siam";
+  if (iso === "418" || (iso === "704" && lat >= 16.0)) return "sea_tonkin";
+  if (iso === "116" || iso === "704") return "sea_cochin";
+  if (iso === "104") return "sea_burma";
+  if (iso === "458") return lon < 106 ? "sea_malaya" : "sea_borneo_n";
+  if (iso === "360") {
+    if (lon < 106.2 && lat > -6.0) return "sea_sumatra";
+    if (lat <= -5.8 && lon < 116.0) return "sea_java";
+    if (lon < 119.0 && lat > -4.2) return "sea_borneo_s";
+    if (lon < 131.0) return "sea_celebes";
+    return "sea_wng";
+  }
+  if (iso === "608") return lat >= 11.0 ? "ph_luzon" : "ph_mindanao";
+  if (iso === "356" || iso === "586" || iso === "050" || iso === "144" || iso === "524" || iso === "064") {
+    return lon < 78.0 ? "in_west" : "in_east";
+  }
+  if (iso === "036") return lon < 138.0 ? "au_west" : "au_east";
+  if (iso === "554") return "nz_main";
+  if (iso === "598") return "pac_moresby";
+  if (iso === "090") return "pac_guadal";
+
+  // ソ連・モンゴル
+  if (iso === "496") return "sov_sib_e";
+  if (iso === "643" || iso === "804" || iso === "112" || iso === "398" || iso === "860" || iso === "795" || iso === "417" || iso === "762" || iso === "268" || iso === "051" || iso === "031" || iso === "498") {
+    if (iso === "804" || iso === "498") return "sov_ukr";
+    if (iso === "268" || iso === "051" || iso === "031" || (lon >= 38 && lon <= 52 && lat <= 46)) return "sov_cau";
+    if (iso === "398" || iso === "860" || iso === "795" || iso === "417" || iso === "762") return "sov_cas";
+    if (lon < 44 && lat >= 57.5) return "sov_nw";
+    if (lon < 46 && lat >= 50.5) return "sov_msk";
+    if (lon < 68) return "sov_ura";
+    if (lon < 105) return "sov_sib_w";
+    if (lon < 134) return "sov_sib_e";
+    return "sov_fe";
+  }
+
+  // ヨーロッパ
+  if (iso === "372") return "eu_ire";
+  if (iso === "826") return lat >= 53.5 ? "eu_uk_n" : "eu_uk_s";
+  if (iso === "250") return lat >= 46.8 ? "eu_fra_n" : "eu_fra_s";
+  if (iso === "724") return lat >= 39.8 ? "eu_spr_n" : "eu_spr_s";
+  if (iso === "620") return "eu_por";
+  if (iso === "528") return "eu_hol";
+  if (iso === "056" || iso === "442") return "eu_bel";
+  if (iso === "756") return "eu_swi";
+  if (iso === "208" || iso === "304" || iso === "352") return "eu_den";
+  if (iso === "276") return lon < 10.5 ? "eu_ger_w" : "eu_ger_e";
+  if (iso === "040") return "eu_aus";
+  if (iso === "380") return lat >= 43.2 ? "eu_ita_n" : "eu_ita_s";
+  if (iso === "578") return "eu_nor";
+  if (iso === "752") return "eu_swe";
+  if (iso === "246") return "eu_fin";
+  if (iso === "233" || iso === "428" || iso === "440") return "eu_bal";
+  if (iso === "616") return lon < 22.0 ? "eu_pol_w" : "eu_pol_e";
+  if (iso === "203" || iso === "703") return "eu_cze";
+  if (iso === "348") return "eu_hun";
+  if (iso === "642") return "eu_rom";
+  if (["688", "191", "705", "070", "499", "807"].includes(iso)) return "eu_yug";
+  if (iso === "100") return "eu_bul";
+  if (iso === "300" || iso === "008") return "eu_gre";
+
+  // 中東・アフリカ
+  if (iso === "792") return "me_tur";
+  if (iso === "368" || iso === "760" || iso === "422" || iso === "400" || iso === "376" || iso === "275") return "me_iraq";
+  if (iso === "364" || iso === "004") return "me_iran";
+  if (iso === "682" || iso === "887" || iso === "512" || iso === "784" || iso === "414") return "me_saudi";
+  if (iso === "818" || iso === "729") return "af_egypt";
+  if (iso === "434") return "af_libya";
+  if (["012", "504", "788", "686", "466", "562", "148", "384", "324", "854", "478", "204", "768", "566", "288", "694", "270", "624"].includes(iso)) return "af_frw";
+  if (iso === "430") return "af_liberia";
+  if (["180", "120", "178", "266", "140", "024", "226"].includes(iso)) return "af_congo";
+  if (["231", "232", "706", "404", "834", "800", "450", "262"].includes(iso)) return "af_eth";
+  if (["710", "516", "072", "716", "894", "508", "454", "426", "748"].includes(iso)) return "af_saf";
+
+  // 南北アメリカ
+  if (iso === "840") {
+    if (lat >= 52.0) return "us_alaska";
+    if (lon < -140.0) return "pac_hawaii";
+    if (lon < -112.0) return "us_west";
+    if (lat >= 37.0 && lon < -82.0) return "us_mid";
+    if (lat < 37.0 && lon < -86.0) return "us_texas";
+    return "us_east";
+  }
+  if (iso === "124" || iso === "304") return lon < -95.0 ? "ca_west" : "ca_east";
+  if (["484", "320", "340", "558", "188", "591", "222", "084"].includes(iso)) return "mx_main";
+  if (iso === "192" || iso === "332" || iso === "214" || iso === "388") return "sa_cub";
+  if (["862", "170", "328", "740", "218"].includes(iso)) return "sa_col";
+  if (["604", "068"].includes(iso)) return "sa_pru";
+  if (iso === "152") return "sa_chl";
+  if (iso === "076") return lat >= -14.0 ? "sa_bra_n" : "sa_bra_s";
+  if (["032", "858", "600"].includes(iso)) return "sa_arg";
+
+  return null;
+}
+
+// 3. 海岸線・国境線読み込み時に、各ポリゴンをそのままプロヴィンス形状として構築
+worldLandPathD = null;
+worldCountryShapes = null;
+worldCoastPromise = null;
+
+ensureWorldCoastline = function() {
+  if (worldCountryShapes || worldCoastPromise || typeof topojson === "undefined") return worldCoastPromise;
+  worldCoastPromise = fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+    .then(r => r.json())
+    .then(topo => {
+      const land = topojson.feature(topo, topo.objects.land);
+      const geoms = land.type === "FeatureCollection" ? land.features.map(f => f.geometry) : [land.geometry];
+      worldLandPathD = geoms.flatMap(g =>
+        g.type === "Polygon" ? g.coordinates.map(ringToPath) :
+        g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p.map(ringToPath)) : []
+      ).join(" ");
+
+      const fc = topojson.feature(topo, topo.objects.countries);
+      const bucket = {};
+
+      worldCountryShapes = fc.features.map(f => {
+        const iso = String(f.id || "").padStart(3, "0");
+        const g = f.geometry;
+        const polys = g.type === "Polygon" ? [g.coordinates] :
+          g.type === "MultiPolygon" ? g.coordinates : [];
+
+        const allRingsD = [];
+        polys.forEach(poly => {
+          const outer = poly[0];
+          if (!outer || !outer.length) return;
+          // ポリゴン全体の経度・緯度平均を算出
+          let sumLon = 0, sumLat = 0;
+          outer.forEach(pt => { sumLon += pt[0]; sumLat += pt[1]; });
+          const avgLon = sumLon / outer.length;
+          const avgLat = sumLat / outer.length;
+
+          const dStr = poly.map(ringToPath).join(" ");
+          allRingsD.push(dStr);
+
+          const provId = mapFeatureToProvinceId(iso, avgLon, avgLat);
+          if (provId) {
+            if (!bucket[provId]) bucket[provId] = { paths: [], bestArea: -1, center: null };
+            bucket[provId].paths.push(dStr);
+            // 一番大きい島・本土の中心を都市や矢印の基準点にする
+            if (outer.length > bucket[provId].bestArea) {
+              bucket[provId].bestArea = outer.length;
+              bucket[provId].center = computeRingCenter(outer);
+            }
+          }
+        });
+
+        return { iso, d: allRingsD.join(" ") };
+      });
+
+      worldProvincePaths = {};
+      Object.entries(bucket).forEach(([pid, data]) => {
+        worldProvincePaths[pid] = { d: data.paths.join(" "), center: data.center };
+      });
+
+      if (gameState.selectedPage === "map") renderWorld1936Map();
+    })
+    .catch(() => {});
+  return worldCoastPromise;
+};
+
+// 4. 都市・進軍矢印の座標取得もリアルポリゴンの中心に合わせる
+getProvCenter = function(p) {
+  const st = getWarState();
+  const pid = Object.keys(st.provinces).find(k => st.provinces[k] === p);
+  if (pid && worldProvincePaths[pid] && worldProvincePaths[pid].center) {
+    return worldProvincePaths[pid].center;
+  }
+  if (typeof p.lon === "number" && typeof p.lat === "number") return lonLatToSvg(p.lon, p.lat);
+  const pairs = (p.pts || "").trim().split(/\s+/).filter(Boolean).map(s => s.split(",").map(Number));
+  if (!pairs.length) return;
+  const sum = pairs.reduce((acc, [x, y]) => [acc[0] + x, acc[1] + y], [0, 0]);
+  return [Math.round(sum[0] / pairs.length), Math.round(sum[1] / pairs.length)];
+};
+
+// 5. 四角形ポリゴン描画を廃止し、リアル国境・州境パスを直接描画＆タップ可能にする
+renderWorld1936Map = function() {
 
 </script>
 </body>
