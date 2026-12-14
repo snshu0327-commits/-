@@ -2794,6 +2794,450 @@ function initializeGame() {
 }
 
 initializeGame();
+  let mapViewMode = "political";
+
+const STRATEGIC_HUBS = [
+  { id: "jp_kanto", label: "東京", icon: "👑" },
+  { id: "cn_jiangsu", label: "上海・南京", icon: "⚓" },
+  { id: "cn_sichuan", label: "重慶", icon: "⛰️" },
+  { id: "sea_malaya", label: "シンガポール", icon: "⚓" },
+  { id: "sea_sumatra", label: "パレンバン油田", icon: "🛢️" },
+  { id: "ph_luzon", label: "マニラ", icon: "⚓" },
+  { id: "pac_truk", label: "トラック泊地", icon: "⚓" },
+  { id: "pac_midway", label: "ミッドウェー", icon: "✈️" },
+  { id: "pac_hawaii", label: "真珠湾", icon: "⚓" },
+  { id: "eu_rom", label: "プロイェシュティ油田", icon: "🛢️" },
+  { id: "af_egypt", label: "スエズ運河", icon: "🚢" }
+];
+
+function setMapViewMode(mode) {
+  mapViewMode = mode;
+  renderWorld1936Map();
+}
+
+function getResourceModeColor(p) {
+  const r = p.res || {};
+  const totalRes = (r.oil || 0) + (r.steel || 0) + (r.aluminum || 0) + (r.rubber || 0);
+  const ind = p.ind || 0;
+  if ((r.oil || 0) >= 12) return "#f77f00";
+  if ((r.rubber || 0) >= 8) return "#2ec4b6";
+  if (ind >= 20 || (r.steel || 0) >= 12) return "#4ea8de";
+  if (totalRes >= 4 || ind >= 5) return "#ffd166";
+  return "#263849";
+}
+
+function renderWorld1936Map() {
+  const container = document.getElementById("world-map");
+  if (!container) return;
+  const st = getWarState();
+  ensureWorldCoastline();
+
+  container.textContent = "";
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "map-toolbar";
+
+  const modeWrap = document.createElement("div");
+  modeWrap.style.cssText = "display:flex; gap:4px; align-items:center; flex-wrap:wrap;";
+  const polBtn = document.createElement("button");
+  polBtn.className = mapViewMode === "political" ? "action gold" : "action secondary";
+  polBtn.style.cssText = "padding:4px 9px; font-size:12px;";
+  polBtn.textContent = "🏳️ 領土・勢力図";
+  polBtn.onclick = () => setMapViewMode("political");
+
+  const resBtn = document.createElement("button");
+  resBtn.className = mapViewMode === "resource" ? "action gold" : "action secondary";
+  resBtn.style.cssText = "padding:4px 9px; font-size:12px;";
+  resBtn.textContent = "🛢️ 資源・工業マップ";
+  resBtn.onclick = () => setMapViewMode("resource");
+
+  modeWrap.appendChild(polBtn);
+  modeWrap.appendChild(resBtn);
+
+  const btnWrap = document.createElement("div");
+  [
+    ["＋ 拡大", () => zoomMap(0.6)],
+    ["－ 縮小", () => zoomMap(-0.6)],
+    ["リセット", () => resetMap()]
+  ].forEach(([label, fn]) => {
+    const b = document.createElement("button");
+    b.className = "action secondary";
+    b.style.cssText = "padding:4px 8px; margin-left:4px; font-size:12px;";
+    b.textContent = label;
+    b.onclick = fn;
+    btnWrap.appendChild(b);
+  });
+  toolbar.appendChild(modeWrap);
+  toolbar.appendChild(btnWrap);
+  container.appendChild(toolbar);
+
+  if (mapViewMode === "resource") {
+    const legend = document.createElement("div");
+    legend.style.cssText = "background:#142230; border-bottom:1px solid var(--border); padding:6px 12px; font-size:11px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;";
+    legend.innerHTML = '<strong>凡例：</strong>' +
+      '<span><i style="display:inline-block;width:10px;height:10px;background:#f77f00;border-radius:2px;margin-right:4px;"></i>大油田(石油12+)</span>' +
+      '<span><i style="display:inline-block;width:10px;height:10px;background:#2ec4b6;border-radius:2px;margin-right:4px;"></i>ゴム産地(ゴム8+)</span>' +
+      '<span><i style="display:inline-block;width:10px;height:10px;background:#4ea8de;border-radius:2px;margin-right:4px;"></i>重工業・製鉄拠点</span>' +
+      '<span><i style="display:inline-block;width:10px;height:10px;background:#ffd166;border-radius:2px;margin-right:4px;"></i>中規模資源・工業</span>';
+    container.appendChild(legend);
+  }
+  if (st.activeBattles.length > 0) {
+    const banner = document.createElement("div");
+    banner.style.cssText = "background:#3a1d24; border-bottom:1px solid #ff6b6b; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;";
+    const left = document.createElement("span");
+    left.textContent = "⚔️ 作戦正面 " + st.activeBattles.length + "/" + MAX_ACTIVE_BATTLES + "（総戦力 " + getTotalMilitaryPower() + "）";
+    const right = document.createElement("div");
+    right.style.cssText = "display:flex; flex-direction:column; gap:5px;";
+    st.activeBattles.forEach(b => {
+      const bp = st.provinces[b.targetProvId];
+      if (!bp) return;
+      const pct = Math.min(100, Math.floor(b.progress));
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex; align-items:center; gap:8px; flex-wrap:wrap;";
+      const lbl = document.createElement("span");
+      lbl.textContent = "🔥 " + bp.name + " " + pct + "%";
+      const barOuter = document.createElement("div");
+      barOuter.style.cssText = "width:110px; background:#101820; height:7px; border-radius:4px; overflow:hidden;";
+      const barInner = document.createElement("div");
+      barInner.style.cssText = "width:" + pct + "%; background:#ffbe0b; height:100%;";
+      barOuter.appendChild(barInner);
+      const cancelBtn = document.createElement("button");
+      cancelBtn.className = "action secondary";
+      cancelBtn.style.cssText = "padding:2px 6px; font-size:11px;";
+      cancelBtn.textContent = "中止";
+      cancelBtn.onclick = () => cancelAttackTarget(b.targetProvId);
+      row.appendChild(lbl);
+      row.appendChild(barOuter);
+      row.appendChild(cancelBtn);
+      right.appendChild(row);
+    });
+    banner.appendChild(left);
+    banner.appendChild(right);
+    container.appendChild(banner);
+  }
+
+  const viewport = document.createElement("div");
+  viewport.className = "map-viewport";
+  viewport.id = "mapViewport";
+  const canvas = document.createElement("div");
+  canvas.className = "map-canvas";
+  canvas.id = "mapCanvas";
+  canvas.style.transform = "translate(" + mapX + "px, " + mapY + "px) scale(" + mapScale + ")";
+
+  const svgNS = "http://" + "www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("class", "world-svg");
+  svg.setAttribute("viewBox", "0 0 1000 470");
+
+  const defs = document.createElementNS(svgNS, "defs");
+  const styleEl = document.createElementNS(svgNS, "style");
+  styleEl.textContent = "@keyframes marchFlow { to { stroke-dashoffset: -16; } } .battle-arrow { stroke-dasharray: 5,3; animation: marchFlow 0.8s linear infinite; }";
+  defs.appendChild(styleEl);
+
+  const marker = document.createElementNS(svgNS, "marker");
+  marker.setAttribute("id", "arrowHead");
+  marker.setAttribute("markerWidth", "6"); marker.setAttribute("markerHeight", "6");
+  marker.setAttribute("refX", "4"); marker.setAttribute("refY", "3");
+  marker.setAttribute("orient", "auto");
+  const mPath = document.createElementNS(svgNS, "path");
+  mPath.setAttribute("d", "M0,0 L6,3 L0,6 Z");
+  mPath.setAttribute("fill", "#ffbe0b");
+  marker.appendChild(mPath);
+  defs.appendChild(marker);
+
+  const grad = document.createElementNS(svgNS, "radialGradient");
+  grad.setAttribute("id", "oceanGrad");
+  grad.setAttribute("cx", "50%"); grad.setAttribute("cy", "45%"); grad.setAttribute("r", "70%");
+  const s1 = document.createElementNS(svgNS, "stop");
+  s1.setAttribute("offset", "0%"); s1.setAttribute("stop-color", "#193b57");
+  const s2 = document.createElementNS(svgNS, "stop");
+  s2.setAttribute("offset", "100%"); s2.setAttribute("stop-color", "#0d2133");
+  grad.appendChild(s1); grad.appendChild(s2);
+  defs.appendChild(grad);
+
+  const pat = document.createElementNS(svgNS, "pattern");
+  pat.setAttribute("id", "occupiedHatch");
+  pat.setAttribute("width", "8"); pat.setAttribute("height", "8");
+  pat.setAttribute("patternTransform", "rotate(45 0 0)"); pat.setAttribute("patternUnits", "userSpaceOnUse");
+  const pLine = document.createElementNS(svgNS, "line");
+  pLine.setAttribute("x1", "0"); pLine.setAttribute("y1", "0"); pLine.setAttribute("x2", "0"); pLine.setAttribute("y2", "8");
+  pLine.setAttribute("stroke", "#ffd166"); pLine.setAttribute("stroke-width", "2.5"); pLine.setAttribute("opacity", "0.75");
+  pat.appendChild(pLine);
+  defs.appendChild(pat);
+
+  if (worldLandPathD) {
+    const clip = document.createElementNS(svgNS, "clipPath");
+    clip.setAttribute("id", "landMask");
+    const cPath = document.createElementNS(svgNS, "path");
+    cPath.setAttribute("d", worldLandPathD);
+    clip.appendChild(cPath);
+    defs.appendChild(clip);
+  }
+  svg.appendChild(defs);
+
+  const bgRect = document.createElementNS(svgNS, "rect");
+  bgRect.setAttribute("width", "1000"); bgRect.setAttribute("height", "470"); bgRect.setAttribute("fill", "url(#oceanGrad)");
+  svg.appendChild(bgRect);
+
+  const gridG = document.createElementNS(svgNS, "g");
+  gridG.setAttribute("stroke", "#214868"); gridG.setAttribute("stroke-width", "0.5"); gridG.setAttribute("opacity", "0.45");
+  [[0,150,1000,150],[0,271,1000,271],[0,380,1000,380],[250,0,250,470],[500,0,500,470],[750,0,750,470]].forEach(([x1,y1,x2,y2], idx) => {
+    const l = document.createElementNS(svgNS, "line");
+    l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+    if (idx === 1) l.setAttribute("stroke-dasharray", "4,4");
+    gridG.appendChild(l);
+  });
+  svg.appendChild(gridG);
+
+  const landG = document.createElementNS(svgNS, "g");
+  if (worldLandPathD) landG.setAttribute("clip-path", "url(#landMask)");
+
+  if (worldCountryShapes && mapViewMode === "political") {
+    worldCountryShapes.forEach(s => {
+      const code = ISO_1936_MAP[s.iso];
+      const fill = code && countries[code] ? countries[code].color : "#243544";
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", s.d); path.setAttribute("fill", fill); path.setAttribute("opacity", "0.88");
+      path.setAttribute("stroke", "#0d1822"); path.setAttribute("stroke-width", "0.65"); path.setAttribute("pointer-events", "none");
+      landG.appendChild(path);
+    });
+  }
+
+  const routeG = document.createElementNS(svgNS, "g");
+  routeG.setAttribute("stroke", "#8ecae6"); routeG.setAttribute("stroke-width", "0.8");
+  routeG.setAttribute("stroke-dasharray", "3,3"); routeG.setAttribute("opacity", "0.5"); routeG.setAttribute("pointer-events", "none");
+
+  const islandG = document.createElementNS(svgNS, "g");
+  const drawnLinks = new Set();
+
+  for (const [id, p] of Object.entries(st.provinces)) {
+    const fillColor = mapViewMode === "resource" ? getResourceModeColor(p) : (countries[p.owner] ? countries[p.owner].color : "#555");
+    const isOccupied = p.owner !== p.core;
+    const isSelected = selectedProvId === id;
+    const isBattle = st.activeBattles.some(b => b.targetProvId === id);
+
+    if (p.kind === "island") {
+      const [cx, cy] = getProvCenter(p);
+      const ring = isBattle ? "#ff4d6d" : isSelected ? "#ffd166" : "#0b151e";
+      const ringW = isBattle || isSelected ? "2.2" : "1.1";
+      const g = document.createElementNS(svgNS, "g");
+      g.style.cursor = "pointer";
+      g.onclick = () => selectProvince(id);
+      const hit = document.createElementNS(svgNS, "circle");
+      hit.setAttribute("cx", cx); hit.setAttribute("cy", cy); hit.setAttribute("r", "11"); hit.setAttribute("fill", "transparent");
+      const dot = document.createElementNS(svgNS, "circle");
+      dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); dot.setAttribute("r", "4.4");
+      dot.setAttribute("fill", fillColor); dot.setAttribute("stroke", ring); dot.setAttribute("stroke-width", ringW);
+      g.appendChild(hit); g.appendChild(dot);
+      if (isOccupied && mapViewMode === "political") {
+        const occ = document.createElementNS(svgNS, "circle");
+        occ.setAttribute("cx", cx); occ.setAttribute("cy", cy); occ.setAttribute("r", "2.0");
+        occ.setAttribute("fill", "#ffd166"); occ.setAttribute("pointer-events", "none");
+        g.appendChild(occ);
+      }
+      islandG.appendChild(g);
+    } else {
+      const fillOp = mapViewMode === "resource" ? (isSelected ? "0.95" : "0.78")
+        : isOccupied ? "0.78" : (isSelected || isBattle) ? "0.45" : "0.14";
+      const poly = document.createElementNS(svgNS, "polygon");
+      poly.setAttribute("class", "prov-poly" + (isSelected ? " selected" : "") + (isBattle ? " battle" : ""));
+      poly.setAttribute("points", p.pts); poly.setAttribute("fill", fillColor); poly.setAttribute("fill-opacity", fillOp);
+      poly.onclick = () => selectProvince(id);
+      landG.appendChild(poly);
+      if (isOccupied && mapViewMode === "political") {
+        const hatch = document.createElementNS(svgNS, "polygon");
+        hatch.setAttribute("points", p.pts); hatch.setAttribute("fill", "url(#occupiedHatch)"); hatch.setAttribute("pointer-events", "none");
+        landG.appendChild(hatch);
+      }
+    }
+
+    (p.adj || []).forEach(adjId => {
+      const q = st.provinces[adjId];
+      if (!q || (p.kind !== "island" && q.kind !== "island")) return;
+      const key = id < adjId ? id + "|" + adjId : adjId + "|" + id;
+      if (drawnLinks.has(key)) return;
+      drawnLinks.add(key);
+
+      const [x1, y1] = getProvCenter(p);
+      const [x2, y2] = getProvCenter(q);
+      if (Math.abs(x1 - x2) > 500) {
+        const edge1 = x1 > 500 ? 1000 : 0;
+        const edge2 = x2 > 500 ? 1000 : 0;
+        [[x1, y1, edge1, y1], [x2, y2, edge2, y2]].forEach(([lx1, ly1, lx2, ly2]) => {
+          const l = document.createElementNS(svgNS, "line");
+          l.setAttribute("x1", lx1); l.setAttribute("y1", ly1); l.setAttribute("x2", lx2); l.setAttribute("y2", ly2);
+          routeG.appendChild(l);
+        });
+      } else {
+        const l = document.createElementNS(svgNS, "line");
+        l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+        routeG.appendChild(l);
+      }
+    });
+  }
+
+  svg.appendChild(landG);
+
+  if (worldLandPathD) {
+    const coast = document.createElementNS(svgNS, "path");
+    coast.setAttribute("d", worldLandPathD); coast.setAttribute("fill", "none");
+    coast.setAttribute("stroke", "#08121a"); coast.setAttribute("stroke-width", "1.0"); coast.setAttribute("pointer-events", "none");
+    svg.appendChild(coast);
+  }
+
+  svg.appendChild(routeG);
+  svg.appendChild(islandG);
+
+  if (st.activeBattles.length > 0) {
+    const arrowG = document.createElementNS(svgNS, "g");
+    arrowG.setAttribute("pointer-events", "none");
+    st.activeBattles.forEach(b => {
+      const target = st.provinces[b.targetProvId];
+      if (!target) return;
+      const fromId = target.adj.find(adjId => st.provinces[adjId] && st.provinces[adjId].owner === "JAP");
+      const fromProv = fromId ? st.provinces[fromId] : null;
+      if (!fromProv) return;
+      const [x1, y1] = getProvCenter(fromProv);
+      const [x2, y2] = getProvCenter(target);
+      if (Math.abs(x1 - x2) <= 500) {
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("class", "battle-arrow");
+        line.setAttribute("x1", x1); line.setAttribute("y1", y1);
+        line.setAttribute("x2", x2); line.setAttribute("y2", y2);
+        line.setAttribute("stroke", "#ff4d6d");
+        line.setAttribute("stroke-width", "2.4");
+        line.setAttribute("marker-end", "url(#arrowHead)");
+        arrowG.appendChild(line);
+      }
+    });
+    svg.appendChild(arrowG);
+  }
+
+  const hubG = document.createElementNS(svgNS, "g");
+  hubG.setAttribute("pointer-events", "none");
+  STRATEGIC_HUBS.forEach(h => {
+    const p = st.provinces[h.id];
+    if (!p) return;
+    const [cx, cy] = getProvCenter(p);
+    const dot = document.createElementNS(svgNS, "circle");
+    dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); dot.setAttribute("r", "2.3");
+    dot.setAttribute("fill", "#ffd166"); dot.setAttribute("stroke", "#0b151e"); dot.setAttribute("stroke-width", "0.7");
+    const txt = document.createElementNS(svgNS, "text");
+    txt.setAttribute("x", cx + 3.5); txt.setAttribute("y", cy + 2.5);
+    txt.setAttribute("fill", "#f8f9fa"); txt.setAttribute("font-size", "6.8"); txt.setAttribute("font-weight", "bold");
+    txt.style.textShadow = "1px 1px 2px #000";
+    txt.textContent = h.icon + h.label;
+    hubG.appendChild(dot); hubG.appendChild(txt);
+  });
+  svg.appendChild(hubG);
+
+  canvas.appendChild(svg);
+  viewport.appendChild(canvas);
+  container.appendChild(viewport);
+
+  const infoBox = document.createElement("div");
+  infoBox.id = "world1936-info";
+  container.appendChild(infoBox);
+
+  setupMapDrag();
+  showProvinceDetail(selectedProvId);
+  renderWorldCountriesTable();
+}
+
+function zoomMap(delta) {
+  const viewport = document.getElementById("mapViewport");
+  const prevScale = mapScale;
+  mapScale = Math.max(1, Math.min(6, mapScale + delta));
+  if (viewport && mapScale > 1) {
+    const cx = viewport.clientWidth / 2;
+    const cy = viewport.clientHeight / 2;
+    mapX = cx - ((cx - mapX) / prevScale) * mapScale;
+    mapY = cy - ((cy - mapY) / prevScale) * mapScale;
+  } else {
+    mapX = 0; mapY = 0;
+  }
+  updateMapTransform();
+}
+
+function setupMapDrag() {
+  const viewport = document.getElementById("mapViewport");
+  if (!viewport) return;
+  let isDragging = false, startX = 0, startY = 0;
+  let pinchStartDist = 0, pinchStartScale = 1, pinchMidX = 0, pinchMidY = 0;
+
+  viewport.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const rect = viewport.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const prevScale = mapScale;
+    const delta = e.deltaY < 0 ? 0.45 : -0.45;
+    mapScale = Math.max(1, Math.min(6, mapScale + delta));
+    if (mapScale === 1) {
+      mapX = 0; mapY = 0;
+    } else {
+      mapX = px - ((px - mapX) / prevScale) * mapScale;
+      mapY = py - ((py - mapY) / prevScale) * mapScale;
+    }
+    updateMapTransform();
+  }, { passive: false });
+
+  viewport.addEventListener("mousedown", (e) => {
+    if (mapScale <= 1) return;
+    isDragging = true; startX = e.clientX - mapX; startY = e.clientY - mapY;
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    mapX = e.clientX - startX; mapY = e.clientY - startY; updateMapTransform();
+  });
+  window.addEventListener("mouseup", () => { isDragging = false; });
+
+  viewport.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      isDragging = false;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      pinchStartScale = mapScale;
+      const rect = viewport.getBoundingClientRect();
+      pinchMidX = ((e.touches[0].clientX + e.touches[1].clientX) / 2) - rect.left;
+      pinchMidY = ((e.touches[0].clientY + e.touches[1].clientY) / 2) - rect.top;
+    } else if (mapScale > 1 && e.touches.length === 1) {
+      isDragging = true;
+      startX = e.touches[0].clientX - mapX;
+      startY = e.touches[0].clientY - mapY;
+    }
+  }, { passive: true });
+
+  viewport.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2 && pinchStartDist > 0) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const prevScale = mapScale;
+      mapScale = Math.max(1, Math.min(6, pinchStartScale * (dist / pinchStartDist)));
+      if (mapScale === 1) {
+        mapX = 0; mapY = 0;
+      } else {
+        mapX = pinchMidX - ((pinchMidX - mapX) / prevScale) * mapScale;
+        mapY = pinchMidY - ((pinchMidY - mapY) / prevScale) * mapScale;
+      }
+      updateMapTransform();
+    } else if (isDragging && e.touches.length === 1) {
+      e.preventDefault();
+      mapX = e.touches[0].clientX - startX;
+      mapY = e.touches[0].clientY - startY;
+      updateMapTransform();
+    }
+  }, { passive: false });
+
+  viewport.addEventListener("touchend", () => {
+    isDragging = false;
+    pinchStartDist = 0;
+  });
+}
+
 </script>
 </body>
 </html>
