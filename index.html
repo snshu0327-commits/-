@@ -4028,6 +4028,93 @@ getProvCenter = function(p) {
   }
   updateUI();
 })();
+/* === 1936年 州レベル細分化・国境修正パッチ（1/4） === */
+(function applyAdmin1MapPatch() {
+  const ADMIN1_GEOJSON_URL = "https://" + "https://githubusercontent.com";
+  const ADMIN1_FALLBACK_URL = "https://" + "cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_1_states_provinces.geojson";
+
+  let admin1Loaded = false;
+
+  function pointInRing(lon, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1];
+      const xj = ring[j][0], yj = ring[j][1];
+      const intersect = ((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function getGeometryCenter(geom) {
+    const polys = geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
+    let bestRing = null, maxLen = -1;
+    polys.forEach(p => {
+      if (p[0] && p[0].length > maxLen) { maxLen = p[0].length; bestRing = p[0]; }
+    });
+    if (!bestRing) return;
+    let sLon = 0, sLat = 0;
+    bestRing.forEach(pt => { sLon += pt[0]; sLat += pt[1]; });
+    return [sLon / bestRing.length, sLat / bestRing.length];
+  }
+  /* === 1936年 州レベル細分化・国境修正パッチ（2/4） === */
+  const HISTORICAL_1936_EXTRA_PROVS = [
+    // 1936年国境の重要地域（東プロイセン・ポーランド東部・カレリア・ベッサラビア・アルザス等）
+    ["eu_ger_ost", "東プロイセン・ケーニヒスベルク", "GER", [18.8, 22.9, 55.3, 53.2], 12, 2, 1, { steel: 4 }, ["eu_pol_w", "eu_lit"]],
+    ["eu_pol_kresy", "ポーランド東部（リヴォフ・ヴィルノ）", "POL", [23.0, 28.5, 55.8, 48.0], 8, 1, 0, { oil: 4, steel: 4 }, ["eu_pol_w", "eu_lit", "eu_lat", "sov_ukr", "eu_rom"]],
+    ["eu_fin_kar", "フィンランド・カレリア地峡", "FIN", [27.5, 33.0, 64.0, 60.1], 6, 1, 0, { steel: 4 }, ["eu_fin", "sov_nw"]],
+    ["eu_rom_bes", "ルーマニア・ベッサラビア", "ROM", [26.5, 30.5, 48.5, 45.2], 6, 0, 0, { oil: 2 }, ["eu_rom", "eu_pol_kresy", "sov_ukr"]],
+    ["eu_fra_als", "アルザス・ロレーヌ", "FRA", [5.5, 8.2, 49.6, 47.4], 14, 2, 0, { steel: 14, aluminum: 2 }, ["eu_fra_n", "eu_ger_w", "eu_bel", "eu_swi"]],
+    ["eu_ita_tyr", "南チロル・トリエステ", "ITA", [10.4, 14.2, 47.1, 45.4], 8, 1, 1, { steel: 4, aluminum: 4 }, ["eu_ita_n", "eu_aus", "eu_yug"]],
+    ["eu_cze_sud", "ズデーテン・ボヘミア", "CZE", [12.1, 17.5, 51.0, 48.6], 18, 3, 0, { steel: 10, aluminum: 4 }, ["eu_cze", "eu_ger_w", "eu_ger_e", "eu_aus", "eu_pol_w"]],
+    ["eu_cze_slo", "スロバキア", "CZE", [17.0, 22.6, 49.6, 47.8], 10, 1, 0, { steel: 4 }, ["eu_cze_sud", "eu_pol_w", "eu_pol_kresy", "eu_hun"]],
+
+    // 日本・満州・中国の細分化
+    ["jp_sakhalin_s", "南樺太・千島", "JAP", [141.8, 156.0, 50.0, 45.5], 2, 0, 0, { oil: 1, steel: 1 }, ["jp_hokkaido", "sov_fe"]],
+    ["cn_mongol_in", "内モンゴル・綏遠", "CHI", [104.0, 116.0, 44.5, 39.5], 2, 0, 0, { steel: 2 }, ["cn_chahar", "cn_shanxi", "jp_manchuria_w", "sov_sib_e"]],
+    ["cn_xinjiang", "新疆・ディファ", "CHI", [73.5, 96.0, 49.2, 34.5], 1, 0, 0, { oil: 2 }, ["cn_west", "sov_cas", "in_west"]],
+    ["cn_tibet", "チベット・ラサ", "CHI", [78.5, 99.0, 36.5, 27.0], 1, 0, 0, {}, ["cn_west", "cn_sichuan", "in_east"]],
+
+    // インド・中東・アフリカの細分化
+    ["in_south", "インド南部・マドラス・セイロン", "ENG", [74.0, 82.0, 18.0, 5.8], 8, 1, 1, { steel: 4, rubber: 6 }, ["in_west", "in_east"]],
+    ["af_tun", "仏領チュニジア", "FRA", [7.5, 11.6, 37.4, 30.2], 4, 0, 1, { steel: 2 }, ["af_alg", "af_libya"]],
+    ["af_mor_w", "仏領モロッコ", "FRA", [-13.2, -1.0, 35.9, 27.5], 5, 0, 1, { steel: 4, aluminum: 2 }, ["eu_spr_s", "af_alg", "af_fwa"]],
+    ["af_ken", "英領ケニア・ウガンダ", "ENG", [29.5, 41.9, 5.0, -4.7], 4, 0, 1, { rubber: 2 }, ["af_sud", "af_eth", "af_ita_ea", "af_bea", "af_congo"]],
+    ["af_swa", "南アフリカ委任統治領（南西アフリカ）", "SAF", [11.7, 21.0, -17.0, -28.9], 4, 0, 0, { steel: 4 }, ["af_ang", "af_rho", "af_saf"]],
+
+    // ソ連・米州の細分化
+    ["sov_blr", "白ロシア（ベラルーシ）", "SOV", [26.5, 32.8, 56.2, 51.2], 8, 1, 0, { steel: 4 }, ["eu_pol_kresy", "eu_lat", "sov_nw", "sov_msk", "sov_ukr"]],
+    ["sov_trc", "ザカフカス（グルジア・アゼルバイジャン）", "SOV", [40.0, 50.5, 43.6, 38.4], 6, 1, 0, { oil: 22 }, ["sov_cau", "me_tur", "me_iran"]],
+    ["us_south", "アメリカ南部（アトランタ・フロリダ）", "USA", [-91.5, -75.5, 37.0, 24.5], 16, 2, 2, { oil: 6, steel: 6, aluminum: 4 }, ["us_texas", "us_mid", "us_east"]],
+    ["us_plains", "アメリカ大平原（デンバー・ダコタ）", "USA", [-112.0, -94.0, 49.0, 37.0], 10, 1, 0, { oil: 6, steel: 6 }, ["us_west", "us_mid", "us_texas", "ca_west"]]
+  ];
+
+  const st = getWarState();
+  delete st.provinces.eu_cze;
+  delete st.provinces.af_mor;
+  delete st.provinces.cn_west;
+  st.provinces.cn_west = {
+    name: "青海・甘粛", owner: "CHI", core: "CHI",
+    pts: rectFromLonLat(89.5, 106.0, 42.8, 31.5),
+    ind: 1, mil: 0, dock: 0, res: { oil: 1, steel: 0, aluminum: 0, rubber: 0 },
+    adj: ["cn_xinjiang", "cn_tibet", "cn_sichuan", "cn_shanxi", "cn_mongol_in"]
+  };
+
+  HISTORICAL_1936_EXTRA_PROVS.forEach(([id, name, owner, coords, ind, mil, dock, res, adjList]) => {
+    st.provinces[id] = {
+      name, owner, core: owner,
+      pts: rectFromLonLat(coords[0], coords[1], coords[2], coords[3]),
+      ind, mil, dock,
+      res: Object.assign({ oil: 0, steel: 0, aluminum: 0, rubber: 0 }, res),
+      adj: [...adjList]
+    };
+    adjList.forEach(targetId => {
+      if (st.provinces[targetId] && !st.provinces[targetId].adj.includes(id)) {
+        st.provinces[targetId].adj.push(id);
+      }
+    });
+  });
+
 
 </script>
 </body>
