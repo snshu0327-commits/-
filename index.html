@@ -4115,6 +4115,256 @@ getProvCenter = function(p) {
     });
   });
 
+  /* === 1936年 州レベル細分化・国境修正パッチ（残り 1/3） === */
+  function mapAdmin1FeatureToProv(props, lon, lat) {
+    const adm0 = String(props.adm0_a3 || props.iso_a2 || "").toUpperCase();
+    const iso = String(props.iso_n3 || "").padStart(3, "0");
+
+    // 日本（都道府県ポリゴンを地方別に分割）
+    if (adm0 === "JPN" || iso === "392") {
+      if (lat >= 41.3) return "jp_hokkaido";
+      if (lat >= 37.0) return "jp_tohoku";
+      if (lon >= 138.3 && lat >= 34.8) return "jp_kanto";
+      if (lon >= 134.2) return "jp_chukan";
+      return "jp_kyushu";
+    }
+    if (adm0 === "PRK" || iso === "408") return "jp_korea_n";
+    if (adm0 === "KOR" || iso === "410") return "jp_korea_s";
+    if (adm0 === "TWN" || iso === "158") return "jp_taiwan";
+
+    // 中華民国・満州・新疆・チベット（省ポリゴンを1936年勢力図へ正確に振り分け）
+    if (adm0 === "CHN" || iso === "156") {
+      if (lon >= 125.0 && lat >= 40.0) return "jp_manchuria_e";
+      if (lon >= 116.5 && lat >= 40.2) return "jp_manchuria_w";
+      if (lon < 96.0 && lat >= 35.0) return "cn_xinjiang";
+      if (lon < 99.0 && lat < 35.5) return "cn_tibet";
+      if (lat >= 39.5 && lon >= 104.0 && lon < 116.5) return "cn_mongol_in";
+      if (lat >= 39.5 && lon >= 111.0 && lon < 119.5) return "cn_chahar";
+      if (lon >= 113.5 && lat >= 36.2) return "cn_hebei";
+      if (lon >= 116.0 && lat >= 34.4 && lat < 37.8) return "cn_shandong";
+      if (lon >= 106.0 && lon < 114.2 && lat >= 33.5) return "cn_shanxi";
+      if (lon >= 116.2 && lat >= 30.6 && lat < 34.8) return "cn_jiangsu";
+      if (lon >= 116.5 && lat < 30.8) return "cn_zhemin";
+      if (lat < 25.4 && lon >= 106.5) return "cn_guangdong";
+      if (lon >= 108.5 && lat >= 29.2 && lat < 36.2) return "cn_hubei";
+      if (lon >= 108.8 && lat >= 24.8 && lat < 29.8) return "cn_hunan";
+      if (lon >= 97.5 && lon < 109.2 && lat < 34.2) return "cn_sichuan";
+      return "cn_west";
+    }
+
+    // 東南アジア・インド・オセアニア
+    if (adm0 === "THA" || iso === "764") return "sea_siam";
+    if (adm0 === "LAO" || iso === "418" || ((adm0 === "VNM" || iso === "704") && lat >= 16.0)) return "sea_tonkin";
+    if (adm0 === "KHM" || iso === "116" || adm0 === "VNM" || iso === "704") return "sea_cochin";
+    if (adm0 === "MMR" || iso === "104") return "sea_burma";
+    if (adm0 === "MYS" || adm0 === "SGP" || adm0 === "BRN" || iso === "458" || iso === "096") return lon < 106 ? "sea_malaya" : "sea_borneo_n";
+    if (adm0 === "IDN" || adm0 === "TLS" || iso === "360" || iso === "626") {
+      if (lon < 106.2 && lat > -6.0) return "sea_sumatra";
+      if (lat <= -5.8 && lon < 116.0) return "sea_java";
+      if (lon < 119.0 && lat > -4.2) return "sea_borneo_s";
+      if (lon < 131.0) return "sea_celebes";
+      return "sea_wng";
+    }
+    if (adm0 === "PHL" || iso === "608") return lat >= 11.0 ? "ph_luzon" : "ph_mindanao";
+    if (["IND", "PAK", "BGD", "LKA", "NPL", "BTN"].includes(adm0) || ["356", "586", "050", "144", "524", "064"].includes(iso)) {
+      if (lat < 18.0) return "in_south";
+      return lon < 78.0 ? "in_west" : "in_east";
+    }
+    if (adm0 === "AUS" || iso === "036") return lon < 138.0 ? "au_west" : "au_east";
+    if (adm0 === "NZL" || iso === "554") return "nz_main";
+    if (adm0 === "PNG" || iso === "598") return "sea_png";
+    if (["SLB", "FJI", "VUT", "NCL", "PYF"].includes(adm0) || ["090", "242", "548", "540", "258"].includes(iso)) return "pac_guadal";
+
+    // ソ連（州ポリゴンを1936年国境に修正：西ウクライナ・西ベラルーシはポーランド領、南樺太は日本領）
+    if (adm0 === "MNG" || iso === "496") return "sov_sib_e";
+    if (["RUS", "UKR", "BLR", "KAZ", "UZB", "TKM", "KGZ", "TJK", "GEO", "ARM", "AZE", "MDA"].includes(adm0)) {
+      if (adm0 === "RUS" && lon >= 141.5 && lon <= 145.0 && lat >= 45.8 && lat <= 50.0) return "jp_sakhalin_s";
+      if (adm0 === "RUS" && lon >= 27.5 && lon <= 33.0 && lat >= 60.5 && lat <= 63.5) return "eu_fin_kar";
+      if ((adm0 === "UKR" || adm0 === "BLR") && lon < 26.8) return "eu_pol_kresy";
+      if (adm0 === "MDA" || (adm0 === "UKR" && lon >= 27.0 && lon <= 30.5 && lat >= 45.2 && lat <= 48.5)) return "eu_rom_bes";
+      if (adm0 === "BLR") return "sov_blr";
+      if (adm0 === "UKR") return "sov_ukr";
+      if (["GEO", "ARM", "AZE"].includes(adm0)) return "sov_trc";
+      if (lon >= 38 && lon <= 52 && lat <= 46.5) return "sov_cau";
+      if (["KAZ", "UZB", "TKM", "KGZ", "TJK"].includes(adm0)) return "sov_cas";
+      if (lon < 44 && lat >= 57.5) return "sov_nw";
+      if (lon < 46 && lat >= 50.5) return "sov_msk";
+      if (lon < 68) return "sov_ura";
+      if (lon < 105) return "sov_sib_w";
+      if (lon < 134) return "sov_sib_e";
+      return "sov_fe";
+    }
+
+    // ヨーロッパ（州ポリゴンで1936年国境を忠実に再現）
+    if (adm0 === "IRL" || iso === "372") return "eu_ire";
+    if (adm0 === "GBR" || iso === "826") return lat >= 53.5 ? "eu_uk_n" : "eu_uk_s";
+    if (adm0 === "FRA" || iso === "250") {
+      if (lon >= 5.5 && lat >= 47.4 && lat <= 49.6) return "eu_fra_als";
+      return lat >= 46.8 ? "eu_fra_n" : "eu_fra_s";
+    }
+    if (adm0 === "ESP" || iso === "724") return lat >= 39.8 ? "eu_spr_n" : "eu_spr_s";
+    if (adm0 === "PRT" || iso === "620") return "eu_por";
+    if (adm0 === "NLD" || iso === "528") return "eu_hol";
+    if (adm0 === "BEL" || adm0 === "LUX" || iso === "056" || iso === "442") return "eu_bel";
+    if (adm0 === "CHE" || iso === "756") return "eu_swi";
+    if (adm0 === "DNK" || iso === "208") return "eu_den";
+    if (adm0 === "GRL" || adm0 === "ISL" || iso === "304" || iso === "352") return "eu_ice";
+    if (adm0 === "DEU" || iso === "276") return lon < 10.5 ? "eu_ger_w" : "eu_ger_e";
+    if (adm0 === "AUT" || iso === "040") return "eu_aus";
+    if (adm0 === "ITA" || iso === "380") {
+      if (lat >= 45.4 && lon >= 10.4) return "eu_ita_tyr";
+      return lat >= 43.2 ? "eu_ita_n" : "eu_ita_s";
+    }
+    if (adm0 === "NOR" || iso === "578") return "eu_nor";
+    if (adm0 === "SWE" || iso === "752") return "eu_swe";
+    if (adm0 === "FIN" || iso === "246") return "eu_fin";
+    if (adm0 === "EST" || iso === "233") return "eu_est";
+    if (adm0 === "LVA" || iso === "428") return "eu_lat";
+    if (adm0 === "LTU" || iso === "440") return "eu_lit";
+    if (adm0 === "POL" || iso === "616") {
+      if (lon >= 19.5 && lat >= 53.4) return "eu_ger_ost";
+      if (lon < 17.5) return "eu_ger_e";
+      return lon < 22.5 ? "eu_pol_w" : "eu_pol_e";
+    }
+    if (adm0 === "CZE" || iso === "203") return "eu_cze_sud";
+    if (adm0 === "SVK" || iso === "703") return "eu_cze_slo";
+    if (adm0 === "HUN" || iso === "348") return "eu_hun";
+    if (adm0 === "ROU" || iso === "642") return "eu_rom";
+    if (["SRB", "HRV", "SVN", "BIH", "MNE", "MKD"].includes(adm0)) return "eu_yug";
+    if (adm0 === "BGR" || iso === "100") return "eu_bul";
+    if (adm0 === "ALB" || iso === "008") return "eu_alb";
+    if (adm0 === "GRC" || iso === "300") return "eu_gre";
+
+    /* === 1936年 州レベル細分化・国境修正パッチ（残り 2/3） === */
+    // 中東
+    if (adm0 === "TUR" || iso === "792") return "me_tur";
+    if (adm0 === "SYR" || adm0 === "LBN" || iso === "760" || iso === "422") return "me_syr";
+    if (adm0 === "JOR" || adm0 === "ISR" || adm0 === "PSE" || iso === "400" || iso === "376" || iso === "275") return "me_pal";
+    if (adm0 === "IRQ" || iso === "368") return "me_iraq";
+    if (adm0 === "IRN" || adm0 === "AFG" || iso === "364" || iso === "004") return "me_iran";
+    if (["SAU", "YEM", "OMN", "ARE", "KWT", "QAT", "BHR"].includes(adm0) || ["682", "887", "512", "784", "414", "634", "048"].includes(iso)) return "me_saudi";
+
+    // アフリカ（1936年 植民地・独立国を正確に分類）
+    if (adm0 === "EGY" || iso === "818") return "af_egypt";
+    if (adm0 === "SDN" || adm0 === "SSD" || iso === "729") return "af_sud";
+    if (adm0 === "LBY" || iso === "434") return "af_libya";
+    if (adm0 === "TUN" || iso === "788") return "af_tun";
+    if (adm0 === "MAR" || adm0 === "ESH" || iso === "504" || iso === "732") return "af_mor_w";
+    if (adm0 === "DZA" || iso === "012") return "af_alg";
+    if (["SEN", "MLI", "NER", "TCD", "CIV", "GIN", "BFA", "MRT", "BEN", "TGO", "GMB", "GNB"].includes(adm0)) return "af_fwa";
+    if (["NGA", "GHA", "SLE"].includes(adm0)) return "af_nga";
+    if (adm0 === "LBR" || iso === "430") return "af_liberia";
+    if (["COD", "CMR", "COG", "GAB", "CAF", "GNQ", "RWA", "BDI"].includes(adm0)) return "af_congo";
+    if (adm0 === "ERI" || adm0 === "SOM" || adm0 === "DJI" || iso === "232" || iso === "706" || iso === "262") return "af_ita_ea";
+    if (adm0 === "ETH" || iso === "231") return "af_eth";
+    if (adm0 === "KEN" || adm0 === "UGA" || iso === "404" || iso === "800") return "af_ken";
+    if (adm0 === "TZA" || iso === "834") return "af_bea";
+    if (adm0 === "AGO" || iso === "024") return "af_ang";
+    if (["ZWE", "ZMB", "MWI"].includes(adm0)) return "af_rho";
+    if (adm0 === "MOZ" || iso === "508") return "af_moz";
+    if (adm0 === "MDG" || iso === "450") return "af_mad";
+    if (adm0 === "NAM" || iso === "516") return "af_swa";
+    if (["ZAF", "BWA", "LSO", "SWZ"].includes(adm0)) return "af_saf";
+
+    // 北米・中米・南米（米国は州ポリゴンで5大地域に精密分割）
+    if (adm0 === "USA" || iso === "840") {
+      if (lat >= 52.0) return "us_alaska";
+      if (lon < -140.0) return "pac_hawaii";
+      if (lon < -112.0) return "us_west";
+      if (lat < 37.0 && lon < -91.5) return "us_texas";
+      if (lat < 37.0 && lon >= -91.5) return "us_south";
+      if (lon < -94.0) return "us_plains";
+      if (lon < -80.5) return "us_mid";
+      return "us_east";
+    }
+    if (adm0 === "CAN" || iso === "124") return lon < -95.0 ? "ca_west" : "ca_east";
+    if (adm0 === "MEX" || iso === "484") return "mx_main";
+    if (["GTM", "HND", "NIC", "CRI", "PAN", "SLV", "BLZ"].includes(adm0)) return "ca_mideast";
+    if (["CUB", "HTI", "DOM", "JAM", "BHS", "TTO"].includes(adm0)) return "sa_cub";
+    if (["GUY", "SUR", "GUF"].includes(adm0)) return "sa_guy";
+    if (["VEN", "COL", "ECU"].includes(adm0)) return "sa_col";
+    if (adm0 === "PER" || adm0 === "BOL" || iso === "604" || iso === "068") return "sa_pru";
+    if (adm0 === "CHL" || iso === "152") return "sa_chl";
+    if (adm0 === "BRA" || iso === "076") return lat >= -14.0 ? "sa_bra_n" : "sa_bra_s";
+    if (["ARG", "URY", "PRY"].includes(adm0)) return "sa_arg";
+
+    return null;
+  }
+
+  /* === 1936年 州レベル細分化・国境修正パッチ（残り 3/3） === */
+  function buildFromAdmin1GeoJSON(geo) {
+    const bucket = {};
+    const allPolysD = [];
+
+    (geo.features || []).forEach(f => {
+      const g = f.geometry;
+      if (!g) return;
+      const props = f.properties || {};
+      const center = getGeometryCenter(g);
+      if (!center) return;
+
+      const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+      const dStr = polys.map(poly => poly.map(ringToPath).join(" ")).join(" ");
+      if (!dStr) return;
+      allPolysD.push(dStr);
+
+      let bestOuter = null, maxLen = -1;
+      polys.forEach(p => { if (p[0] && p[0].length > maxLen) { maxLen = p[0].length; bestOuter = p[0]; } });
+
+      const provId = mapAdmin1FeatureToProv(props, center[0], center[1]);
+      if (provId && st.provinces[provId]) {
+        if (!bucket[provId]) bucket[provId] = { paths: [], bestArea: -1, center: null };
+        bucket[provId].paths.push(dStr);
+        if (bestOuter && maxLen > bucket[provId].bestArea) {
+          bucket[provId].bestArea = maxLen;
+          bucket[provId].center = computeRingCenter(bestOuter);
+        }
+      }
+    });
+
+    if (Object.keys(bucket).length > 30) {
+      worldLandPathD = allPolysD.join(" ");
+      worldCountryShapes = [];
+      worldProvincePaths = {};
+      Object.entries(bucket).forEach(([pid, data]) => {
+        worldProvincePaths[pid] = { d: data.paths.join(" "), center: data.center };
+      });
+      admin1Loaded = true;
+      if (gameState.selectedPage === "map") renderWorld1936Map();
+    }
+  }
+
+  const origEnsure = ensureWorldCoastline;
+  ensureWorldCoastline = function() {
+    if (admin1Loaded) return Promise.resolve();
+    if (!worldCoastPromise) {
+      worldCoastPromise = fetch(ADMIN1_GEOJSON_URL)
+        .then(r => r.ok ? r.json() : fetch(ADMIN1_FALLBACK_URL).then(r2 => r2.json()))
+        .then(geo => {
+          buildFromAdmin1GeoJSON(geo);
+          if (!admin1Loaded) {
+            worldCoastPromise = null;
+            return origEnsure();
+          }
+        })
+        .catch(() => {
+          worldCoastPromise = null;
+          return origEnsure();
+        });
+    }
+    return worldCoastPromise;
+  };
+
+  worldLandPathD = null;
+  worldCountryShapes = null;
+  worldCoastPromise = null;
+  recalculateTerritoryBonuses();
+  ensureWorldCoastline();
+  if (gameState.selectedPage === "map") {
+    renderWorld1936Map();
+  }
+  updateUI();
+})();
 
 </script>
 </body>
