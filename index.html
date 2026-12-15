@@ -4839,9 +4839,9 @@ getProvCenter = function(p) {
   ensureWorldCoastline();
   if (gameState.selectedPage === "map") renderWorld1936Map();
   updateUI();
-    /* === リアル国境線ベース描画オーバーライド === */
+    /* === 1936年 高精細・鮮明マップ描画オーバーライド === */
   let realCountryPolys = [];
-  const origEnsureReal = ensureWorldCoastline;
+
   ensureWorldCoastline = function() {
     if (realCountryPolys.length > 0) return Promise.resolve();
     return fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
@@ -4871,33 +4871,56 @@ getProvCenter = function(p) {
     const svg = document.querySelector("#world-map svg.world-svg");
     if (!svg || realCountryPolys.length === 0) return;
 
-    const st = getWarState();
     const svgNS = "http://" + "www.w3.org/2000/svg";
     const landG = svg.querySelector("g[clip-path]");
     if (!landG) return;
 
-    // 1. まず実際の国境線ポリゴン（50m高精細）を1936年宗主国カラーで下に敷く
+    // 1. 海の背景を明るく見やすいブルーに変更
+    const s1 = svg.querySelector("#oceanGrad stop[offset='0%']");
+    const s2 = svg.querySelector("#oceanGrad stop[offset='100%']");
+    if (s1 && s2) {
+      s1.setAttribute("stop-color", "#2b6cb0");
+      s2.setAttribute("stop-color", "#1a365d");
+    }
+
+    // 2. 実際の国境線（50m高精細）を1936年の宗主国・独立国カラーで鮮明に描画
     const countryLayer = document.createElementNS(svgNS, "g");
     countryLayer.setAttribute("pointer-events", "none");
     realCountryPolys.forEach(c => {
       const ownerCode = ISO_1936_MAP[c.iso];
-      const fill = (mapViewMode === "political" && ownerCode && countries[ownerCode]) ? countries[ownerCode].color : "#263849";
+      const fill = (mapViewMode === "political" && ownerCode && countries[ownerCode]) ? countries[ownerCode].color : "#cbd5e1";
       const path = document.createElementNS(svgNS, "path");
       path.setAttribute("d", c.d);
       path.setAttribute("fill", fill);
-      path.setAttribute("stroke", "#0a141e");
+      path.setAttribute("fill-opacity", "1.0");
+      path.setAttribute("stroke", "#0f172a");
       path.setAttribute("stroke-width", "0.75");
       countryLayer.appendChild(path);
     });
     landG.insertBefore(countryLayer, landG.firstChild);
 
-    // 2. 四角ポリゴンは「タップ判定＋占領地・選択中のハイライト」として半透明にし、リアル国境線が透けて見えるようにする
+    // 3. 四角ポリゴンは通常時は完全透明（タップ判定専用）にし、占領地・選択中の地域だけ光らせる
     landG.querySelectorAll("polygon").forEach(poly => {
-      const op = poly.getAttribute("fill-opacity");
-      if (op === "0.88") {
-        poly.setAttribute("fill-opacity", mapViewMode === "resource" ? "0.75" : "0.18");
-        poly.setAttribute("stroke", "rgba(255, 255, 255, 0.18)");
-        poly.setAttribute("stroke-width", "0.35");
+      const stroke = poly.getAttribute("stroke");
+      const isSelected = stroke === "#ffd166";
+      const isBattle = stroke === "#ff4d6d";
+      const isOccupied = poly.getAttribute("fill-opacity") === "0.98" && !isSelected && !isBattle;
+
+      if (mapViewMode === "resource") {
+        poly.setAttribute("fill-opacity", "0.85");
+        poly.setAttribute("stroke", "rgba(15, 23, 42, 0.5)");
+        poly.setAttribute("stroke-width", "0.5");
+      } else if (isSelected || isBattle) {
+        poly.setAttribute("fill-opacity", "0.45");
+        poly.setAttribute("stroke-width", "1.8");
+      } else if (isOccupied) {
+        poly.setAttribute("fill-opacity", "0.75");
+        poly.setAttribute("stroke", "#ffd166");
+        poly.setAttribute("stroke-width", "0.8");
+      } else {
+        poly.setAttribute("fill-opacity", "0");
+        poly.setAttribute("stroke", "rgba(255, 255, 255, 0.12)");
+        poly.setAttribute("stroke-width", "0.25");
       }
     });
   };
@@ -4906,8 +4929,6 @@ getProvCenter = function(p) {
   ensureWorldCoastline();
 
 })();
-
-
 </script>
 </body>
 </html>
