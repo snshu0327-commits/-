@@ -4958,7 +4958,6 @@ getProvCenter = function(p) {
 
   if (gameState.selectedPage === "map") renderWorld1936Map();
   /* === 実際の国境線（50m高精細）＋1936年植民地カラー完全描画パッチ === */
-  let realCountryPolys = [];
 
   ensureWorldCoastline = function() {
     if (realCountryPolys.length > 0 || worldCoastPromise || typeof topojson === "undefined") return worldCoastPromise;
