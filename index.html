@@ -4906,6 +4906,57 @@ getProvCenter = function(p) {
   ensureWorldCoastline();
 
 })();
+  /* === 1936年 植民地カラー完全適用 ＆ 視認性アップ仕上げ === */
+  Object.assign(ISO_1936_MAP, {
+    "392": "JAP", "410": "JAP", "408": "JAP", "158": "JAP",
+    "156": "CHI", "496": "SOV", "764": "SIA", "608": "USA", "360": "HOL",
+    "096": "ENG", "626": "POR", "036": "AST", "598": "AST", "554": "NZL",
+    "090": "ENG", "242": "ENG", "548": "ENG", "540": "FRA", "258": "FRA",
+    "356": "ENG", "586": "ENG", "050": "ENG", "144": "ENG", "104": "ENG",
+    "524": "ENG", "064": "ENG", "004": "ENG",
+    "368": "IRQ", "400": "ENG", "376": "ENG", "275": "ENG",
+    "760": "FRA", "422": "FRA",
+    "682": "SAU", "887": "ENG", "512": "ENG", "784": "ENG", "414": "ENG", "634": "ENG", "048": "ENG",
+    "818": "EGY", "729": "ENG",
+    "434": "ITA", "232": "ITA", "706": "ITA", "231": "ETH",
+    "012": "FRA", "504": "FRA", "788": "FRA", "732": "SPR",
+    "686": "FRA", "466": "FRA", "562": "FRA", "148": "FRA", "384": "FRA", "324": "FRA",
+    "854": "FRA", "478": "FRA", "204": "FRA", "768": "FRA",
+    "120": "FRA", "178": "FRA", "266": "FRA", "140": "FRA", "450": "FRA", "262": "FRA",
+    "180": "BEL", "646": "BEL", "108": "BEL",
+    "566": "ENG", "288": "ENG", "694": "ENG", "270": "ENG",
+    "404": "ENG", "834": "ENG", "800": "ENG",
+    "716": "ENG", "894": "ENG", "072": "ENG", "454": "ENG",
+    "710": "SAF", "516": "SAF", "426": "ENG", "748": "ENG",
+    "024": "POR", "508": "POR", "624": "POR", "226": "SPR", "430": "LIB",
+    "233": "EST", "428": "LAT", "440": "LIT", "442": "LUX",
+    "304": "DEN", "352": "DEN", "300": "GRE", "008": "ALB",
+    "328": "ENG", "084": "ENG", "388": "ENG", "044": "ENG", "780": "ENG",
+    "740": "HOL", "254": "FRA",
+    "320": "MEX", "340": "MEX", "558": "MEX", "188": "MEX", "591": "MEX", "222": "MEX",
+    "332": "CUB", "214": "CUB", "218": "PRU", "600": "ARG", "858": "ARG"
+  });
+
+  const origRenderFinal = renderWorld1936Map;
+  renderWorld1936Map = function() {
+    origRenderFinal.apply(this, arguments);
+    const svg = document.querySelector("#world-map svg.world-svg");
+    if (!svg) return;
+    const st = getWarState();
+
+    // 占領されていない通常地域はさらに透明にして国境線をクッキリ見せ、占領地・選択地域だけ鮮やかに表示
+    svg.querySelectorAll("g[clip-path] polygon").forEach(poly => {
+      const stroke = poly.getAttribute("stroke");
+      const isHighlight = stroke === "#ffd166" || stroke === "#ff4d6d";
+      if (!isHighlight && mapViewMode === "political") {
+        poly.setAttribute("fill-opacity", "0.10");
+        poly.setAttribute("stroke", "rgba(255, 255, 255, 0.25)");
+        poly.setAttribute("stroke-width", "0.4");
+      }
+    });
+  };
+
+  if (gameState.selectedPage === "map") renderWorld1936Map();
 
 
 </script>
