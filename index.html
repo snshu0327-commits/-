@@ -4839,15 +4839,74 @@ getProvCenter = function(p) {
   ensureWorldCoastline();
   if (gameState.selectedPage === "map") renderWorld1936Map();
   updateUI();
-})();
-  gameState.provinces = rebuild135Provinces();
+    /* === リアル国境線ベース描画オーバーライド === */
+  let realCountryPolys = [];
+  const origEnsureReal = ensureWorldCoastline;
+  ensureWorldCoastline = function() {
+    if (realCountryPolys.length > 0) return Promise.resolve();
+    return fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+      .then(r => r.json())
+      .then(topo => {
+        const land = topojson.feature(topo, topo.objects.land);
+        const geoms = land.type === "FeatureCollection" ? land.features.map(f => f.geometry) : [land.geometry];
+        worldLandPathD = geoms.flatMap(g =>
+          g.type === "Polygon" ? g.coordinates.map(ringToPath) :
+          g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p.map(ringToPath)) : []
+        ).join(" ");
+
+        const fc = topojson.feature(topo, topo.objects.countries);
+        realCountryPolys = fc.features.map(f => {
+          const iso = String(f.id || "").padStart(3, "0");
+          const g = f.geometry;
+          const rings = g.type === "Polygon" ? g.coordinates : g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p) : [];
+          return { iso, d: rings.map(ringToPath).join(" ") };
+        });
+        if (gameState.selectedPage === "map") renderWorld1936Map();
+      });
+  };
+
+  const origRender135 = renderWorld1936Map;
+  renderWorld1936Map = function() {
+    origRender135.apply(this, arguments);
+    const svg = document.querySelector("#world-map svg.world-svg");
+    if (!svg || realCountryPolys.length === 0) return;
+
+    const st = getWarState();
+    const svgNS = "http://" + "www.w3.org/2000/svg";
+    const landG = svg.querySelector("g[clip-path]");
+    if (!landG) return;
+
+    // 1. まず実際の国境線ポリゴン（50m高精細）を1936年宗主国カラーで下に敷く
+    const countryLayer = document.createElementNS(svgNS, "g");
+    countryLayer.setAttribute("pointer-events", "none");
+    realCountryPolys.forEach(c => {
+      const ownerCode = ISO_1936_MAP[c.iso];
+      const fill = (mapViewMode === "political" && ownerCode && countries[ownerCode]) ? countries[ownerCode].color : "#263849";
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", c.d);
+      path.setAttribute("fill", fill);
+      path.setAttribute("stroke", "#0a141e");
+      path.setAttribute("stroke-width", "0.75");
+      countryLayer.appendChild(path);
+    });
+    landG.insertBefore(countryLayer, landG.firstChild);
+
+    // 2. 四角ポリゴンは「タップ判定＋占領地・選択中のハイライト」として半透明にし、リアル国境線が透けて見えるようにする
+    landG.querySelectorAll("polygon").forEach(poly => {
+      const op = poly.getAttribute("fill-opacity");
+      if (op === "0.88") {
+        poly.setAttribute("fill-opacity", mapViewMode === "resource" ? "0.75" : "0.18");
+        poly.setAttribute("stroke", "rgba(255, 255, 255, 0.18)");
+        poly.setAttribute("stroke-width", "0.35");
+      }
+    });
+  };
+
   worldLandPathD = null;
-  worldCoastPromise = null;
-  recalculateTerritoryBonuses();
   ensureWorldCoastline();
-  if (gameState.selectedPage === "map") renderWorld1936Map();
-  updateUI();
+
 })();
+
 
 </script>
 </body>
