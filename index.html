@@ -4418,6 +4418,428 @@ getProvCenter = function(p) {
     ["au_east", "オーストラリア東部・シドニー", "AST", [138.0, 154.0, -10.5, -39.5], 14, 2, 1, { steel: 6, aluminum: 2 }],
     ["nz_main", "ニュージーランド", "NZL", [166.0, 179.0, -34.0, -47.5], 10, 1, 1, { steel: 4, aluminum: 2 }],
 
+    /* === 1936年 植民地・国境正確化 ＆ 135地域細分化パッチ（2/4） === */
+    // ソビエト連邦（1936年国境：東カレリア・白ロシア東部・ウクライナ東部・北樺太）
+    ["sov_nw", "レニングラード・ムルマンスク", "SOV", [28.0, 46.0, 70.0, 57.5], 10, 1, 1, { steel: 4 }],
+    ["sov_blr", "白ロシア・スモレンスク", "SOV", [26.8, 34.0, 57.5, 51.2], 7, 1, 0, { steel: 3 }],
+    ["sov_msk", "モスクワ・中央ロシア", "SOV", [34.0, 48.0, 57.5, 50.5], 18, 3, 0, { steel: 6, aluminum: 2 }],
+    ["sov_ukr", "ウクライナ・キエフ・ハリコフ", "SOV", [26.5, 41.0, 51.2, 44.5], 14, 2, 1, { oil: 2, steel: 6, aluminum: 2 }],
+    ["sov_cau", "北カフカス・スターリングラード", "SOV", [38.0, 52.0, 50.5, 43.5], 7, 1, 0, { oil: 4, steel: 2 }],
+    ["sov_trc", "ザカフカス・バクー油田", "SOV", [40.0, 51.0, 43.5, 38.4], 5, 1, 0, { oil: 22, steel: 1, aluminum: 1 }],
+    ["sov_ura", "ウラル工業地帯", "SOV", [48.0, 68.0, 72.0, 49.0], 14, 2, 0, { oil: 3, steel: 6, aluminum: 3 }],
+    ["sov_cas", "カザフ・中央アジア", "SOV", [51.0, 86.0, 50.5, 36.0], 4, 0, 0, { oil: 2, steel: 2, aluminum: 1 }],
+    ["sov_sib_w", "西シベリア（ノヴォシビルスク）", "SOV", [68.0, 105.0, 75.0, 49.0], 5, 1, 0, { oil: 1, steel: 2 }],
+    ["sov_sib_e", "東シベリア・外モンゴル影響圏", "SOV", [88.0, 134.0, 75.0, 42.0], 3, 0, 0, { oil: 1, steel: 1, aluminum: 1 }],
+    ["sov_fe", "ソ連極東・北樺太・沿海州", "SOV", [134.0, 179.5, 72.0, 42.2], 5, 0, 1, { oil: 2, steel: 1, aluminum: 1 }],
+
+    // ヨーロッパ（1936年1月国境：東プロイセン・ポーランド回廊・東部クレシ・ズデーテン・カレリア地峡・ベッサラビア）
+    ["eu_ire", "アイルランド自由国", "IRE", [-10.6, -5.8, 55.4, 51.4], 12, 1, 1, { steel: 2 }],
+    ["eu_uk_n", "スコットランド・北部イングランド", "ENG", [-7.5, -1.0, 59.0, 53.5], 18, 2, 3, { oil: 3, steel: 5, aluminum: 2 }],
+    ["eu_uk_s", "イングランド・ロンドン", "ENG", [-5.8, 1.8, 53.5, 50.0], 37, 3, 4, { oil: 5, steel: 7, aluminum: 4 }],
+    ["eu_fra_n", "フランス北部・パリ", "FRA", [-4.8, 5.5, 51.0, 46.8], 26, 3, 2, { oil: 1, steel: 6, aluminum: 4 }],
+    ["eu_fra_als", "アルザス・ロレーヌ", "FRA", [5.5, 8.2, 49.6, 47.4], 12, 2, 0, { steel: 12, aluminum: 2 }],
+    ["eu_fra_s", "フランス南部・マルセイユ", "FRA", [-1.8, 7.6, 46.8, 41.3], 21, 2, 2, { oil: 1, steel: 5, aluminum: 10 }],
+    ["eu_spr_n", "スペイン北部・マドリード", "SPR", [-9.3, 3.3, 43.8, 39.8], 13, 1, 1, { steel: 8, aluminum: 2 }],
+    ["eu_spr_s", "スペイン南部・アンダルシア", "SPR", [-7.5, 0.8, 39.8, 36.0], 9, 1, 1, { steel: 4, aluminum: 2 }],
+    ["eu_por", "ポルトガル", "POR", [-9.5, -6.2, 42.1, 36.9], 12, 1, 1, { steel: 4, aluminum: 2, rubber: 2 }],
+    ["eu_hol", "オランダ本土", "HOL", [3.3, 7.2, 53.6, 51.3], 14, 1, 2, { steel: 2, aluminum: 2 }],
+    ["eu_bel", "ベルギー・ルクセンブルク", "BEL", [2.5, 6.5, 51.5, 49.4], 26, 3, 1, { steel: 16, aluminum: 2 }],
+    ["eu_swi", "スイス", "SWI", [5.9, 10.5, 47.8, 45.8], 18, 2, 0, { steel: 4, aluminum: 8 }],
+    ["eu_den", "デンマーク本土", "DEN", [8.0, 12.8, 57.8, 54.5], 16, 1, 2, { steel: 4, aluminum: 2 }],
+    ["eu_ice", "デンマーク領グリーンランド・アイスランド", "DEN", [-55.0, -13.0, 82.0, 60.0], 2, 0, 0, { aluminum: 4 }],
+    ["eu_ger_w", "ドイツ西部・ラインラント・ルール", "GER", [5.9, 10.5, 55.0, 47.5], 32, 4, 2, { oil: 2, steel: 16, aluminum: 8 }],
+    ["eu_ger_e", "ドイツ東部・ベルリン・シュレージエン", "GER", [10.5, 17.8, 54.8, 49.8], 25, 3, 1, { oil: 2, steel: 10, aluminum: 6 }],
+    ["eu_ger_ost", "ドイツ領東プロイセン", "GER", [18.8, 22.9, 55.3, 53.2], 8, 1, 1, { steel: 2 }],
+    ["eu_aus", "オーストリア・ウィーン", "AUS", [9.5, 17.1, 49.0, 46.4], 18, 2, 0, { oil: 2, steel: 8, aluminum: 4 }],
+    ["eu_ita_n", "イタリア北部・ミラノ", "ITA", [6.6, 11.5, 46.6, 43.2], 20, 2, 1, { steel: 6, aluminum: 5 }],
+    ["eu_ita_tyr", "南チロル・トリエステ", "ITA", [10.4, 14.2, 47.1, 45.4], 6, 1, 1, { steel: 3, aluminum: 2 }],
+    ["eu_ita_s", "イタリア中南部・ローマ・シチリア", "ITA", [11.5, 18.5, 43.2, 36.6], 14, 1, 3, { steel: 4, aluminum: 4 }],
+    ["eu_nor", "ノルウェー", "NOR", [4.5, 29.0, 71.2, 58.0], 14, 1, 2, { steel: 8, aluminum: 12 }],
+    ["eu_swe", "スウェーデン", "SWE", [11.0, 24.2, 69.0, 55.3], 22, 2, 2, { steel: 24, aluminum: 4 }],
+    ["eu_fin", "フィンランド・ヘルシンキ", "FIN", [20.5, 28.5, 70.0, 59.8], 10, 1, 1, { steel: 4, aluminum: 2 }],
+    ["eu_fin_kar", "フィンランド・カレリア地峡", "FIN", [28.0, 33.0, 64.5, 60.1], 4, 0, 0, { steel: 2 }],
+    ["eu_est", "エストニア", "EST", [21.5, 28.2, 59.7, 57.5], 8, 1, 0, { oil: 2, steel: 2 }],
+    ["eu_lat", "ラトビア", "LAT", [21.0, 28.2, 57.5, 55.7], 9, 1, 0, { steel: 2 }],
+    ["eu_lit", "リトアニア", "LIT", [21.0, 26.8, 56.4, 53.9], 9, 1, 0, { steel: 2 }],
+    ["eu_pol_w", "ポーランド西部・回廊・ワルシャワ", "POL", [16.5, 23.0, 54.6, 49.2], 18, 2, 1, { oil: 1, steel: 10, aluminum: 2 }],
+    ["eu_pol_kresy", "ポーランド東部（ヴィルノ・リヴォフ）", "POL", [23.0, 28.5, 55.8, 48.0], 8, 1, 0, { oil: 4, steel: 4 }],
+    ["eu_cze_sud", "ボヘミア・モラヴィア（プラハ）", "CZE", [12.1, 17.5, 51.0, 48.6], 18, 3, 0, { steel: 10, aluminum: 4 }],
+    ["eu_cze_slo", "スロバキア", "CZE", [17.0, 22.6, 49.6, 47.8], 10, 1, 0, { steel: 4 }],
+    ["eu_hun", "ハンガリー", "HUN", [16.1, 22.9, 48.6, 45.7], 16, 2, 0, { oil: 2, steel: 6, aluminum: 12 }],
+    ["eu_rom", "ルーマニア・プロイェシュティ油田", "ROM", [20.3, 27.5, 48.3, 43.6], 14, 2, 1, { oil: 18, steel: 6, aluminum: 2 }],
+    ["eu_rom_bes", "ルーマニア・ベッサラビア", "ROM", [27.5, 30.5, 48.5, 45.2], 4, 0, 0, { oil: 2 }],
+    ["eu_yug", "ユーゴスラビア王国", "YUG", [13.5, 23.0, 46.9, 40.8], 16, 1, 1, { steel: 8, aluminum: 8 }],
+    ["eu_bul", "ブルガリア王国", "BUL", [22.3, 28.6, 44.2, 41.2], 12, 1, 0, { steel: 4, aluminum: 2 }],
+    ["eu_alb", "アルバニア王国", "ALB", [19.3, 21.1, 42.6, 39.6], 6, 0, 0, { oil: 4 }],
+    ["eu_gre", "ギリシャ王国", "GRE", [19.4, 26.6, 41.7, 35.0], 12, 1, 1, { steel: 4, aluminum: 6 }],
+    /* === 1936年 植民地・国境正確化 ＆ 135地域細分化パッチ（3/4） === */
+    // 中東・アフリカ（1936年 植民地境界）
+    ["me_tur", "トルコ共和国", "TUR", [26.0, 44.8, 42.1, 36.0], 16, 1, 1, { oil: 2, steel: 8, aluminum: 4 }],
+    ["me_syr", "仏委任統治シリア・レバノン", "FRA", [35.1, 42.4, 37.3, 32.3], 4, 0, 0, { oil: 2 }],
+    ["me_pal", "英委任統治パレスチナ・トランスヨルダン", "ENG", [34.2, 39.3, 33.3, 29.2], 4, 0, 1, { oil: 2 }],
+    ["me_iraq", "イラク王国", "IRQ", [38.8, 48.6, 37.4, 29.1], 10, 1, 0, { oil: 16 }],
+    ["me_iran", "イラン帝国・アフガニスタン", "PER", [44.0, 74.5, 39.8, 25.1], 12, 1, 0, { oil: 20, steel: 2 }],
+    ["me_saudi", "サウジアラビア・英保護領湾岸", "SAU", [34.5, 59.8, 32.2, 12.5], 8, 0, 0, { oil: 16 }],
+    ["af_egypt", "エジプト王国・スエズ運河", "EGY", [25.0, 35.9, 31.7, 22.0], 12, 1, 1, { oil: 4, steel: 2 }],
+    ["af_sud", "英埃領スーダン", "ENG", [21.8, 38.6, 22.0, 3.5], 4, 0, 0, { steel: 2 }],
+    ["af_libya", "イタリア領リビア", "ITA", [9.4, 25.2, 33.2, 19.5], 4, 0, 0, { oil: 2 }],
+    ["af_tun", "仏領チュニジア", "FRA", [7.5, 11.6, 37.4, 30.2], 4, 0, 1, { steel: 2 }],
+    ["af_mor_w", "仏領・西領モロッコ", "FRA", [-17.1, -1.0, 35.9, 21.3], 5, 0, 1, { steel: 4, aluminum: 2 }],
+    ["af_alg", "仏領アルジェリア", "FRA", [-8.7, 9.5, 37.1, 19.0], 6, 0, 1, { oil: 2, steel: 4 }],
+    ["af_fwa", "仏領西アフリカ", "FRA", [-17.5, 16.0, 25.0, 4.3], 4, 0, 0, { aluminum: 2, rubber: 2 }],
+    ["af_nga", "英領西アフリカ（ナイジェリア・黄金海岸）", "ENG", [-13.5, 14.5, 14.0, 4.2], 6, 0, 0, { oil: 4, rubber: 6 }],
+    ["af_liberia", "リベリア共和国", "LIB", [-11.5, -7.3, 8.6, 4.3], 5, 0, 0, { steel: 2, rubber: 8 }],
+    ["af_congo", "ベルギー領コンゴ・仏領赤道アフリカ", "BEL", [9.0, 31.3, 13.0, -13.5], 4, 0, 0, { steel: 4, aluminum: 2, rubber: 8 }],
+    ["af_ita_ea", "イタリア領エリトリア・ソマリア", "ITA", [36.5, 51.4, 18.0, -1.6], 3, 0, 0, {}],
+    ["af_eth", "エチオピア帝国", "ETH", [33.0, 48.0, 14.9, 3.4], 6, 0, 0, { steel: 2, rubber: 2 }],
+    ["af_ken", "英領ケニア・ウガンダ", "ENG", [29.5, 41.9, 5.0, -4.7], 4, 0, 1, { rubber: 2 }],
+    ["af_bea", "英委任統治タンガニーカ", "ENG", [29.0, 40.5, -1.0, -11.7], 4, 0, 0, { steel: 2 }],
+    ["af_ang", "ポルトガル領アンゴラ", "POR", [11.7, 24.1, -4.4, -18.0], 4, 0, 0, { oil: 2, steel: 2 }],
+    ["af_rho", "英領ローデシア・ニアサランド", "ENG", [22.0, 35.9, -8.2, -22.4], 8, 1, 0, { steel: 8, aluminum: 4 }],
+    ["af_moz", "ポルトガル領モザンビーク", "POR", [30.2, 40.8, -10.5, -26.9], 4, 0, 1, { steel: 2 }],
+    ["af_mad", "仏領マダガスカル", "FRA", [43.2, 50.5, -12.0, -25.6], 3, 0, 0, { steel: 2 }],
+    ["af_swa", "南アフリカ委任統治領（南西アフリカ）", "SAF", [11.7, 21.0, -17.0, -28.9], 4, 0, 0, { steel: 4 }],
+    ["af_saf", "南アフリカ連邦", "SAF", [16.4, 33.0, -22.0, -34.9], 14, 2, 1, { steel: 10, aluminum: 4 }],
+
+    // 北米・中米・南米
+    ["us_alaska", "米領アラスカ", "USA", [-168.0, -130.0, 71.0, 54.0], 4, 0, 0, { oil: 4, steel: 2 }],
+    ["ca_west", "カナダ西部", "CAN", [-141.0, -95.0, 70.0, 49.0], 10, 1, 1, { oil: 3, steel: 6, aluminum: 6 }],
+    ["ca_east", "カナダ東部・オタワ", "CAN", [-95.0, -55.0, 65.0, 42.0], 18, 2, 1, { oil: 1, steel: 10, aluminum: 12 }],
+    ["us_west", "アメリカ西海岸・カリフォルニア", "USA", [-125.0, -112.0, 49.0, 32.0], 20, 2, 3, { oil: 12, steel: 6, aluminum: 8, rubber: 1 }],
+    ["us_plains", "アメリカ大平原・ロッキー", "USA", [-112.0, -94.0, 49.0, 37.0], 10, 1, 0, { oil: 6, steel: 6 }],
+    ["us_mid", "アメリカ中西部・五大湖工業地帯", "USA", [-94.0, -80.5, 49.0, 37.0], 24, 3, 0, { oil: 4, steel: 15, aluminum: 8, rubber: 1 }],
+    ["us_texas", "テキサス・メキシコ湾岸", "USA", [-112.0, -91.5, 37.0, 25.5], 12, 1, 1, { oil: 20, steel: 4, aluminum: 4, rubber: 1 }],
+    ["us_south", "アメリカ南部・フロリダ", "USA", [-91.5, -75.5, 37.0, 24.5], 14, 2, 2, { oil: 4, steel: 5, aluminum: 4 }],
+    ["us_east", "アメリカ東海岸・ワシントン・NY", "USA", [-80.5, -66.5, 47.5, 37.0], 27, 2, 2, { oil: 2, steel: 8, aluminum: 4, rubber: 1 }],
+    ["mx_main", "メキシコ合衆国", "MEX", [-117.0, -86.7, 32.5, 14.5], 12, 1, 1, { oil: 16, steel: 6, aluminum: 2 }],
+    ["ca_mideast", "中米諸国（グアテマラ〜パナマ運河）", "MEX", [-92.2, -77.2, 17.8, 7.2], 4, 0, 1, { rubber: 2 }],
+    ["sa_guy", "英・蘭・仏領ギアナ", "ENG", [-61.4, -51.6, 8.6, 1.2], 3, 0, 0, { aluminum: 12 }],
+    ["sa_col", "コロンビア・ベネズエラ・エクアドル", "VEN", [-81.0, -59.8, 12.5, -5.0], 24, 2, 0, { oil: 36, steel: 8, rubber: 4 }],
+    ["sa_pru", "ペルー・ボリビア", "PRU", [-81.3, -57.5, 0.0, -22.9], 20, 1, 1, { oil: 10, steel: 16, aluminum: 4, rubber: 6 }],
+    ["sa_chl", "チリ共和国", "CHL", [-75.6, -66.4, -17.5, -55.9], 15, 1, 1, { steel: 16, aluminum: 4 }],
+    ["sa_bra_n", "ブラジル北部・アマゾン", "BRA", [-73.9, -34.8, 5.2, -14.0], 6, 0, 0, { oil: 1, steel: 4, aluminum: 2, rubber: 14 }],
+    ["sa_bra_s", "ブラジル南部・リオデジャネイロ", "BRA", [-57.6, -38.0, -14.0, -33.7], 14, 1, 1, { oil: 1, steel: 8, aluminum: 2, rubber: 2 }],
+    ["sa_arg", "アルゼンチン・ウルグアイ・パラグアイ", "ARG", [-73.5, -53.6, -19.0, -55.1], 18, 1, 1, { oil: 6, steel: 6, aluminum: 2 }],
+
+    // 太平洋・カリブ海 戦略島嶼（15拠点）
+    ["ph_luzon", "米領ルソン・マニラ", "USA", [121.0, 15.2], 3, 0, 1, { oil: 1, steel: 1, aluminum: 1, rubber: 2 }, true],
+    ["ph_mindanao", "米領ミンダナオ", "USA", [125.5, 7.5], 2, 0, 0, { oil: 1, steel: 1, aluminum: 1, rubber: 2 }, true],
+    ["pac_iwo", "小笠原・硫黄島", "JAP", [141.3, 24.8], 0, 0, 0, {}, true],
+    ["pac_saipan", "サイパン・マリアナ諸島", "JAP", [145.7, 15.2], 0, 0, 0, {}, true],
+    ["pac_guam", "米領グアム", "USA", [144.8, 13.4], 0, 0, 0, {}, true],
+    ["pac_palau", "パラオ諸島", "JAP", [134.5, 7.5], 0, 0, 0, {}, true],
+    ["pac_truk", "トラック泊地（カロリン諸島）", "JAP", [151.8, 7.4], 0, 0, 0, {}, true],
+    ["pac_marshall", "マーシャル・クェゼリン", "JAP", [167.5, 8.7], 0, 0, 0, {}, true],
+    ["pac_wake", "米領ウェーク島", "USA", [166.6, 19.3], 0, 0, 0, {}, true],
+    ["pac_midway", "米領ミッドウェー島", "USA", [-177.4, 28.2], 0, 0, 0, {}, true],
+    ["pac_hawaii", "米領ハワイ・真珠湾", "USA", [-157.8, 21.3], 4, 1, 2, { oil: 2 }, true],
+    ["pac_rabaul", "豪委任統治ラバウル", "AST", [152.2, -4.2], 0, 0, 0, {}, true],
+    ["pac_guadal", "英領ソロモン・ガダルカナル", "ENG", [160.2, -9.6], 0, 0, 0, {}, true],
+    ["pac_moresby", "豪領ポートモレスビー", "AST", [147.2, -9.4], 0, 0, 0, {}, true],
+    ["sa_cub", "キューバ・カリブ諸島", "CUB", [-79.5, 22.0], 11, 1, 0, { steel: 6, aluminum: 2 }, true]
+  ];
+
+
+  /* === 1936年 植民地・国境正確化 ＆ 135地域細分化パッチ（4-A/4） === */
+  const EXTRA_SEA_LANES = [
+    ["jp_sakhalin_s", "jp_hokkaido"], ["jp_sakhalin_s", "sov_fe"],
+    ["eu_ice", "eu_nor"], ["eu_ice", "eu_uk_n"], ["eu_ice", "ca_east"],
+    ["af_tun", "eu_ita_s"], ["af_mor_w", "eu_spr_s"],
+    ["af_mad", "af_moz"], ["sea_png", "pac_rabaul"], ["sea_png", "pac_moresby"],
+    ["in_south", "sea_burma"], ["us_south", "sa_cub"], ["ca_mideast", "sa_col"]
+  ];
+
+  function rebuild135Provinces() {
+    const map = {};
+    const boxes = {};
+    PROVINCES_1936.forEach(item => {
+      const [id, name, owner, coords, ind, mil, dock, res, isIsland] = item;
+      if (isIsland) {
+        const pt = pointFromLonLat(coords[0], coords[1]);
+        map[id] = {
+          name, owner, core: owner, kind: "island",
+          lon: coords[0], lat: coords[1], cx: pt.cx, cy: pt.cy, pts: pt.pts,
+          ind, mil, dock,
+          res: Object.assign({ oil: 0, steel: 0, aluminum: 0, rubber: 0 }, res),
+          adj: []
+        };
+      } else {
+        boxes[id] = coords;
+        map[id] = {
+          name, owner, core: owner,
+          pts: rectFromLonLat(coords[0], coords[1], coords[2], coords[3]),
+          ind, mil, dock,
+          res: Object.assign({ oil: 0, steel: 0, aluminum: 0, rubber: 0 }, res),
+          adj: []
+        };
+      }
+    });
+
+    const landIds = Object.keys(boxes);
+    for (let i = 0; i < landIds.length; i++) {
+      for (let j = i + 1; j < landIds.length; j++) {
+        const aId = landIds[i], bId = landIds[j];
+        const a = boxes[aId], b = boxes[bId];
+        const xOverlap = Math.min(a[1], b[1]) - Math.max(a[0], b[0]);
+        const yOverlap = Math.min(a[2], b[2]) - Math.max(a[3], b[3]);
+        if ((xOverlap >= -0.6 && yOverlap > 0.4) || (yOverlap >= -0.6 && xOverlap > 0.4)) {
+          map[aId].adj.push(bId);
+          map[bId].adj.push(aId);
+        }
+      }
+    }
+
+    [...SEA_LANES, ...EXTRA_SEA_LANES].forEach(([a, b]) => {
+      if (map[a] && map[b]) {
+        if (!map[a].adj.includes(b)) map[a].adj.push(b);
+        if (!map[b].adj.includes(a)) map[b].adj.push(a);
+      }
+    });
+    return map;
+  }
+
+  getProvCenter = function(p) {
+    if (typeof p.lon === "number" && typeof p.lat === "number") return lonLatToSvg(p.lon, p.lat);
+    const pairs = (p.pts || "").trim().split(/\s+/).filter(Boolean).map(s => s.split(",").map(Number));
+    if (!pairs.length) return;
+    const sum = pairs.reduce((acc, [x, y]) => [acc[0] + x, acc[1] + y], [0, 0]);
+    return [Math.round(sum[0] / pairs.length), Math.round(sum[1] / pairs.length)];
+  };
+
+  ensureWorldCoastline = function() {
+    if (worldLandPathD || worldCoastPromise || typeof topojson === "undefined") return worldCoastPromise;
+    worldCoastPromise = fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+      .then(r => r.json())
+      .then(topo => {
+        const land = topojson.feature(topo, topo.objects.land);
+        const geoms = land.type === "FeatureCollection" ? land.features.map(f => f.geometry) : [land.geometry];
+        worldLandPathD = geoms.flatMap(g =>
+          g.type === "Polygon" ? g.coordinates.map(ringToPath) :
+          g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p.map(ringToPath)) : []
+        ).join(" ");
+        if (gameState.selectedPage === "map") renderWorld1936Map();
+      })
+      .catch(() => {});
+    return worldCoastPromise;
+  };
+  /* === 1936年 植民地・国境正確化 ＆ 135地域細分化パッチ（4-B①） === */
+  renderWorld1936Map = function() {
+    const container = document.getElementById("world-map");
+    if (!container) return;
+    const st = getWarState();
+    ensureWorldCoastline();
+    container.textContent = "";
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "map-toolbar";
+    const modeWrap = document.createElement("div");
+    modeWrap.style.cssText = "display:flex; gap:4px; align-items:center; flex-wrap:wrap;";
+    const polBtn = document.createElement("button");
+    polBtn.className = mapViewMode === "political" ? "action gold" : "action secondary";
+    polBtn.style.cssText = "padding:4px 9px; font-size:12px;";
+    polBtn.textContent = "🏳️ 1936年 領土・植民地";
+    polBtn.onclick = () => setMapViewMode("political");
+
+    const resBtn = document.createElement("button");
+    resBtn.className = mapViewMode === "resource" ? "action gold" : "action secondary";
+    resBtn.style.cssText = "padding:4px 9px; font-size:12px;";
+    resBtn.textContent = "🛢️ 資源・工業マップ";
+    resBtn.onclick = () => setMapViewMode("resource");
+    modeWrap.appendChild(polBtn);
+    modeWrap.appendChild(resBtn);
+
+    const btnWrap = document.createElement("div");
+    [["＋ 拡大", () => zoomMap(0.6)], ["－ 縮小", () => zoomMap(-0.6)], ["リセット", () => resetMap()]].forEach(([label, fn]) => {
+      const b = document.createElement("button");
+      b.className = "action secondary";
+      b.style.cssText = "padding:4px 8px; margin-left:4px; font-size:12px;";
+      b.textContent = label;
+      b.onclick = fn;
+      btnWrap.appendChild(b);
+    });
+    toolbar.appendChild(modeWrap);
+    toolbar.appendChild(btnWrap);
+    container.appendChild(toolbar);
+
+    const viewport = document.createElement("div");
+    viewport.className = "map-viewport";
+    viewport.id = "mapViewport";
+    const canvas = document.createElement("div");
+    canvas.className = "map-canvas";
+    canvas.id = "mapCanvas";
+    canvas.style.transform = "translate(" + mapX + "px, " + mapY + "px) scale(" + mapScale + ")";
+
+    const svgNS = "http://" + "www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", "world-svg");
+    svg.setAttribute("viewBox", "0 0 1000 470");
+
+    const defs = document.createElementNS(svgNS, "defs");
+    const grad = document.createElementNS(svgNS, "radialGradient");
+    grad.setAttribute("id", "oceanGrad");
+    grad.setAttribute("cx", "50%"); grad.setAttribute("cy", "45%"); grad.setAttribute("r", "70%");
+    const s1 = document.createElementNS(svgNS, "stop"); s1.setAttribute("offset", "0%"); s1.setAttribute("stop-color", "#193b57");
+    const s2 = document.createElementNS(svgNS, "stop"); s2.setAttribute("offset", "100%"); s2.setAttribute("stop-color", "#0d2133");
+    grad.appendChild(s1); grad.appendChild(s2);
+    defs.appendChild(grad);
+
+    const pat = document.createElementNS(svgNS, "pattern");
+    pat.setAttribute("id", "occupiedHatch"); pat.setAttribute("width", "8"); pat.setAttribute("height", "8");
+    pat.setAttribute("patternTransform", "rotate(45 0 0)"); pat.setAttribute("patternUnits", "userSpaceOnUse");
+    const pLine = document.createElementNS(svgNS, "line");
+    pLine.setAttribute("x1", "0"); pLine.setAttribute("y1", "0"); pLine.setAttribute("x2", "0"); pLine.setAttribute("y2", "8");
+    pLine.setAttribute("stroke", "#ffd166"); pLine.setAttribute("stroke-width", "2.5"); pLine.setAttribute("opacity", "0.8");
+    pat.appendChild(pLine);
+    defs.appendChild(pat);
+
+    if (worldLandPathD) {
+      const clip = document.createElementNS(svgNS, "clipPath");
+      clip.setAttribute("id", "landMask");
+      const cPath = document.createElementNS(svgNS, "path");
+      cPath.setAttribute("d", worldLandPathD);
+      clip.appendChild(cPath);
+      defs.appendChild(clip);
+    }
+    svg.appendChild(defs);
+
+    const bgRect = document.createElementNS(svgNS, "rect");
+    bgRect.setAttribute("width", "1000"); bgRect.setAttribute("height", "470"); bgRect.setAttribute("fill", "url(#oceanGrad)");
+    svg.appendChild(bgRect);
+
+    const seaG = document.createElementNS(svgNS, "g");
+    seaG.setAttribute("pointer-events", "none");
+    (typeof SEA_NAME_LABELS !== "undefined" ? SEA_NAME_LABELS : []).forEach(s => {
+      const [cx, cy] = lonLatToSvg(s.lon, s.lat);
+      const txt = document.createElementNS(svgNS, "text");
+      txt.setAttribute("x", cx); txt.setAttribute("y", cy);
+      txt.setAttribute("text-anchor", "middle"); txt.setAttribute("fill", "#8ecae6");
+      txt.setAttribute("opacity", "0.35"); txt.setAttribute("font-size", s.size);
+      if (s.rot) txt.setAttribute("transform", "rotate(" + s.rot + " " + cx + " " + cy + ")");
+      txt.textContent = s.name;
+      seaG.appendChild(txt);
+    });
+    svg.appendChild(seaG);
+
+    const landG = document.createElementNS(svgNS, "g");
+    if (worldLandPathD) {
+      landG.setAttribute("clip-path", "url(#landMask)");
+      const baseLand = document.createElementNS(svgNS, "path");
+      baseLand.setAttribute("d", worldLandPathD);
+      baseLand.setAttribute("fill", "#263849");
+      landG.appendChild(baseLand);
+    }
+    /* === 1936年 植民地・国境正確化 ＆ 135地域細分化パッチ（4-B②） === */
+    const routeG = document.createElementNS(svgNS, "g");
+    routeG.setAttribute("stroke", "#8ecae6"); routeG.setAttribute("stroke-width", "0.8");
+    routeG.setAttribute("stroke-dasharray", "3,3"); routeG.setAttribute("opacity", "0.5"); routeG.setAttribute("pointer-events", "none");
+    const islandG = document.createElementNS(svgNS, "g");
+    const drawnLinks = new Set();
+
+    for (const [id, p] of Object.entries(st.provinces)) {
+      const fillColor = mapViewMode === "resource" ? getResourceModeColor(p) : (countries[p.owner] ? countries[p.owner].color : "#555");
+      const isOccupied = p.owner !== p.core;
+      const isSelected = selectedProvId === id;
+      const isBattle = st.activeBattles.some(b => b.targetProvId === id);
+
+      if (p.kind === "island") {
+        const [cx, cy] = getProvCenter(p);
+        const g = document.createElementNS(svgNS, "g");
+        g.style.cursor = "pointer";
+        g.onclick = () => selectProvince(id);
+        const hit = document.createElementNS(svgNS, "circle");
+        hit.setAttribute("cx", cx); hit.setAttribute("cy", cy); hit.setAttribute("r", "11"); hit.setAttribute("fill", "transparent");
+        const dot = document.createElementNS(svgNS, "circle");
+        dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); dot.setAttribute("r", "4.3");
+        dot.setAttribute("fill", fillColor);
+        dot.setAttribute("stroke", isBattle ? "#ff4d6d" : isSelected ? "#ffd166" : "#0b151e");
+        dot.setAttribute("stroke-width", isBattle || isSelected ? "2.2" : "1.1");
+        g.appendChild(hit); g.appendChild(dot);
+        islandG.appendChild(g);
+      } else {
+        const poly = document.createElementNS(svgNS, "polygon");
+        poly.setAttribute("points", p.pts);
+        poly.setAttribute("fill", fillColor);
+        poly.setAttribute("fill-opacity", isSelected || isBattle ? "0.98" : "0.88");
+        poly.setAttribute("stroke", isBattle ? "#ff4d6d" : isSelected ? "#ffd166" : "rgba(10, 18, 26, 0.7)");
+        poly.setAttribute("stroke-width", isBattle ? "2.0" : isSelected ? "1.6" : "0.55");
+        poly.style.cursor = "pointer";
+        poly.onclick = () => selectProvince(id);
+        landG.appendChild(poly);
+
+        if (isOccupied && mapViewMode === "political") {
+          const hatch = document.createElementNS(svgNS, "polygon");
+          hatch.setAttribute("points", p.pts);
+          hatch.setAttribute("fill", "url(#occupiedHatch)");
+          hatch.setAttribute("pointer-events", "none");
+          landG.appendChild(hatch);
+        }
+      }
+
+      (p.adj || []).forEach(adjId => {
+        const q = st.provinces[adjId];
+        if (!q || (p.kind !== "island" && q.kind !== "island")) return;
+        const key = id < adjId ? id + "|" + adjId : adjId + "|" + id;
+        if (drawnLinks.has(key)) return;
+        drawnLinks.add(key);
+        const [x1, y1] = getProvCenter(p);
+        const [x2, y2] = getProvCenter(q);
+        if (Math.abs(x1 - x2) <= 500) {
+          const l = document.createElementNS(svgNS, "line");
+          l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+          routeG.appendChild(l);
+        }
+      });
+    }
+    svg.appendChild(landG);
+
+    if (worldLandPathD) {
+      const coast = document.createElementNS(svgNS, "path");
+      coast.setAttribute("d", worldLandPathD); coast.setAttribute("fill", "none");
+      coast.setAttribute("stroke", "#08121a"); coast.setAttribute("stroke-width", "1.0"); coast.setAttribute("pointer-events", "none");
+      svg.appendChild(coast);
+    }
+    svg.appendChild(routeG);
+    svg.appendChild(islandG);
+
+    const hubG = document.createElementNS(svgNS, "g");
+    hubG.setAttribute("pointer-events", "none");
+    (typeof STRATEGIC_HUBS !== "undefined" ? STRATEGIC_HUBS : []).forEach(h => {
+      const p = st.provinces[h.id];
+      if (!p) return;
+      const [cx, cy] = getProvCenter(p);
+      const dot = document.createElementNS(svgNS, "circle");
+      dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); dot.setAttribute("r", "2.2");
+      dot.setAttribute("fill", "#ffd166"); dot.setAttribute("stroke", "#0b151e"); dot.setAttribute("stroke-width", "0.7");
+      const txt = document.createElementNS(svgNS, "text");
+      txt.setAttribute("x", cx + 3.5); txt.setAttribute("y", cy + 2.5);
+      txt.setAttribute("fill", "#f8f9fa"); txt.setAttribute("font-size", "6.8"); txt.setAttribute("font-weight", "bold");
+      txt.style.textShadow = "1px 1px 2px #000";
+      txt.textContent = h.icon + h.label;
+      hubG.appendChild(dot); hubG.appendChild(txt);
+    });
+    svg.appendChild(hubG);
+
+    canvas.appendChild(svg);
+    viewport.appendChild(canvas);
+    container.appendChild(viewport);
+
+    const infoBox = document.createElement("div");
+    infoBox.id = "world1936-info";
+    container.appendChild(infoBox);
+
+    setupMapDrag();
+    showProvinceDetail(selectedProvId);
+    renderWorldCountriesTable();
+  };
+
+  gameState.provinces = rebuild135Provinces();
+  worldLandPathD = null;
+  worldCoastPromise = null;
+  recalculateTerritoryBonuses();
+  ensureWorldCoastline();
+  if (gameState.selectedPage === "map") renderWorld1936Map();
+  updateUI();
+})();
 
 </script>
 </body>
