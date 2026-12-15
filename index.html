@@ -4840,6 +4840,14 @@ getProvCenter = function(p) {
   if (gameState.selectedPage === "map") renderWorld1936Map();
   updateUI();
 })();
+  gameState.provinces = rebuild135Provinces();
+  worldLandPathD = null;
+  worldCoastPromise = null;
+  recalculateTerritoryBonuses();
+  ensureWorldCoastline();
+  if (gameState.selectedPage === "map") renderWorld1936Map();
+  updateUI();
+})();
 
 </script>
 </body>
