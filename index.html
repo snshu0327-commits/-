@@ -4842,6 +4842,46 @@ getProvCenter = function(p) {
     /* === 1936年 高精細・鮮明マップ描画オーバーライド === */
   let realCountryPolys = [];
 
+  const NAME_1936_MAP = {
+    "Japan": "JAP", "Korea": "JAP", "North Korea": "JAP", "South Korea": "JAP", "Taiwan": "JAP",
+    "China": "CHI", "Mongolia": "SOV", "Thailand": "SIA", "Philippines": "USA", "Indonesia": "HOL",
+    "Brunei": "ENG", "Timor-Leste": "POR", "Australia": "AST", "Papua New Guinea": "AST", "New Zealand": "NZL",
+    "Solomon Is.": "ENG", "Fiji": "ENG", "Vanuatu": "ENG", "New Caledonia": "FRA", "Fr. Polynesia": "FRA",
+    "India": "ENG", "Pakistan": "ENG", "Bangladesh": "ENG", "Sri Lanka": "ENG", "Myanmar": "ENG",
+    "Nepal": "ENG", "Bhutan": "ENG", "Afghanistan": "ENG", "Malaysia": "ENG",
+    "Vietnam": "FRA", "Laos": "FRA", "Cambodia": "FRA",
+    "United Kingdom": "ENG", "Ireland": "IRE", "France": "FRA", "Germany": "GER", "Italy": "ITA",
+    "Spain": "SPR", "Portugal": "POR", "Netherlands": "HOL", "Belgium": "BEL", "Luxembourg": "BEL",
+    "Switzerland": "SWI", "Austria": "AUS", "Poland": "POL", "Czechia": "CZE", "Slovakia": "CZE",
+    "Hungary": "HUN", "Romania": "ROM", "Bulgaria": "BUL", "Greece": "GRE", "Albania": "ALB",
+    "Serbia": "YUG", "Croatia": "YUG", "Slovenia": "YUG", "Bosnia and Herz.": "YUG", "Montenegro": "YUG", "North Macedonia": "YUG",
+    "Norway": "NOR", "Sweden": "SWE", "Finland": "FIN", "Denmark": "DEN", "Greenland": "DEN", "Iceland": "DEN",
+    "Estonia": "EST", "Latvia": "LAT", "Lithuania": "LIT",
+    "Russia": "SOV", "Ukraine": "SOV", "Belarus": "SOV", "Kazakhstan": "SOV", "Uzbekistan": "SOV",
+    "Turkmenistan": "SOV", "Kyrgyzstan": "SOV", "Tajikistan": "SOV", "Georgia": "SOV", "Armenia": "SOV",
+    "Azerbaijan": "SOV", "Moldova": "SOV",
+    "Turkey": "TUR", "Iran": "PER", "Iraq": "IRQ", "Syria": "FRA", "Lebanon": "FRA",
+    "Jordan": "ENG", "Israel": "ENG", "Palestine": "ENG", "Saudi Arabia": "SAU", "Yemen": "ENG",
+    "Oman": "ENG", "United Arab Emirates": "ENG", "Kuwait": "ENG", "Qatar": "ENG",
+    "Egypt": "EGY", "Sudan": "ENG", "S. Sudan": "ENG", "Libya": "ITA", "Tunisia": "FRA",
+    "Algeria": "FRA", "Morocco": "FRA", "W. Sahara": "SPR", "Mauritania": "FRA", "Mali": "FRA",
+    "Niger": "FRA", "Chad": "FRA", "Senegal": "FRA", "Guinea": "FRA", "Côte d'Ivoire": "FRA",
+    "Burkina Faso": "FRA", "Benin": "FRA", "Togo": "FRA", "Cameroon": "FRA", "Central African Rep.": "FRA",
+    "Congo": "FRA", "Gabon": "FRA", "Madagascar": "FRA", "Djibouti": "FRA",
+    "Dem. Rep. Congo": "BEL", "Rwanda": "BEL", "Burundi": "BEL",
+    "Nigeria": "ENG", "Ghana": "ENG", "Sierra Leone": "ENG", "Gambia": "ENG", "Kenya": "ENG",
+    "Uganda": "ENG", "Tanzania": "ENG", "Zambia": "ENG", "Zimbabwe": "ENG", "Malawi": "ENG",
+    "Botswana": "ENG", "Lesotho": "ENG", "eSwatini": "ENG",
+    "South Africa": "SAF", "Namibia": "SAF", "Ethiopia": "ETH", "Eritrea": "ITA", "Somalia": "ITA",
+    "Angola": "POR", "Mozambique": "POR", "Guinea-Bissau": "POR", "Eq. Guinea": "SPR", "Liberia": "LIB",
+    "United States of America": "USA", "Canada": "CAN", "Mexico": "MEX", "Cuba": "CUB",
+    "Haiti": "CUB", "Dominican Rep.": "CUB", "Jamaica": "ENG", "Bahamas": "ENG", "Belize": "ENG",
+    "Guatemala": "MEX", "Honduras": "MEX", "El Salvador": "MEX", "Nicaragua": "MEX", "Costa Rica": "MEX", "Panama": "MEX",
+    "Colombia": "VEN", "Venezuela": "VEN", "Guyana": "ENG", "Suriname": "HOL", "Ecuador": "PRU",
+    "Peru": "PRU", "Bolivia": "PRU", "Chile": "CHL", "Brazil": "BRA", "Argentina": "ARG",
+    "Uruguay": "ARG", "Paraguay": "ARG"
+  };
+
   ensureWorldCoastline = function() {
     if (realCountryPolys.length > 0) return Promise.resolve();
     return fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
@@ -4857,9 +4897,10 @@ getProvCenter = function(p) {
         const fc = topojson.feature(topo, topo.objects.countries);
         realCountryPolys = fc.features.map(f => {
           const iso = String(f.id || "").padStart(3, "0");
+          const name = (f.properties && f.properties.name) || "";
           const g = f.geometry;
           const rings = g.type === "Polygon" ? g.coordinates : g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p) : [];
-          return { iso, d: rings.map(ringToPath).join(" ") };
+          return { iso, name, d: rings.map(ringToPath).join(" ") };
         });
         if (gameState.selectedPage === "map") renderWorld1936Map();
       });
@@ -4879,16 +4920,16 @@ getProvCenter = function(p) {
     const s1 = svg.querySelector("#oceanGrad stop[offset='0%']");
     const s2 = svg.querySelector("#oceanGrad stop[offset='100%']");
     if (s1 && s2) {
-      s1.setAttribute("stop-color", "#2b6cb0");
-      s2.setAttribute("stop-color", "#1a365d");
+      s1.setAttribute("stop-color", "#4a90e2");
+      s2.setAttribute("stop-color", "#245580");
     }
 
     // 2. 実際の国境線（50m高精細）を1936年の宗主国・独立国カラーで鮮明に描画
     const countryLayer = document.createElementNS(svgNS, "g");
     countryLayer.setAttribute("pointer-events", "none");
     realCountryPolys.forEach(c => {
-      const ownerCode = ISO_1936_MAP[c.iso];
-      const fill = (mapViewMode === "political" && ownerCode && countries[ownerCode]) ? countries[ownerCode].color : "#cbd5e1";
+      const ownerCode = ISO_1936_MAP[c.iso] || NAME_1936_MAP[c.name];
+      const fill = (mapViewMode === "political" && ownerCode && countries[ownerCode]) ? countries[ownerCode].color : "#e2e8f0";
       const path = document.createElementNS(svgNS, "path");
       path.setAttribute("d", c.d);
       path.setAttribute("fill", fill);
@@ -4919,7 +4960,7 @@ getProvCenter = function(p) {
         poly.setAttribute("stroke-width", "0.8");
       } else {
         poly.setAttribute("fill-opacity", "0");
-        poly.setAttribute("stroke", "rgba(255, 255, 255, 0.12)");
+        poly.setAttribute("stroke", "rgba(255, 255, 255, 0.15)");
         poly.setAttribute("stroke-width", "0.25");
       }
     });
