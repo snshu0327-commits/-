@@ -4839,7 +4839,7 @@ getProvCenter = function(p) {
   ensureWorldCoastline();
   if (gameState.selectedPage === "map") renderWorld1936Map();
   updateUI();
-    /* === 1936年 高精細・鮮明マップ描画オーバーライド === */
+  /* === 1936年 高精細・鮮明マップ描画オーバーライド === */
   let realCountryPolys = [];
 
   const NAME_1936_MAP = {
@@ -4880,6 +4880,19 @@ getProvCenter = function(p) {
     "Colombia": "VEN", "Venezuela": "VEN", "Guyana": "ENG", "Suriname": "HOL", "Ecuador": "PRU",
     "Peru": "PRU", "Bolivia": "PRU", "Chile": "CHL", "Brazil": "BRA", "Argentina": "ARG",
     "Uruguay": "ARG", "Paraguay": "ARG"
+  };
+
+  const FALLBACK_COLORS = {
+    JAP: "#e63946", ENG: "#f472b6", FRA: "#3b82f6", GER: "#64748b", ITA: "#22c55e",
+    SOV: "#b91c1c", USA: "#60a5fa", CHI: "#eab308", HOL: "#f97316", BEL: "#a855f7",
+    POR: "#10b981", SPR: "#f59e0b", AST: "#fb7185", NZL: "#38bdf8", CAN: "#f87171",
+    SAF: "#4ade80", POL: "#f43f5e", CZE: "#2dd4bf", HUN: "#fb923c", ROM: "#facc15",
+    YUG: "#818cf8", GRE: "#38bdf8", BUL: "#34d399", TUR: "#ef4444", PER: "#84cc16",
+    IRQ: "#a3e635", SAU: "#16a34a", EGY: "#fde047", ETH: "#eab308", LIB: "#94a3b8",
+    SWE: "#38bdf8", NOR: "#ef4444", FIN: "#e2e8f0", DEN: "#f87171", SWI: "#dc2626",
+    AUS: "#cbd5e1", IRE: "#4ade80", EST: "#60a5fa", LAT: "#b91c1c", LIT: "#eab308",
+    ALB: "#dc2626", SIA: "#a855f7", MEX: "#10b981", CUB: "#3b82f6", VEN: "#facc15",
+    PRU: "#f87171", CHL: "#ef4444", BRA: "#22c55e", ARG: "#38bdf8"
   };
 
   ensureWorldCoastline = function() {
@@ -4925,11 +4938,13 @@ getProvCenter = function(p) {
     }
 
     // 2. 実際の国境線（50m高精細）を1936年の宗主国・独立国カラーで鮮明に描画
+    const countryDict = (typeof gameState !== "undefined" && gameState.countries) ? gameState.countries : (typeof countries !== "undefined" ? countries : {});
     const countryLayer = document.createElementNS(svgNS, "g");
     countryLayer.setAttribute("pointer-events", "none");
     realCountryPolys.forEach(c => {
       const ownerCode = ISO_1936_MAP[c.iso] || NAME_1936_MAP[c.name];
-      const fill = (mapViewMode === "political" && ownerCode && countries[ownerCode]) ? countries[ownerCode].color : "#e2e8f0";
+      const cObj = ownerCode && countryDict[ownerCode];
+      const fill = (mapViewMode === "political" && ownerCode) ? ((cObj && cObj.color) || FALLBACK_COLORS[ownerCode] || "#e2e8f0") : "#e2e8f0";
       const path = document.createElementNS(svgNS, "path");
       path.setAttribute("d", c.d);
       path.setAttribute("fill", fill);
