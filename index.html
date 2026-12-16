@@ -4841,6 +4841,7 @@ getProvCenter = function(p) {
   updateUI();
   /* === 1936年 高精細・鮮明マップ描画オーバーライド === */
   let realCountryPolys = [];
+  let isFetching50m = false;
 
   const NAME_1936_MAP = {
     "Japan": "JAP", "Korea": "JAP", "North Korea": "JAP", "South Korea": "JAP", "Taiwan": "JAP",
@@ -4895,18 +4896,12 @@ getProvCenter = function(p) {
     PRU: "#f87171", CHL: "#ef4444", BRA: "#22c55e", ARG: "#38bdf8"
   };
 
-  ensureWorldCoastline = function() {
-    if (realCountryPolys.length > 0) return Promise.resolve();
-    return fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+  function loadAndDraw50m() {
+    if (realCountryPolys.length > 0 || isFetching50m) return;
+    isFetching50m = true;
+    fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
       .then(r => r.json())
       .then(topo => {
-        const land = topojson.feature(topo, topo.objects.land);
-        const geoms = land.type === "FeatureCollection" ? land.features.map(f => f.geometry) : [land.geometry];
-        worldLandPathD = geoms.flatMap(g =>
-          g.type === "Polygon" ? g.coordinates.map(ringToPath) :
-          g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p.map(ringToPath)) : []
-        ).join(" ");
-
         const fc = topojson.feature(topo, topo.objects.countries);
         realCountryPolys = fc.features.map(f => {
           const iso = String(f.id || "").padStart(3, "0");
@@ -4915,19 +4910,25 @@ getProvCenter = function(p) {
           const rings = g.type === "Polygon" ? g.coordinates : g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p) : [];
           return { iso, name, d: rings.map(ringToPath).join(" ") };
         });
-        if (gameState.selectedPage === "map") renderWorld1936Map();
-      });
-  };
+        isFetching50m = false;
+        renderWorld1936Map();
+      })
+      .catch(() => { isFetching50m = false; });
+  }
 
   const origRender135 = renderWorld1936Map;
   renderWorld1936Map = function() {
     origRender135.apply(this, arguments);
+    if (realCountryPolys.length === 0) {
+      loadAndDraw50m();
+      return;
+    }
     const svg = document.querySelector("#world-map svg.world-svg");
-    if (!svg || realCountryPolys.length === 0) return;
+    if (!svg) return;
 
     const svgNS = "http://" + "www.w3.org/2000/svg";
-    const landG = svg.querySelector("g[clip-path]");
-    if (!landG) return;
+    const oldLayer = svg.querySelector("#layer-1936-countries");
+    if (oldLayer) oldLayer.remove();
 
     // 1. 海の背景を明るく見やすいブルーに変更
     const s1 = svg.querySelector("#oceanGrad stop[offset='0%']");
@@ -4940,11 +4941,13 @@ getProvCenter = function(p) {
     // 2. 実際の国境線（50m高精細）を1936年の宗主国・独立国カラーで鮮明に描画
     const countryDict = (typeof gameState !== "undefined" && gameState.countries) ? gameState.countries : (typeof countries !== "undefined" ? countries : {});
     const countryLayer = document.createElementNS(svgNS, "g");
+    countryLayer.setAttribute("id", "layer-1936-countries");
     countryLayer.setAttribute("pointer-events", "none");
+
     realCountryPolys.forEach(c => {
       const ownerCode = ISO_1936_MAP[c.iso] || NAME_1936_MAP[c.name];
       const cObj = ownerCode && countryDict[ownerCode];
-      const fill = (mapViewMode === "political" && ownerCode) ? ((cObj && cObj.color) || FALLBACK_COLORS[ownerCode] || "#e2e8f0") : "#e2e8f0";
+      const fill = (mapViewMode === "political" && ownerCode) ? ((cObj && cObj.color) || FALLBACK_COLORS[ownerCode] || "#cbd5e1") : "#cbd5e1";
       const path = document.createElementNS(svgNS, "path");
       path.setAttribute("d", c.d);
       path.setAttribute("fill", fill);
@@ -4953,10 +4956,17 @@ getProvCenter = function(p) {
       path.setAttribute("stroke-width", "0.75");
       countryLayer.appendChild(path);
     });
-    landG.insertBefore(countryLayer, landG.firstChild);
+
+    // 元の黒い大陸パス（最初のpath）のすぐ上に挿入して確実に覆い隠す
+    const firstPoly = svg.querySelector("polygon");
+    if (firstPoly && firstPoly.parentNode) {
+      firstPoly.parentNode.insertBefore(countryLayer, firstPoly);
+    } else {
+      svg.appendChild(countryLayer);
+    }
 
     // 3. 四角ポリゴンは通常時は完全透明（タップ判定専用）にし、占領地・選択中の地域だけ光らせる
-    landG.querySelectorAll("polygon").forEach(poly => {
+    svg.querySelectorAll("polygon").forEach(poly => {
       const stroke = poly.getAttribute("stroke");
       const isSelected = stroke === "#ffd166";
       const isBattle = stroke === "#ff4d6d";
@@ -4981,10 +4991,10 @@ getProvCenter = function(p) {
     });
   };
 
-  worldLandPathD = null;
-  ensureWorldCoastline();
+  loadAndDraw50m();
 
 })();
 </script>
 </body>
 </html>
+
