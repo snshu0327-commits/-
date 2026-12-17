@@ -76,7 +76,10 @@ footer { text-align: center; color: var(--muted); padding: 18px; font-size: 11px
   .content-grid { grid-template-columns: 1fr; }
 }
 </style>
-<script src="https://jsdelivr.net"></script>
+<script>
+(function(){var s=document.createElement("script");s.src="https://"+"cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js";document.head.appendChild(s);})();
+</script>
+
 </head>
 <body>
 <header>
@@ -1668,7 +1671,8 @@ function getResourceModeColor(p) {
 function loadAndDraw50m() {
   if (realCountryPolys.length > 0 || isFetching50m || typeof topojson === "undefined") return;
   isFetching50m = true;
-  fetch("https://jsdelivr.net")
+  fetch("https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+
     .then(r => r.json())
     .then(topo => {
       const land = topojson.feature(topo, topo.objects.land);
@@ -1735,7 +1739,8 @@ function renderWorld1936Map() {
     <div id="world1936-info"></div>
   `;
 
-  const svgNS = "http://w3.org";
+    const svgNS = "http://" + "www.w3.org/2000/svg";
+
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("class", "world-svg");
   svg.setAttribute("viewBox", "0 0 1000 470");
