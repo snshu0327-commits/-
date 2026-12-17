@@ -2172,5 +2172,236 @@ function initializeGame() {
 
 initializeGame();
 </script>
+  <script>
+(function() {
+  // 1. 日本の7地方ブロック（北海道・東北・関東・中部・近畿・中国四国・九州沖縄）再定義
+  const JP_REGIONAL_PROVS = [
+    ["jp_hokkaido", "北海道地方", "JAP", [139.5, 146.0, 45.6, 41.3], 3, 0, 0, { steel: 2 }, [141.3, 43.1]],
+    ["jp_tohoku", "東北地方（仙台・秋田）", "JAP", [139.0, 142.3, 41.3, 37.0], 3, 0, 0, { oil: 1, steel: 1 }, [140.8, 38.3]],
+    ["jp_kanto", "関東地方（東京・横浜）", "JAP", [138.6, 141.0, 37.0, 34.8], 11, 2, 1, { steel: 1, aluminum: 1 }, [139.7, 35.7]],
+    ["jp_chubu", "中部地方（名古屋・北陸）", "JAP", [136.2, 139.0, 37.6, 34.5], 5, 1, 0, { aluminum: 1 }, [136.9, 35.2]],
+    ["jp_kinki", "近畿地方（大阪・京都・神戸）", "JAP", [134.8, 136.6, 35.8, 33.4], 7, 1, 1, { steel: 1 }, [135.5, 34.7]],
+    ["jp_chugoku_shikoku", "中国・四国地方（広島・呉）", "JAP", [130.8, 134.8, 35.6, 32.7], 4, 0, 1, { steel: 1 }, [132.5, 34.4]],
+    ["jp_kyushu", "九州・沖縄地方（福岡・佐世保）", "JAP", [127.0, 132.0, 34.1, 26.0], 4, 0, 0, { steel: 1 }, [130.4, 33.6]]
+  ];
+
+  // 都道府県JISコード(1〜47) ➔ 地方プロヴィンスID変換
+  const JP_PREF_TO_PROV = {
+    1: "jp_hokkaido",
+    2: "jp_tohoku", 3: "jp_tohoku", 4: "jp_tohoku", 5: "jp_tohoku", 6: "jp_tohoku", 7: "jp_tohoku",
+    8: "jp_kanto", 9: "jp_kanto", 10: "jp_kanto", 11: "jp_kanto", 12: "jp_kanto", 13: "jp_kanto", 14: "jp_kanto",
+    15: "jp_chubu", 16: "jp_chubu", 17: "jp_chubu", 18: "jp_chubu", 19: "jp_chubu", 20: "jp_chubu", 21: "jp_chubu", 22: "jp_chubu", 23: "jp_chubu",
+    24: "jp_kinki", 25: "jp_kinki", 26: "jp_kinki", 27: "jp_kinki", 28: "jp_kinki", 29: "jp_kinki", 30: "jp_kinki",
+    31: "jp_chugoku_shikoku", 32: "jp_chugoku_shikoku", 33: "jp_chugoku_shikoku", 34: "jp_chugoku_shikoku", 35: "jp_chugoku_shikoku",
+    36: "jp_chugoku_shikoku", 37: "jp_chugoku_shikoku", 38: "jp_chugoku_shikoku", 39: "jp_chugoku_shikoku",
+    40: "jp_kyushu", 41: "jp_kyushu", 42: "jp_kyushu", 43: "jp_kyushu", 44: "jp_kyushu", 45: "jp_kyushu", 46: "jp_kyushu", 47: "jp_kyushu"
+  };
+
+  // PROVINCES_1936 と SEA_LANES を地方ブロック構成へ更新
+  const oldJpIdx = PROVINCES_1936.findIndex(p => p[0] === "jp_chukan");
+  if (oldJpIdx !== -1) {
+    const keep = PROVINCES_1936.filter(p => !["jp_hokkaido", "jp_tohoku", "jp_kanto", "jp_chukan", "jp_kyushu"].includes(p[0]));
+    PROVINCES_1936.length = 0;
+    PROVINCES_1936.push(
+      ...JP_REGIONAL_PROVS.map(([id, name, owner, coords, ind, mil, dock, res, center]) => [id, name, owner, coords, ind, mil, dock, res, false, center]),
+      ...keep
+    );
+  }
+  SEA_LANES.push(["jp_hokkaido", "jp_tohoku"], ["jp_kinki", "jp_chugoku_shikoku"], ["jp_chugoku_shikoku", "jp_kyushu"]);
+
+  // 中心座標対応版の buildInitialProvinces で再構築
+  const origBuildProvinces = buildInitialProvinces;
+  buildInitialProvinces = function() {
+    const map = origBuildProvinces();
+    PROVINCES_1936.forEach(([id, , , , , , , , isIsland, center]) => {
+      if (!isIsland && center && map[id]) {
+        map[id].lon = center[0];
+        map[id].lat = center[1];
+      }
+    });
+    return map;
+  };
+  gameState.provinces = buildInitialProvinces();
+  recalculateTerritoryBonuses();
+  // 2. 1936年歴史国境GeoJSONの宗主国・国名マッピング
+  function resolve1936Owner(props) {
+    const raw = ((props.SUBJECTO || "") + " " + (props.NAME || "") + " " + (props.PART || "")).toLowerCase();
+    if (/japan|manchukuo|korea|formosa|taiwan|karafuto|kwantung/.test(raw)) return "JAP";
+    if (/united kingdom|british|india|burma|malaya|australia|new zealand|canada|south africa|egypt|sudan|kenya|nigeria|rhodesia|palestine|transjordan|iraq/.test(raw)) {
+      if (/australia|papua/.test(raw)) return "AST";
+      if (/new zealand/.test(raw)) return "NZL";
+      if (/canada/.test(raw)) return "CAN";
+      if (/south africa/.test(raw)) return "SAF";
+      if (/egypt/.test(raw)) return "EGY";
+      if (/iraq/.test(raw)) return "IRQ";
+      return "ENG";
+    }
+    if (/france|french|indochina|algeria|morocco|tunisia|madagascar|syria|lebanon/.test(raw)) return "FRA";
+    if (/germany|german|east prussia/.test(raw)) return "GER";
+    if (/soviet|ussr|russia|mongolia|tannu tuva/.test(raw)) return "SOV";
+    if (/italy|italian|libya|eritrea|somaliland/.test(raw)) return "ITA";
+    if (/netherlands|dutch|east indies|suriname/.test(raw)) return "HOL";
+    if (/belgium|belgian|congo/.test(raw)) return "BEL";
+    if (/united states|usa|alaska|philippines|hawaii/.test(raw)) return "USA";
+    if (/china|chinese|tibet|sinkiang|xinjiang/.test(raw)) return "CHI";
+    if (/siam|thailand/.test(raw)) return "SIA";
+    if (/spain|spanish/.test(raw)) return "SPR";
+    if (/portugal|portuguese|angola|mozambique/.test(raw)) return "POR";
+    if (/switzerland/.test(raw)) return "SWI";
+    if (/sweden/.test(raw)) return "SWE";
+    if (/norway/.test(raw)) return "NOR";
+    if (/finland/.test(raw)) return "FIN";
+    if (/poland/.test(raw)) return "POL";
+    if (/czechoslovakia/.test(raw)) return "CZE";
+    if (/hungary/.test(raw)) return "HUN";
+    if (/romania/.test(raw)) return "ROM";
+    if (/yugoslavia/.test(raw)) return "YUG";
+    if (/greece/.test(raw)) return "GRE";
+    if (/ireland/.test(raw)) return "IRE";
+    if (/denmark|greenland|iceland/.test(raw)) return "DEN";
+    if (/austria/.test(raw)) return "AUS";
+    if (/bulgaria/.test(raw)) return "BUL";
+    if (/albania/.test(raw)) return "ALB";
+    if (/estonia/.test(raw)) return "EST";
+    if (/latvia/.test(raw)) return "LAT";
+    if (/lithuania/.test(raw)) return "LIT";
+    if (/luxembourg/.test(raw)) return "LUX";
+    if (/turkey/.test(raw)) return "TUR";
+    if (/iran|persia/.test(raw)) return "PER";
+    if (/saudi/.test(raw)) return "SAU";
+    if (/ethiopia|abyssinia/.test(raw)) return "ETH";
+    if (/mexico/.test(raw)) return "MEX";
+    if (/brazil/.test(raw)) return "BRA";
+    if (/argentina/.test(raw)) return "ARG";
+    if (/venezuela/.test(raw)) return "VEN";
+    if (/colombia/.test(raw)) return "COL";
+    if (/peru|ecuador/.test(raw)) return "PRU";
+    if (/chile/.test(raw)) return "CHL";
+    if (/bolivia/.test(raw)) return "BOL";
+    if (/cuba|haiti|dominican/.test(raw)) return "CUB";
+    if (/liberia/.test(raw)) return "LIB";
+    return null;
+  }
+
+  // 3. 高精細1936年歴史国境＋都道府県境界データの読み込みを上書き
+  let realProvPaths = {};
+  isFetchingMap = false;
+  realCountryPolys = [];
+  cachedSvg = null;
+
+  loadAndDraw50m = function() {
+    if (realCountryPolys.length > 0 || isFetchingMap || typeof topojson === "undefined") return;
+    isFetchingMap = true;
+
+    const histUrl = "https://" + "https://githubusercontent.com";
+    const jpUrl = "https://" + "https://githubusercontent.com";
+    const fallbackUrl = "https://" + "cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
+
+    Promise.all([
+      fetch(histUrl).then(r => r.json()).catch(() => null),
+      fetch(jpUrl).then(r => r.json()).catch(() => null),
+      fetch(fallbackUrl).then(r => r.json()).catch(() => null)
+    ]).then(([histGeo, jpTopo, fallbackTopo]) => {
+      if (jpTopo && jpTopo.objects && jpTopo.objects.japan) {
+        const jpFc = topojson.feature(jpTopo, jpTopo.objects.japan);
+        jpFc.features.forEach(f => {
+          const prefId = Number(f.properties.id || f.id);
+          const provId = JP_PREF_TO_PROV[prefId];
+          if (!provId) return;
+          const g = f.geometry;
+          const rings = g.type === "Polygon" ? g.coordinates : g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p) : [];
+          realProvPaths[provId] = (realProvPaths[provId] || "") + " " + rings.map(ringToPath).join(" ");
+        });
+      }
+
+      if (histGeo && Array.isArray(histGeo.features)) {
+        const allPaths = [];
+        realCountryPolys = histGeo.features.map(f => {
+          const ownerCode = resolve1936Owner(f.properties || {});
+          const g = f.geometry;
+          if (!g) return null;
+          const rings = g.type === "Polygon" ? g.coordinates : g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p) : [];
+          const d = rings.map(ringToPath).join(" ");
+          allPaths.push(d);
+          return { ownerCode, d };
+        }).filter(Boolean);
+        worldLandPathD = allPaths.join(" ");
+      } else if (fallbackTopo) {
+        const land = topojson.feature(fallbackTopo, fallbackTopo.objects.land);
+        const geoms = land.type === "FeatureCollection" ? land.features.map(f => f.geometry) : [land.geometry];
+        worldLandPathD = geoms.flatMap(g =>
+          g.type === "Polygon" ? g.coordinates.map(ringToPath) :
+          g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p.map(ringToPath)) : []
+        ).join(" ");
+        const fc = topojson.feature(fallbackTopo, fallbackTopo.objects.countries);
+        realCountryPolys = fc.features.map(f => {
+          const iso = String(f.id || "").padStart(3, "0");
+          const g = f.geometry;
+          const rings = g.type === "Polygon" ? g.coordinates : g.type === "MultiPolygon" ? g.coordinates.flatMap(p => p) : [];
+          return { ownerCode: ISO_1936_MAP[iso], d: rings.map(ringToPath).join(" ") };
+        });
+      }
+
+      isFetchingMap = false;
+      cachedSvg = null;
+      if (gameState.selectedPage === "map") renderWorld1936Map();
+    }).catch(() => { isFetchingMap = false; });
+  };
+
+  // 4. SVG生成をフックして、日本の地方ブロックを県境ポリゴン・1936年国境線を太めで描画
+  const origBuildBaseSvg = buildBaseSvg;
+  buildBaseSvg = function() {
+    const svg = origBuildBaseSvg();
+    const svgNS = "http://" + "www.w3.org/2000/svg";
+
+    basePathRefs.forEach((ref, idx) => {
+      const c = realCountryPolys[idx];
+      if (c && c.ownerCode) ref.ownerCode = c.ownerCode;
+      ref.el.setAttribute("stroke", "#0b132b");
+      ref.el.setAttribute("stroke-width", "0.85");
+    });
+
+    const landG = svg.querySelector("g[clip-path]") || svg.querySelectorAll("g")[1];
+    Object.entries(realProvPaths).forEach(([id, pathD]) => {
+      const oldRef = polyRefs[id];
+      if (!oldRef || !landG) return;
+
+      const pathEl = document.createElementNS(svgNS, "path");
+      pathEl.setAttribute("d", pathD);
+      pathEl.setAttribute("fill-rule", "evenodd");
+      pathEl.style.cursor = "pointer";
+      pathEl.onclick = () => selectProvince(id);
+      landG.replaceChild(pathEl, oldRef.el);
+
+      const hatch = document.createElementNS(svgNS, "path");
+      hatch.setAttribute("d", pathD);
+      hatch.setAttribute("fill", "url(#occupiedHatch)");
+      hatch.setAttribute("pointer-events", "none");
+      hatch.style.display = "none";
+      if (oldRef.hatch) landG.replaceChild(hatch, oldRef.hatch);
+
+      polyRefs[id] = { el: pathEl, hatch, isIsland: false };
+    });
+
+    return svg;
+  };
+
+  // 5. 古いセーブデータ読み込み時のプロヴィンス更新対応
+  const origLoadGame = loadGame;
+  loadGame = function() {
+    origLoadGame();
+    if (gameState.provinces && !gameState.provinces.jp_kinki) {
+      gameState.provinces = buildInitialProvinces();
+      recalculateTerritoryBonuses();
+      cachedSvg = null;
+      updateUI();
+    }
+  };
+
+  loadAndDraw50m();
+  updateUI();
+})();
+</script>
+
 </body>
 </html>
